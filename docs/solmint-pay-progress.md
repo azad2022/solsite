@@ -5961,3 +5961,47 @@ Only `docs/solmint-pay-subscription-decision-register.md` in Product and `docs/s
 
 ### Next bounded step
 Continue G1 security evidence without freezing ABI: extend the exact immutable-v0.5.0 binary isolation matrix against the selected VNext source-account lineage across the remaining relevant Legacy instruction/account paths and adversarial account substitutions. Keep Program ID/key custody and deployment outside scope until their separate explicit authorization and custody procedure are in place.
+
+
+## 2026-11-30 — Legacy TransferRecurring VNext source-isolation regression
+
+**Product repository:** `azad2022/solsite`  
+**Branch:** `feat/pay-subscription-billing`  
+**Pre-checkpoint Product HEAD:** `4ab523a83574911771319d36752b0232ea818d3f`  
+**Program repository:** `azad2022/solmint-subscriptions-program`  
+**Program branch:** `feat/solmint-g1-authority-vnext`  
+**Exact Program source tested:** `fbb2e9dfc2dd74f8e26231ce217b25c62495bce3`  
+**Product PR:** [#366](https://github.com/azad2022/solsite/pull/366) — remains OPEN / DRAFT.  
+**Program PR:** [#1](https://github.com/azad2022/solmint-subscriptions-program/pull/1) — remains OPEN / DRAFT.
+
+### Change
+
+- Added a focused LiteSVM regression to `tests/integration-tests/src/test_vnext_legacy_isolation.rs` for the immutable v0.5.0 `TransferRecurring` route.
+- The regression exercises both the legacy builder path using the legacy Authority PDA and a raw recurring-transfer instruction with VNext Authority/Registry account substitution.
+- It asserts rejection and preservation of the VNext source token account, destination token account, balances, Authority and Registry data/lamports/delegate state.
+- Product CI now pins the exact Program source commit `fbb2e9d` for the VNext authority-registry job. No Program ABI, Program ID, key, implementation handler, or product API was changed.
+
+### Evidence — GitHub Actions run 46403435916
+
+- **PASS:** Product Quality.
+- **PASS:** Subscription change-scope classification (`vnext=true`, `reproducible=true`).
+- **PASS:** Production migration CLI and Subscription production-migration CLI validation jobs; these are CLI checks only and did not apply migrations.
+- **PASS:** Reproducible build of the pinned upstream Program and build evidence artifact.
+- **PASS:** Exact VNext source checkout and SHA assertion.
+- **PASS:** Rust formatting for Program and LiteSVM integration tests.
+- **PASS:** Program unit tests.
+- **PASS:** Checksum verification for the pinned `solana-verify` binary.
+- **PASS:** Deterministic VNext SBF build and Token-2022 TransferHook test fixture build.
+- **PASS:** VNext and legacy migration LiteSVM suite against the VNext SBF (`26 passed, 0 failed`; five binary-isolation cases intentionally ignored in this pass because they require the old binary).
+- **PASS:** Legacy regression suite against the separately built immutable v0.5.0 binary (`274 passed, 0 failed` for the historical suite; then `5 passed, 0 failed` for the five exact legacy/VNext isolation cases). The newly added `vnext_legacy_program_authority_and_transfer_routes_preserve_non_ata_lineage` test passed, including the recurring-source negative assertions.
+- **PASS:** Codama IDL regeneration and structural equality with committed IDL. Canonical IDL SHA-256: `4b9e4f1e560cb5b1f01117de2e9feef8bcbc7b99f6395d6ad71a2661571b925e`.
+- **PASS:** VNext build/IDL artifact upload.
+- **SKIPPED, not PASS:** SDK compatibility, Upstream TM06/split-transfer tests, Squads SDK and Mainnet ProgramData checks were outside this checkpoint's changed-path scope and were not run in this workflow.
+
+### Disposition
+
+- This checkpoint closes the specific missing **Legacy TransferRecurring → VNext non-ATA source isolation regression** for the exact pinned immutable v0.5.0 binary in the tested LiteSVM fixture. It does not by itself close the complete G1 protocol review or prove a deployed Program identity/deployment.
+- Product/backend Subscription remains **NOT IMPLEMENTED** in Production: the read-only Production schema audit found no Subscription/Billing/Cycle/Attempt/Collector/Consent tables or functions; the last applied migration remains `20261029140401`.
+- Final ABI freeze, complete G1 review, independent Program review, new Program identity/deployment boundary, VNext Fixed/Recurring V2 lifecycle registry and handlers remain **BLOCKED / NOT IMPLEMENTED** as recorded in the upstream design gates.
+- Existing Pay accounting/verification must not be reused unchanged for Subscription; the dedicated independent Subscription verification/accounting adapter remains **NOT IMPLEMENTED**.
+- No Production DDL, migration application, secrets, keys, wallets, Devnet/Mainnet state, Program deployment, or release action was performed. No merge to `main` occurred.
