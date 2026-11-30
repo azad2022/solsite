@@ -45,6 +45,8 @@ const SolanaMarketInsights = lazy(() => import('./components/SolanaMarketInsight
 const AppShowcaseAdminPanel = lazy(() => import('./components/AppShowcaseAdminPanel').then(m => ({ default: m.AppShowcaseAdminPanel })));
 const MemeTickerAdminPanel = lazy(() => import('./components/MemeTickerAdminPanel').then(m => ({ default: m.MemeTickerAdminPanel })));
 const PayApp = lazy(() => import('./pay/PayApp').then(m => ({ default: m.PayApp })));
+const SolmintPayLanding = lazy(() => import('./components/SolmintPayLandingPage').then(m => ({ default: m.SolmintPayLandingPage })));
+const SolmintPayHome = lazy(() => import('./components/SolmintPayLandingPage').then(m => ({ default: m.SolmintPayHomeSection })));
 
 const normalizePath = (path: string) => { const withoutQuery = (path || '/').split('?')[0].split('#')[0]; const normalized = withoutQuery.replace(/\/+$/, ''); return normalized || '/'; };
 const SuspenseFallback = () => <div className="flex items-center justify-center min-h-[300px] text-slate-400 text-sm"><div className="w-8 h-8 border-2 border-[#14F195] border-t-transparent rounded-full animate-spin" /></div>;
@@ -306,9 +308,9 @@ export default function App() {
     <Header solanaStatus={solanaStatus} refreshStatus={refreshSolanaStatus} currentPath={currentPath} onNavigate={handleNavigate} openAdminModal={openAdminModal} currentUser={currentUser} onLogout={handleLogout} />
     <main className="flex-1 relative z-10"><Suspense fallback={<SuspenseFallback />}>
       {currentPath === '/' && <>
-        <HeroSection onExploreFeatures={scrollToFeatures} downloadLinks={downloadLinks} />
+        <HeroSection onExploreFeatures={scrollToFeatures} />
+        <SolmintPayHome onNavigate={handleNavigate} />
         <Suspense fallback={null}>
-          <AppShowcase />
           <MemeTicker />
           <AppFeaturesSection />
           <SecuritySection />
@@ -317,13 +319,13 @@ export default function App() {
           <LatestArticlesSection articles={articles} setArticles={setArticles} onGoToBlog={() => handleNavigate('/blog')} onNavigate={handleNavigate} />
         </Suspense>
       </>}
+      {currentPath === '/solmint-pay' && <SolmintPayLanding onNavigate={handleNavigate} />}
       {currentPath === '/solana-price' && <><SolanaPriceSeoEnhancer><SolanaPricePage onNavigate={handleNavigate} /></SolanaPriceSeoEnhancer><SolanaMarketInsights /></>}
       {currentPath === '/solana-wallet' && <SolanaWalletPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
       {currentPath === '/solana-token' && <SolanaTokenPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
       {currentPath === '/solana-meme-coin' && <MemeCoinPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
       {currentPath === '/solana-nft' && <NftPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
       {currentPath === '/security' && <SecurityPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/download' && <OfficialDownloadPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
       {currentPath === '/faq' && <FaqPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
       {currentPath === '/app-guide' && <AppUserGuidePage onNavigate={handleNavigate} />}
       {currentPath === '/wallet-analyzer' && <WalletAnalyzerPage onNavigate={handleNavigate} />}
