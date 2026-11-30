@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Article } from '../types';
 import { sanitizeText, safeSetLocalStorage } from '../utils/security';
 import { renderMarkdownToHtml } from '../utils/markdownRenderer';
@@ -16,7 +16,16 @@ export const BlogHub: React.FC<BlogHubProps> = ({ articles, setArticles, initial
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [readingArticle, setReadingArticle] = useState<Article | null>(null);
   const [articleLoading, setArticleLoading] = useState(false);
+  const [extraArticles, setExtraArticles] = useState<Article[]>([]);
+  const [listPage, setListPage] = useState(1);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
   const [copiedLink, setCopiedLink] = useState(false);
+
+  const allArticles = useMemo(() => {
+    const seen = new Set(articles.map(article => article.slug));
+    return [...articles, ...extraArticles.filter(article => !seen.has(article.slug) && Boolean(seen.add(article.slug)))];
+  }, [articles, extraArticles]);
 
   useEffect(() => {
     let cancelled = false;
@@ -63,13 +72,50 @@ export const BlogHub: React.FC<BlogHubProps> = ({ articles, setArticles, initial
   }, [readingArticle]);
 
   const categories = ['همه', 'آموزش سولانا', 'توسعه وب۳', 'امنیت', 'اخبار و تحلیل', 'ترید', 'پراپ تریدینگ'];
-  const allTags = Array.from(new Set(articles.flatMap(a => a.tags)));
-  const filteredArticles = articles.filter(art => {
+  const allTags = Array.from(new Set(allArticles.flatMap(a => a.tags)));
+  const filteredArticles = allArticles.filter(art => {
     const query = searchQuery.toLowerCase();
     return (art.title.toLowerCase().includes(query) || art.summary.toLowerCase().includes(query) || art.tags.some(t => t.toLowerCase().includes(query))) && (selectedCategory === 'همه' || art.category === selectedCategory) && (!selectedTag || art.tags.includes(selectedTag));
   });
-  const featuredArticle = filteredArticles[0] || articles[0];
+  const featuredArticle = filteredArticles[0] || allArticles[0];
   const gridArticles = filteredArticles.length > 1 ? filteredArticles.slice(1) : filteredArticles;
+
+  const handleLoadMore = async () => {
+    if (loadingMore || !hasMore) return;
+    setLoadingMore(true);
+    try {
+      const nextPage = listPage + 1;
+      const response = await fetch(`/api/v1/articles?page=${nextPage}&limit=50`, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(`Article list request failed: ${response.status}`);
+      const payload = await response.json();
+      if (!payload?.success || !Array.isArray(payload.data)) throw new Error('Invalid article list response');
+      const mapped = payload.data.map((raw: any) => ({
+        id: String(raw?.id || ''), title: String(raw?.title || ''), slug: String(raw?.slug || ''),
+        category: String(raw?.category || 'آموزش سولانا') as Article['category'],
+        tags: Array.isArray(raw?.tags) ? raw.tags.map((tag: unknown) => String(tag)) : [],
+        summary: String(raw?.summary || ''), content: '',
+        coverImage: String(raw?.coverImage || ''),
+        ...(raw?.coverImageAssetId ? { coverImageAssetId: String(raw.coverImageAssetId) } : {}),
+        ...(raw?.videoUrl ? { videoUrl: String(raw.videoUrl) } : {}),
+        author: raw?.author || { name: 'تیم سولمینت', role: 'تیم محتوا', avatar: '' },
+        publishedAt: String(raw?.publishedAt || ''),
+        ...(raw?.publishedAtJalali ? { publishedAtJalali: String(raw.publishedAtJalali) } : {}),
+        ...(raw?.publishedAtGregorian ? { publishedAtGregorian: String(raw.publishedAtGregorian) } : {}),
+        readTimeMinutes: Number(raw?.readTimeMinutes || 5), viewsCount: Number(raw?.viewsCount || 0),
+        comments: [], isDraft: false
+      } as Article));
+      setExtraArticles(previous => {
+        const seen = new Set([...articles, ...previous].map(article => article.slug));
+        return [...previous, ...mapped.filter((article: Article) => article.slug && !seen.has(article.slug) && Boolean(seen.add(article.slug)))];
+      });
+      setListPage(nextPage);
+      setHasMore(Boolean(payload.pagination?.hasNext));
+    } catch (error) {
+      console.error('Unable to load more articles:', error);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
 
   const handleOpenArticle = (art: Article) => {
     const targetPath = `/article/${art.slug}`;
@@ -99,6 +145,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({ articles, setArticles, initial
         <div className="max-w-4xl mx-auto space-y-4"><div className="relative"><Search className="w-5 h-5 text-slate-400 absolute right-4 top-1/2 -translate-y-1/2" aria-hidden="true" /><input type="search" aria-label="جستجوی مقالات" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder="جستجوی مقاله، عنوان، برچسب یا موضوع مورد نظر در solmint.ir..." className="w-full bg-slate-900/90 border border-slate-800 rounded-2xl pr-12 pl-4 py-3.5 text-sm text-slate-200 placeholder:text-slate-500 focus:border-sky-500/50 focus:outline-none transition-all shadow-lg" /></div><div className="flex flex-wrap items-center justify-center gap-2" aria-label="دسته‌بندی مقالات">{categories.map(cat => <button key={cat} type="button" onClick={() => setSelectedCategory(cat)} aria-pressed={selectedCategory === cat} className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${selectedCategory === cat ? 'bg-sky-500 text-white shadow-md shadow-sky-500/20' : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'}`}>{cat}</button>)}</div>{allTags.length > 0 && <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1"><span className="text-[11px] text-slate-500 flex items-center gap-1 ml-2 font-medium"><Tag className="w-3 h-3" /> برچسب‌ها:</span>{allTags.map(tag => <button key={tag} type="button" onClick={() => setSelectedTag(selectedTag === tag ? null : tag)} aria-pressed={selectedTag === tag} className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition-colors cursor-pointer ${selectedTag === tag ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800/80'}`}>#{tag}</button>)}{selectedTag && <button type="button" onClick={() => setSelectedTag(null)} className="text-[11px] text-rose-400 hover:underline px-2">حذف فیلتر برچسب</button>}</div>}</div>
         {featuredArticle && !searchQuery && selectedCategory === 'همه' && !selectedTag && <a href={`/article/${featuredArticle.slug}`} onClick={e => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); handleOpenArticle(featuredArticle); } }} className="glass-card rounded-3xl overflow-hidden border border-slate-700/80 hover:border-sky-500/50 transition-all cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-0 group glow-sky block text-right decoration-none"><div className="lg:col-span-7 relative h-64 lg:h-auto overflow-hidden bg-slate-900">{featuredArticle.coverImage ? <img src={featuredArticle.coverImage} alt={featuredArticle.title} fetchPriority="high" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /> : <div className="w-full h-full min-h-[220px] bg-gradient-to-br from-slate-950 via-cyan-950/80 to-blue-950/80 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-slate-800"><div className="flex items-center justify-between"><span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/30">SOLMINT FEATURED</span><Sparkles className="w-5 h-5 text-cyan-400" /></div><div className="space-y-2"><span className="text-xs text-slate-400 font-bold block">{featuredArticle.category}</span><h3 className="text-xl sm:text-2xl font-extrabold text-white leading-tight">{featuredArticle.title}</h3></div></div>}<div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-bold shadow-md">مقاله ویژه پلتفرم</div>{featuredArticle.videoUrl && <div className="absolute bottom-4 right-4 px-2.5 py-1 rounded-lg bg-black/80 text-emerald-400 text-[11px] font-semibold flex items-center gap-1.5 backdrop-blur-md"><Video className="w-3.5 h-3.5" /><span>شامل ویدیو آموزشی</span></div>}</div><div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-4"><div className="space-y-3"><div className="flex flex-wrap items-center gap-3 text-xs text-slate-400 font-medium"><span className="text-sky-400 font-bold">{featuredArticle.category}</span><span>•</span><time dateTime={getArticleDateTime(featuredArticle) || undefined} className="font-mono text-slate-200">{formatArticleDisplayDate(featuredArticle)}</time><span>•</span><span className="flex items-center gap-1" aria-label={`زمان مطالعه ${featuredArticle.readTimeMinutes} دقیقه`}><Clock className="w-3 h-3 text-slate-400" aria-hidden="true" />{featuredArticle.readTimeMinutes} دقیقه مطالعه</span></div><h3 className="text-xl sm:text-2xl font-extrabold text-white group-hover:text-sky-300 transition-colors leading-snug">{featuredArticle.title}</h3><p className="text-slate-300 text-xs sm:text-sm line-clamp-3 leading-relaxed">{featuredArticle.summary}</p></div><div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-4"><div className="flex items-center gap-2.5 min-w-0"><AuthorAvatar author={featuredArticle.author} size="sm" /><div className="min-w-0"><span className="text-xs font-bold text-slate-200 block truncate">{featuredArticle.author.name}</span><span className="text-[10px] text-slate-400 truncate block">{featuredArticle.author.role}</span></div></div><span className="text-xs font-bold text-sky-400 flex items-center gap-1 shrink-0">مطالعه کامل مقاله <ArrowLeft className="w-4 h-4" /></span></div></div></a>}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{gridArticles.map(art => <a key={art.id} href={`/article/${art.slug}`} onClick={e => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); handleOpenArticle(art); } }} className="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-slate-700 glass-card-hover cursor-pointer flex flex-col justify-between block text-right decoration-none group"><div>{art.coverImage ? <div className="relative h-48 overflow-hidden bg-slate-900"><img src={art.coverImage} alt={art.title} loading="lazy" decoding="async" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" /><span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/90 text-sky-400 text-[11px] font-bold backdrop-blur-md border border-slate-800">{art.category}</span>{art.videoUrl && <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 text-[10px] font-bold flex items-center gap-1 border border-emerald-500/30"><Video className="w-3 h-3" />ویدیو</span>}</div> : <div className="pt-5 px-5 flex items-center justify-between"><span className="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-400 text-[11px] font-bold border border-sky-500/30">{art.category}</span>{art.videoUrl && <span className="px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 text-[10px] font-bold flex items-center gap-1 border border-emerald-500/30"><Video className="w-3 h-3" />ویدیو</span>}</div>}<div className="p-5 space-y-3"><div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 font-medium"><time dateTime={getArticleDateTime(art) || undefined} className="font-mono text-slate-300">{formatArticleDisplayDate(art)}</time><span>•</span><span className="flex items-center gap-1" aria-label={`زمان مطالعه ${art.readTimeMinutes} دقیقه`}><Clock className="w-3 h-3" aria-hidden="true" />{art.readTimeMinutes} دقیقه مطالعه</span></div><h3 className="font-bold text-base text-white hover:text-sky-300 transition-colors line-clamp-2 leading-snug">{art.title}</h3><p className="text-slate-400 text-xs line-clamp-2 leading-relaxed">{art.summary}</p><div className="flex flex-wrap gap-1 pt-1">{art.tags.map(tag => <span key={tag} className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">#{tag}</span>)}</div></div></div><div className="px-5 py-3 bg-slate-900/50 border-t border-slate-800/80 flex items-center justify-between gap-3 text-xs text-slate-400"><div className="flex items-center gap-2 min-w-0"><AuthorAvatar author={art.author} size="sm" /><span className="font-semibold text-slate-300 truncate">{art.author.name}</span></div></div></a>)}</div>
+        {hasMore && <div className="flex justify-center pt-2"><button type="button" onClick={handleLoadMore} disabled={loadingMore} className="rounded-xl border border-slate-700 bg-slate-900 px-6 py-3 text-sm font-bold text-slate-200 transition hover:border-sky-500/50 hover:text-sky-300 disabled:cursor-wait disabled:opacity-60">{loadingMore ? 'در حال بارگذاری…' : 'نمایش مقالات بیشتر'}</button></div>}
       </div>
 
       {articleLoading && !readingArticle && <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/85 p-6 text-sm text-slate-300" role="status">در حال بارگذاری مقاله…</div>}
