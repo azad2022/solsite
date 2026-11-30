@@ -25,7 +25,7 @@ export const onRequestGet = async ({ request, env, params }: Context) => {
     if (!Array.isArray(rows) || !rows[0]) return error(request, 'ARTICLE_NOT_FOUND', 'Article not found.', 404);
 
     const row = rows[0] as Record<string, unknown>;
-    const article = normalizeArticle(row);
+    const article = normalizeArticle(row, true);
     const categoryId = row.category_id ? String(row.category_id) : '';
     let relatedArticles: ReturnType<typeof relatedFromArticle>[] = [];
 
