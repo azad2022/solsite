@@ -22,7 +22,7 @@ export const AppFeaturesPaymentGatewaySection: React.FC = () => (
         </div>
       </div>
       <div className="shrink-0 lg:w-52">
-        <a href="/security" className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-3 text-xs font-bold text-slate-200 transition-colors hover:border-[#14F195]/40 hover:text-[#14F195]">مشاهده معماری امنیتی<ArrowLeft className="h-4 w-4" aria-hidden="true" /></a>
+        <a href="/solmint-pay" className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.05] px-5 py-3 text-xs font-bold text-slate-200 transition-colors hover:border-[#14F195]/40 hover:text-[#14F195]">معرفی کامل درگاه پرداخت<ArrowLeft className="h-4 w-4" aria-hidden="true" /></a>
       </div>
     </div>
   </section>
