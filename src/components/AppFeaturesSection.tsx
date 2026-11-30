@@ -366,18 +366,6 @@ export const AppFeaturesSection: React.FC = () => {
                       ))}
                     </div>
                   </div>
-
-                  <div className="pt-2">
-                    <a
-                      href="https://t.me/solmintchannel"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-3 rounded-2xl bg-gradient-to-r from-[#9945FF] to-[#14F195] text-black font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg cursor-pointer hover:brightness-110 transition-all"
-                    >
-                      <Smartphone className="w-4 h-4" />
-                      <span>دریافت اپلیکیشن سولمینت</span>
-                    </a>
-                  </div>
                 </motion.div>
               </div>
             </div>
