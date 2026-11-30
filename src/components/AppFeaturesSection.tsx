@@ -237,7 +237,7 @@ export const AppFeaturesSection: React.FC = () => {
             className="text-center space-y-4 max-w-3xl mx-auto"
           >
             <h2 className="text-[48px] font-bold text-white leading-[62.5px] text-center" style={{ fontSize: '48px', lineHeight: '62.5px' }}>
-              امکانات اپلیکیشن <br className="hidden sm:block" />
+              قابلیت‌های اکوسیستم <br className="hidden sm:block" />
               <span className="bg-gradient-to-r from-[#9945FF] to-[#14F195] bg-clip-text text-transparent">Solmint</span> در یک نگاه
             </h2>
             <p className="text-slate-400 text-[12px] sm:text-[13px] leading-relaxed" style={{ fontSize: '13px' }}>
