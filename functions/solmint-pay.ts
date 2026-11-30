@@ -37,15 +37,12 @@ function inject(html: string): string {
     .replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + TITLE + '">')
     .replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + DESCRIPTION + '">');
 
-  const schemaTypeIndex = output.indexOf('application/ld+json');
-  if (schemaTypeIndex >= 0) {
-    const schemaStart = output.lastIndexOf('<script', schemaTypeIndex);
-    const schemaEnd = output.indexOf('</script>', schemaTypeIndex);
-    if (schemaStart >= 0 && schemaEnd > schemaStart) {
-      output = output.slice(0, schemaStart) + '<script type="application/ld+json">' + SEO_SCHEMA + '</script>' + output.slice(schemaEnd + '</script>'.length);
-    }
+  const schemaScript = '<script id="solmint-pay-schema" type="application/ld+json">' + SEO_SCHEMA + '</script>';
+  const headCloseIndex = output.lastIndexOf('</head>');
+  if (headCloseIndex >= 0) {
+    output = output.slice(0, headCloseIndex) + schemaScript + output.slice(headCloseIndex);
   } else {
-    output = output.replace('</head>', '<script type="application/ld+json">' + SEO_SCHEMA + '</script></head>');
+    output = schemaScript + output;
   }
 
   return output.replace(/<div id="root">[\s\S]*?<\/div>/i, '<div id="root">' + SEO_CONTENT + '</div>');
