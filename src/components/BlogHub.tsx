@@ -15,13 +15,45 @@ export const BlogHub: React.FC<BlogHubProps> = ({ articles, setArticles, initial
   const [selectedCategory, setSelectedCategory] = useState<string>('همه');
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [readingArticle, setReadingArticle] = useState<Article | null>(null);
+  const [articleLoading, setArticleLoading] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
-    if (!initialArticleSlug) { setReadingArticle(null); return; }
-    const matched = articles.find(a => a.slug === initialArticleSlug);
-    setReadingArticle(matched || null);
-  }, [initialArticleSlug, articles]);
+    let cancelled = false;
+    if (!initialArticleSlug) { setReadingArticle(null); setArticleLoading(false); return; }
+    const matched = articles.find(a => a.slug === initialArticleSlug) || null;
+    setReadingArticle(matched);
+    setArticleLoading(true);
+    fetch(`/api/v1/articles/${encodeURIComponent(initialArticleSlug)}`, { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
+      .then(async response => {
+        if (!response.ok) throw new Error(`Article detail request failed: ${response.status}`);
+        return response.json();
+      })
+      .then(payload => {
+        if (cancelled || !payload?.success || !payload?.data) return;
+        const data = payload.data;
+        const detailedArticle = {
+          ...(matched || {}),
+          ...data,
+          id: String(data.id || matched?.id || ''),
+          title: String(data.title || matched?.title || ''),
+          slug: String(data.slug || initialArticleSlug),
+          category: String(data.category || matched?.category || 'آموزش سولانا'),
+          tags: Array.isArray(data.tags) ? data.tags : (matched?.tags || []),
+          summary: String(data.summary || matched?.summary || ''),
+          content: String(data.content || ''),
+          coverImage: String(data.coverImage || matched?.coverImage || ''),
+          author: data.author || matched?.author || { name: 'تیم سولمینت', role: 'تیم محتوا' },
+          publishedAt: data.publishedAt || matched?.publishedAt || '',
+          readTimeMinutes: Number(data.readTimeMinutes || matched?.readTimeMinutes || 5),
+          viewsCount: Number(data.viewsCount ?? matched?.viewsCount ?? 0),
+        } as Article;
+        setReadingArticle(detailedArticle);
+      })
+      .catch(error => { if (!cancelled) console.error('Unable to load full article content:', error); })
+      .finally(() => { if (!cancelled) setArticleLoading(false); });
+    return () => { cancelled = true; };
+  }, [initialArticleSlug]);
 
   useEffect(() => {
     if (!readingArticle) return;
@@ -69,13 +101,14 @@ export const BlogHub: React.FC<BlogHubProps> = ({ articles, setArticles, initial
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{gridArticles.map(art => <a key={art.id} href={`/article/${art.slug}`} onClick={e => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); handleOpenArticle(art); } }} className="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-slate-700 glass-card-hover cursor-pointer flex flex-col justify-between block text-right decoration-none group"><div>{art.coverImage ? <div className="relative h-48 overflow-hidden bg-slate-900"><img src={art.coverImage} alt={art.title} loading="lazy" decoding="async" className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" /><span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/90 text-sky-400 text-[11px] font-bold backdrop-blur-md border border-slate-800">{art.category}</span>{art.videoUrl && <span className="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 text-[10px] font-bold flex items-center gap-1 border border-emerald-500/30"><Video className="w-3 h-3" />ویدیو</span>}</div> : <div className="pt-5 px-5 flex items-center justify-between"><span className="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-400 text-[11px] font-bold border border-sky-500/30">{art.category}</span>{art.videoUrl && <span className="px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 text-[10px] font-bold flex items-center gap-1 border border-emerald-500/30"><Video className="w-3 h-3" />ویدیو</span>}</div>}<div className="p-5 space-y-3"><div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 font-medium"><time dateTime={getArticleDateTime(art) || undefined} className="font-mono text-slate-300">{formatArticleDisplayDate(art)}</time><span>•</span><span className="flex items-center gap-1" aria-label={`زمان مطالعه ${art.readTimeMinutes} دقیقه`}><Clock className="w-3 h-3" aria-hidden="true" />{art.readTimeMinutes} دقیقه مطالعه</span></div><h3 className="font-bold text-base text-white hover:text-sky-300 transition-colors line-clamp-2 leading-snug">{art.title}</h3><p className="text-slate-400 text-xs line-clamp-2 leading-relaxed">{art.summary}</p><div className="flex flex-wrap gap-1 pt-1">{art.tags.map(tag => <span key={tag} className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800">#{tag}</span>)}</div></div></div><div className="px-5 py-3 bg-slate-900/50 border-t border-slate-800/80 flex items-center justify-between gap-3 text-xs text-slate-400"><div className="flex items-center gap-2 min-w-0"><AuthorAvatar author={art.author} size="sm" /><span className="font-semibold text-slate-300 truncate">{art.author.name}</span></div></div></a>)}</div>
       </div>
 
+      {articleLoading && !readingArticle && <div className="fixed inset-0 z-30 flex items-center justify-center bg-black/85 p-6 text-sm text-slate-300" role="status">در حال بارگذاری مقاله…</div>}
       {readingArticle && <div className="fixed inset-0 z-30 flex items-start sm:items-center justify-center bg-black/85 backdrop-blur-md p-0 sm:p-4 overflow-y-auto overscroll-auto" role="dialog" aria-modal="true" aria-labelledby="article-reader-title" onMouseDown={e => { if (e.target === e.currentTarget) handleCloseArticle(); }}><article className="glass-card w-full max-w-5xl min-h-full sm:min-h-0 sm:max-h-[92vh] overflow-y-auto overscroll-auto rounded-none sm:rounded-3xl border-0 sm:border border-slate-700 p-4 sm:p-7 lg:p-10 space-y-5 sm:space-y-7 my-0 sm:my-auto text-slate-200 shadow-2xl" itemScope itemType="https://schema.org/Article">
         <header className="flex items-start justify-between gap-3 pb-4 sm:pb-5 border-b border-slate-800"><div className="flex flex-wrap items-center gap-x-3 gap-y-2 min-w-0 pr-2"><a href={buildTaxonomyUrl(getArticleCategoryTaxonomy(readingArticle.category)!)} onClick={e => navigateTaxonomy(e, 'category', readingArticle.category)} className="px-2.5 sm:px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 text-[11px] sm:text-xs font-bold border border-sky-500/20 hover:bg-sky-500/20">{readingArticle.category}</a></div><button type="button" onClick={handleCloseArticle} aria-label="بستن مقاله و بازگشت به وبلاگ" className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer flex items-center justify-center"><X className="w-5 h-5" /></button></header>
         <h1 id="article-reader-title" itemProp="headline" className="text-[1.65rem] sm:text-4xl lg:text-[2.7rem] font-extrabold text-white leading-[1.45] sm:leading-tight break-words">{readingArticle.title}</h1>
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4 p-3.5 sm:p-4 rounded-2xl bg-slate-900/80 border border-slate-800"><div className="flex items-center gap-3 min-w-0"><AuthorAvatar author={readingArticle.author} size="lg" /><div className="min-w-0"><span className="text-xs font-bold text-white block truncate" itemProp="author">{readingArticle.author.name}</span><span className="text-[11px] text-slate-400 block truncate">{readingArticle.author.role}</span></div></div><div className="grid grid-cols-2 sm:flex items-stretch gap-2 w-full sm:w-auto"><a href={`https://t.me/share/url?url=https://solmint.ir/article/${readingArticle.slug}&text=${encodeURIComponent(readingArticle.title)}`} target="_blank" rel="noopener noreferrer" className="justify-center px-3 py-2.5 sm:py-1.5 rounded-xl bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 border border-sky-500/30 transition-colors"><Send className="w-3.5 h-3.5 text-sky-400" /><span>اشتراک در تلگرام</span></a><button type="button" onClick={() => handleCopyArticleLink(readingArticle.slug)} className="justify-center px-3 py-2.5 sm:py-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 border border-slate-700 cursor-pointer">{copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}<span>{copiedLink ? 'کپی شد' : 'کپی لینک'}</span></button></div><div className="w-full pt-3 border-t border-slate-800 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] sm:text-xs text-slate-400" aria-label="اطلاعات مقاله"><time dateTime={getArticleDateTime(readingArticle) || undefined} itemProp="datePublished" className="inline-flex items-center gap-1.5"><span aria-hidden="true">📅</span>{formatArticleDisplayDate(readingArticle)}</time><span className="inline-flex items-center gap-1.5" itemProp="timeRequired" aria-label={`زمان مطالعه ${readingArticle.readTimeMinutes} دقیقه`}><Clock className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" /><span>{readingArticle.readTimeMinutes} دقیقه مطالعه</span></span></div></div>
         {readingArticle.coverImage && <figure className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-950"><img src={readingArticle.coverImage} alt={readingArticle.title} itemProp="image" loading="eager" decoding="async" className="w-full max-h-[52vh] sm:max-h-[30rem] object-cover" /></figure>}
         {readingArticle.videoUrl && <div className="space-y-2 p-3 sm:p-4 rounded-2xl bg-slate-900 border border-slate-800"><div className="flex items-center gap-2 text-xs font-bold text-emerald-400 mb-2"><Video className="w-4 h-4" /><span>ویدیو آموزشی اختصاصی مقاله</span></div><video controls playsInline className="w-full rounded-xl max-h-[55vh] sm:max-h-96 bg-black" src={readingArticle.videoUrl}>مرورگر شما از ویدیو پشتیبانی نمی‌کند.</video></div>}
-        <div className="article-content max-w-3xl mx-auto w-full bg-slate-900/40 p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-800/80 break-words" itemProp="articleBody" dangerouslySetInnerHTML={{ __html: renderMarkdownToHtml(readingArticle.content) }} />
+        {articleLoading && !readingArticle.content ? <div className="max-w-3xl mx-auto w-full rounded-2xl border border-slate-800 bg-slate-900/40 p-8 text-center text-sm text-slate-400" role="status">در حال دریافت متن کامل مقاله…</div> : <div className="article-content max-w-3xl mx-auto w-full bg-slate-900/40 p-4 sm:p-6 lg:p-8 rounded-2xl border border-slate-800/80 break-words" itemProp="articleBody" dangerouslySetInnerHTML={{ __html: renderMarkdownToHtml(readingArticle.content) }} />}
         {readingArticle.tags.length > 0 && <section className="max-w-3xl mx-auto w-full pt-5 border-t border-slate-800" aria-labelledby="article-tags-title"><h2 id="article-tags-title" className="text-sm font-bold text-slate-300 flex items-center gap-2"><Tag className="w-4 h-4 text-sky-400" aria-hidden="true" />برچسب‌های مقاله</h2><div className="flex flex-wrap gap-2 mt-3">{readingArticle.tags.map(tag => { const item = getArticleTagTaxonomy([tag])[0]; return item ? <a key={tag} href={buildTaxonomyUrl(item)} onClick={e => navigateTaxonomy(e, 'tag', tag)} itemProp="keywords" className="px-2.5 py-1 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 text-[11px] hover:text-sky-300 hover:border-sky-500/30">#{tag}</a> : null; })}</div></section>}
         <RelatedArticlesCarousel article={readingArticle} articles={articles} onNavigate={onNavigate} />
       </article></div>}
