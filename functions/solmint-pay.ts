@@ -37,13 +37,13 @@ const SEO_CONTENT = `<main id="seo-static-content" dir="rtl" lang="fa">
 
 function inject(html: string): string {
   return html
-    .replace(/<title>[\s\S]*?<\\/title>/i, `<title>${TITLE}</title>`)
-    .replace(/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${DESCRIPTION}">`)
-    .replace(/<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${CANONICAL}">`)
+    .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + TITLE + '</title>')
+    .replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="' + DESCRIPTION + '">')
+    .replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + CANONICAL + '">')
     .replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">')
-    .replace(/<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${TITLE}">`)
-    .replace(/<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${DESCRIPTION}">`)
-    .replace(/<div id="root"><\\/div>/i, `<div id="root">${SEO_CONTENT}</div>`);
+    .replace(/<meta\s+property=["']og:title["'][^>]*>/i, '<meta property="og:title" content="' + TITLE + '">')
+    .replace(/<meta\s+property=["']og:description["'][^>]*>/i, '<meta property="og:description" content="' + DESCRIPTION + '">')
+    .replace(/<div id="root"><\/div>/i, '<div id="root">' + SEO_CONTENT + '</div>');
 }
 
 export async function onRequest(context: PageContext): Promise<Response> {
