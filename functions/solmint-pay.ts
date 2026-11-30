@@ -28,7 +28,6 @@ function inject(html: string): string {
   let output = html
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + TITLE + '</title>')
     .replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="' + DESCRIPTION + '">')
-    .replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + CANONICAL + '">')
     .replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">')
     .replace(/<meta\s+property=["']og:url["'][^>]*>/i, '<meta property="og:url" content="' + CANONICAL + '">')
     .replace(/<meta\s+property=["']og:title["'][^>]*>/i, '<meta property="og:title" content="' + TITLE + '">')
@@ -36,6 +35,12 @@ function inject(html: string): string {
     .replace(/<meta\s+name=["']twitter:url["'][^>]*>/i, '<meta name="twitter:url" content="' + CANONICAL + '">')
     .replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + TITLE + '">')
     .replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + DESCRIPTION + '">');
+
+  // Replace any canonical link regardless of minifier attribute order.
+  output = output.replace(/<link\b(?=[^>]*\brel=["'][^"']*\bcanonical\b[^"']*["'])[^>]*>/gi, '');
+  const canonicalTag = '<link rel="canonical" href="' + CANONICAL + '">';
+  const headCloseIndex = output.lastIndexOf('</head>');
+  if (headCloseIndex >= 0) output = output.slice(0, headCloseIndex) + canonicalTag + output.slice(headCloseIndex);
 
   const schemaScript = '<script id="solmint-pay-schema" type="application/ld+json">' + SEO_SCHEMA + '</script>';
   const headCloseIndex = output.lastIndexOf('</head>');
