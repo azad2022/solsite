@@ -31,8 +31,8 @@ test('Header does not show login/register while a Better Auth session exists', (
 });
 
 
-test('Pay entry stays authenticated while valid public payment links bypass the auth gate', () => {
-  assert.ok(headerSource.includes('data-nav-key="pay" href="/pay"'));
+test('Public Pay marketing entry stays separate while the dashboard remains authenticated', () => {
+  assert.ok(headerSource.includes('data-nav-key="pay" href="/solmint-pay"'));
   assert.ok(headerSource.includes('>درگاه پرداخت</a>') || headerSource.includes('>درگاه پرداخت</button>'));
   assert.ok(appSource.includes("const isPayPath = (path: string) => path === '/pay' || path.startsWith('/pay/')"));
   assert.ok(appSource.includes("const isPublicPayPath = (path: string) => {"));
