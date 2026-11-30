@@ -35,7 +35,8 @@
     "/security",
     "/download",
     "/app-guide",
-    "/faq"
+    "/faq",
+    "/solmint-pay"
   ],
   "exclude": []
 }
