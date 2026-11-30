@@ -526,10 +526,10 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
 
   // 301 Redirect Rules State
   const [redirectRules, setRedirectRules] = useState<Array<{ id: string; sourcePath: string; targetPath: string; statusCode: number; isActive: boolean; createdAt: string }>>(() => {
-    return safeGetLocalStorage('solmint_redirect_rules', [
+    return safeGetLocalStorage<Array<{ id: string; sourcePath: string; targetPath: string; statusCode: number; isActive: boolean; createdAt: string }>>('solmint_redirect_rules', [
       { id: '1', sourcePath: '/wallet', targetPath: '/solana-wallet', statusCode: 301, isActive: true, createdAt: '۱۴۰۴/۰۱/۰۱' },
       { id: '2', sourcePath: '/token-builder', targetPath: '/solana-token', statusCode: 301, isActive: true, createdAt: '۱۴۰۴/۰۱/۰۱' }
-    ]);
+    ]).filter(rule => !['/download', '/apk-download'].includes(String(rule.sourcePath).toLowerCase()) && !['/download', '/apk-download'].includes(String(rule.targetPath).toLowerCase()));
   });
   const [newSourcePath, setNewSourcePath] = useState('');
   const [newTargetPath, setNewTargetPath] = useState('');
@@ -549,6 +549,11 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     }
     const cleanSrc = src.startsWith('/') ? src : '/' + src;
     const cleanTgt = tgt.startsWith('/') || tgt.startsWith('http') ? tgt : '/' + tgt;
+    const retiredDownloadPaths = ['/download', '/apk-download'];
+    if (retiredDownloadPaths.includes(cleanSrc.toLowerCase()) || retiredDownloadPaths.includes(cleanTgt.toLowerCase())) {
+      alert('مسیر دانلود اپلیکیشن بازنشسته شده و ایجاد ریدایرکت جدید به آن مجاز نیست.');
+      return;
+    }
 
     const newRule = {
       id: 'red-' + Date.now(),
@@ -808,7 +813,7 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
 
   // Granular RBAC Permissions Checker
   const hasPermission = (perm: AdminPermission): boolean => {
-    if (perm === 'downloads' || !isAuthenticated) return false;
+    if (!isAuthenticated) return false;
     if (!currentUser) return true; // Default master admin passcode session
     if (currentUser.role === 'superadmin' || currentUser.username === 'admin') return true;
     if (currentUser.role === 'admin' && (!currentUser.permissions || currentUser.permissions.length === 0)) return true;
@@ -1714,9 +1719,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                   {hasPermission('redirects') && (
                     <option value="redirects">🔄 مدیریت 301 Redirects</option>
                   )}
-                  {false && (
-                    <option value="downloads">📥 مدیریت لینک‌های دانلود اختصاصی</option>
-                  )}
+                  
                   {hasPermission('deepseek') && (
                     <option value="deepseek">🧠 نویسنده هوشمند DeepSeek</option>
                   )}
@@ -1820,18 +1823,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                       <span>ریدایرکت</span>
                     </button>
                   )}
-                  {false && (
-                    <button
-                      type="button"
-                      onClick={() => setAdminTab('downloads')}
-                      className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap flex items-center gap-1 shrink-0 ${
-                        adminTab === 'downloads' ? 'bg-emerald-500 text-slate-950 shadow-md' : 'bg-slate-950 text-slate-300 border border-slate-800'
-                      }`}
-                    >
-                      <Download className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>دانلودها</span>
-                    </button>
-                  )}
+                  
                   {hasPermission('deepseek') && (
                     <button
                       type="button"
@@ -1982,17 +1974,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                     </button>
                   )}
 
-                  {false && (
-                    <button
-                      onClick={() => setAdminTab('downloads')}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                        adminTab === 'downloads' ? 'bg-[#9945FF] text-white shadow-md' : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      <Download className="w-4 h-4 text-[#14F195]" />
-                      <span>لینک‌های دانلود</span>
-                    </button>
-                  )}
+                  
 
                   {hasPermission('deepseek') && (
                     <button
@@ -3333,8 +3315,9 @@ Sitemap: https://solmint.ir/sitemap.xml
                 {/* Diagnostic Cards per Route */}
                 <div className="grid grid-cols-1 gap-4">
                   {[
-                    { path: '/', name: 'صفحه اصلی (Home)', title: 'کیف پول سولانا و پلتفرم وب۳ سولمینت | Solmint', titleLen: 52, descLen: 145, h1: 'ساخت توکن، میم کوین و کیف پول امن سولانا', og: true, schema: 'SoftwareApplication & Organization', sitemap: true, status: 'PASS' },
-                    { path: '/solana-wallet', name: 'کیف پول سولانا', title: 'دانلود کیف پول غیرامانی سولانا برای اندروید | سولمینت', titleLen: 54, descLen: 148, h1: 'کیف پول غیرامانی و امن سولانا', og: true, schema: 'SoftwareApplication', sitemap: true, status: 'PASS' },
+                    { path: '/', name: 'صفحه اصلی (Home)', title: 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay', titleLen: 48, descLen: 150, h1: 'درگاه پرداخت ارز دیجیتال Solmint Pay', og: true, schema: 'Service & Organization', sitemap: true, status: 'PASS' },
+                    { path: '/solmint-pay', name: 'معرفی Solmint Pay', title: 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay', titleLen: 48, descLen: 150, h1: 'درگاه پرداخت ارز دیجیتال Solmint Pay', og: true, schema: 'Service', sitemap: true, status: 'PASS' },
+                    { path: '/solana-wallet', name: 'کیف پول سولانا', title: 'کیف پول غیرامانی سولانا و راهنمای امنیت | سولمینت', titleLen: 54, descLen: 148, h1: 'کیف پول غیرامانی و امن سولانا', og: true, schema: 'SoftwareApplication', sitemap: true, status: 'PASS' },
                     { path: '/solana-token', name: 'ساخت توکن SPL', title: 'ساخت توکن سولانا بدون کدنویسی در ۳ دقیقه | سولمینت', titleLen: 51, descLen: 152, h1: 'ساخت توکن SPL سولانا بدون کدنویسی', og: true, schema: 'SoftwareApplication', sitemap: true, status: 'PASS' },
                     { path: '/solana-meme-coin', name: 'ساخت میم کوین', title: 'ساخت میم کوین سولانا + توکن‌سوزی و سوزاندن نقدینگی | سولمینت', titleLen: 62, descLen: 156, h1: 'ساخت و راه‌اندازی میم کوین روی سولانا', og: true, schema: 'SoftwareApplication', sitemap: true, status: 'PASS' },
                     { path: '/security', name: 'معماری امنیتی', title: 'معماری امنیتی غیرامانی و رمزنگاری کلید خصوصی | سولمینت', titleLen: 55, descLen: 140, h1: 'معماری امنیتی غیرامانی کلید خصوصی', og: true, schema: 'Organization', sitemap: true, status: 'PASS' },
@@ -3440,7 +3423,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                       <input
                         type="text"
                         required
-                        placeholder="مثال: /wallet یا /apk-download"
+                        placeholder="مثال: /wallet یا /old-wallet"
                         value={newSourcePath}
                         onChange={(e) => setNewSourcePath(e.target.value)}
                         className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white font-mono dir-ltr focus:border-amber-400 focus:outline-none transition-colors text-xs"
@@ -3454,7 +3437,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                       <input
                         type="text"
                         required
-                        placeholder="مثال: /solana-wallet یا /download"
+                        placeholder="مثال: /solana-wallet یا /solmint-pay"
                         value={newTargetPath}
                         onChange={(e) => setNewTargetPath(e.target.value)}
                         className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white font-mono dir-ltr focus:border-amber-400 focus:outline-none transition-colors text-xs"
