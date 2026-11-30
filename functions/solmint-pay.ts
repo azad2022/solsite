@@ -25,7 +25,7 @@ const SEO_CONTENT = '<main id="seo-static-content" dir="rtl" lang="fa">' +
   '<p>وضعیت فعال‌بودن هر قابلیت و جزئیات عملیاتی را در پنل و مستندات رسمی بررسی کنید. این صفحه وعده‌ای درباره مجوزهای حقوقی، پشتیبانی جغرافیایی، کارمزد یا تضمین تسویه ارائه نمی‌کند.</p></article></main>';
 
 function inject(html: string): string {
-  return html
+  let output = html
     .replace(/<title>[\s\S]*?<\/title>/i, '<title>' + TITLE + '</title>')
     .replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="' + DESCRIPTION + '">')
     .replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + CANONICAL + '">')
@@ -35,9 +35,20 @@ function inject(html: string): string {
     .replace(/<meta\s+property=["']og:description["'][^>]*>/i, '<meta property="og:description" content="' + DESCRIPTION + '">')
     .replace(/<meta\s+name=["']twitter:url["'][^>]*>/i, '<meta name="twitter:url" content="' + CANONICAL + '">')
     .replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + TITLE + '">')
-    .replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + DESCRIPTION + '">')
-    .replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i, '<script type="application/ld+json">' + SEO_SCHEMA + '</script>')
-    .replace(/<div id="root">[\s\S]*?<\/div>/i, '<div id="root">' + SEO_CONTENT + '</div>');
+    .replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + DESCRIPTION + '">');
+
+  const schemaTag = '<script type="application/ld+json">';
+  const schemaStart = output.indexOf(schemaTag);
+  if (schemaStart >= 0) {
+    const schemaEnd = output.indexOf('</script>', schemaStart);
+    if (schemaEnd >= 0) {
+      output = output.slice(0, schemaStart) + schemaTag + SEO_SCHEMA + '</script>' + output.slice(schemaEnd + '</script>'.length);
+    }
+  } else {
+    output = output.replace('</head>', schemaTag + SEO_SCHEMA + '</script></head>');
+  }
+
+  return output.replace(/<div id="root">[\s\S]*?<\/div>/i, '<div id="root">' + SEO_CONTENT + '</div>');
 }
 
 export async function onRequest(context: PageContext): Promise<Response> {
