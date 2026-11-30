@@ -11,36 +11,18 @@ const SEO_SCHEMA = JSON.stringify({
   ]
 });
 
-const SEO_CONTENT = `<main id="seo-static-content" dir="rtl" lang="fa">
-  <article>
-    <nav aria-label="مسیر صفحه"><a href="/">سولمینت</a> / <span>درگاه پرداخت Solmint Pay</span></nav>
-    <header>
-      <p>درگاه پرداخت رمزارزی برای کسب‌وکارها</p>
-      <h1>درگاه پرداخت ارز دیجیتال Solmint Pay</h1>
-      <p>Solmint Pay ابزارهای دریافت و مدیریت پرداخت رمزارزی را در شبکه سولانا در اختیار پذیرندگان قرار می‌دهد؛ از لینک پرداخت و فاکتور تا صفحه پرداخت میزبانی‌شده، گزارش تراکنش‌ها و ابزارهای اتصال برنامه‌نویسی.</p>
-    </header>
-    <section>
-      <h2>قابلیت‌های درگاه پرداخت سولمینت</h2>
-      <ul>
-        <li>ایجاد و اشتراک‌گذاری لینک پرداخت برای مشتریان</li>
-        <li>مدیریت فاکتورها و پیگیری وضعیت پرداخت</li>
-        <li>صفحه پرداخت میزبانی‌شده و تجربه پرداخت مشتری</li>
-        <li>مدیریت رویدادهای پرداخت از طریق وب‌هوک</li>
-        <li>مستندات فنی و ابزارهای اتصال API</li>
-        <li>پشتیبانی محصول از SOL، USDC و USDT روی شبکه سولانا</li>
-      </ul>
-    </section>
-    <section>
-      <h2>پرداخت رمزارزی روی شبکه سولانا</h2>
-      <p>دارایی‌های پرداختی پیکربندی‌شده برای محصول شامل SOL، USDC و USDT روی شبکه سولانا هستند. پذیرنده و پرداخت‌کننده باید شبکه و دارایی درج‌شده در فاکتور را پیش از پرداخت بررسی کنند.</p>
-    </section>
-    <section>
-      <h2>ورود به پنل پذیرندگان و مستندات فنی</h2>
-      <p><a href="/pay">ورود به پنل Solmint Pay</a> برای دسترسی به بخش‌های مدیریتی و <a href="/api-docs/">مستندات فنی API</a> برای بررسی مسیرهای اتصال در دسترس است.</p>
-    </section>
-    <p>وضعیت فعال‌بودن هر قابلیت و جزئیات عملیاتی را در پنل و مستندات رسمی بررسی کنید. این صفحه وعده‌ای درباره مجوزهای حقوقی، پشتیبانی جغرافیایی، کارمزد یا تضمین تسویه ارائه نمی‌کند.</p>
-  </article>
-</main>`;
+const SEO_CONTENT = '<main id="seo-static-content" dir="rtl" lang="fa">' +
+  '<article><nav aria-label="مسیر صفحه"><a href="/">سولمینت</a> / <span>درگاه پرداخت Solmint Pay</span></nav>' +
+  '<header><p>درگاه پرداخت رمزارزی برای کسب‌وکارها</p><h1>درگاه پرداخت ارز دیجیتال Solmint Pay</h1>' +
+  '<p>Solmint Pay ابزارهای دریافت و مدیریت پرداخت رمزارزی را در شبکه سولانا در اختیار پذیرندگان قرار می‌دهد؛ از لینک پرداخت و فاکتور تا صفحه پرداخت میزبانی‌شده، گزارش تراکنش‌ها و ابزارهای اتصال برنامه‌نویسی.</p></header>' +
+  '<section><h2>قابلیت‌های درگاه پرداخت سولمینت</h2><ul>' +
+  '<li>ایجاد و اشتراک‌گذاری لینک پرداخت برای مشتریان</li><li>مدیریت فاکتورها و پیگیری وضعیت پرداخت</li>' +
+  '<li>صفحه پرداخت میزبانی‌شده و تجربه پرداخت مشتری</li><li>مدیریت رویدادهای پرداخت از طریق وب‌هوک</li>' +
+  '<li>مستندات فنی و ابزارهای اتصال API</li><li>پشتیبانی محصول از SOL، USDC و USDT روی شبکه سولانا</li>' +
+  '</ul></section><section><h2>پرداخت رمزارزی روی شبکه سولانا</h2>' +
+  '<p>دارایی‌های پرداختی پیکربندی‌شده برای محصول شامل SOL، USDC و USDT روی شبکه سولانا هستند. پذیرنده و پرداخت‌کننده باید شبکه و دارایی درج‌شده در فاکتور را پیش از پرداخت بررسی کنند.</p></section>' +
+  '<section><h2>ورود به پنل پذیرندگان و مستندات فنی</h2><p><a href="/pay">ورود به پنل Solmint Pay</a> برای دسترسی به بخش‌های مدیریتی و <a href="/api-docs/">مستندات فنی API</a> برای بررسی مسیرهای اتصال در دسترس است.</p></section>' +
+  '<p>وضعیت فعال‌بودن هر قابلیت و جزئیات عملیاتی را در پنل و مستندات رسمی بررسی کنید. این صفحه وعده‌ای درباره مجوزهای حقوقی، پشتیبانی جغرافیایی، کارمزد یا تضمین تسویه ارائه نمی‌کند.</p></article></main>';
 
 function inject(html: string): string {
   return html
@@ -48,8 +30,13 @@ function inject(html: string): string {
     .replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="' + DESCRIPTION + '">')
     .replace(/<link\s+rel=["']canonical["'][^>]*>/i, '<link rel="canonical" href="' + CANONICAL + '">')
     .replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">')
+    .replace(/<meta\s+property=["']og:url["'][^>]*>/i, '<meta property="og:url" content="' + CANONICAL + '">')
     .replace(/<meta\s+property=["']og:title["'][^>]*>/i, '<meta property="og:title" content="' + TITLE + '">')
     .replace(/<meta\s+property=["']og:description["'][^>]*>/i, '<meta property="og:description" content="' + DESCRIPTION + '">')
+    .replace(/<meta\s+name=["']twitter:url["'][^>]*>/i, '<meta name="twitter:url" content="' + CANONICAL + '">')
+    .replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + TITLE + '">')
+    .replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + DESCRIPTION + '">')
+    .replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i, '<script type="application/ld+json">' + SEO_SCHEMA + '</script>')
     .replace(/<div id="root"><\/div>/i, '<div id="root">' + SEO_CONTENT + '</div>');
 }
 
