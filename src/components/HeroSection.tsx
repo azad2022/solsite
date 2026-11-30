@@ -1,49 +1,20 @@
 import React from 'react';
-import { DownloadLinks } from '../types';
-import { ArrowLeft, Download } from 'lucide-react';
+import { ArrowLeft, Wallet } from 'lucide-react';
 
-interface HeroSectionProps {
-  onExploreFeatures: () => void;
-  downloadLinks?: DownloadLinks;
-}
+interface HeroSectionProps { onExploreFeatures: () => void; }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreFeatures }) => {
-  return (
-    <section className="relative pt-12 pb-20 overflow-hidden border-b border-white/5" aria-labelledby="hero-title">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-12 max-w-4xl mx-auto space-y-8 text-center">
-            <h1 id="hero-title" className="text-[42px] font-black text-white leading-[1.65] tracking-tight" style={{ fontSize: '42px', lineHeight: '1.65', minHeight: '138.6px', margin: 0 }}>
-              کیف پول غیرامانی سولانا و ابزارهای Web3
-            </h1>
-
-            <p className="text-slate-300 text-[13px] sm:text-[14px] max-w-2xl mx-auto leading-[32px] font-normal">
-              <strong>سولمینت (Solmint)</strong> یک کیف پول غیرامانی سولانا برای اندروید و یک پلتفرم Web3 است. مدیریت SOL و توکن‌های سولانا، ساخت توکن SPL و میم‌کوین، NFT، Swap، بازیابی Rent و ابزارهای تخصصی Solana در یک محیط واحد ارائه می‌شود.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-              <a
-                href="https://t.me/solmintchannel"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-solana px-7 py-3.5 rounded-full text-xs flex items-center gap-2.5 cursor-pointer shadow-lg shadow-[#9945FF]/25"
-              >
-                <Download className="w-4 h-4 text-black stroke-[2.5]" />
-                <span>دانلود مستقیم اپلیکیشن (APK)</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={onExploreFeatures}
-                className="px-6 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/10 text-slate-200 border border-white/10 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer"
-              >
-                <span>مشاهده قابلیت‌های Solmint</span>
-                <ArrowLeft className="w-4 h-4 text-[#14F195]" />
-              </button>
-            </div>
-          </div>
+export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreFeatures }) => (
+  <section className="relative overflow-hidden border-b border-white/5 py-14 sm:py-20" aria-labelledby="hero-title">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl space-y-7 text-center">
+        <span className="inline-flex rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-1.5 text-xs font-bold text-emerald-300">درگاه پرداخت رمزارزی برای کسب‌وکارها</span>
+        <h1 id="hero-title" className="text-3xl font-black leading-[1.5] tracking-tight text-white sm:text-5xl">درگاه پرداخت ارز دیجیتال <span className="text-emerald-300">Solmint Pay</span></h1>
+        <p className="mx-auto max-w-3xl text-sm leading-8 text-slate-300 sm:text-base"><strong>سولمینت پی</strong> ابزار دریافت و مدیریت پرداخت رمزارزی روی شبکه سولاناست؛ با امکاناتی برای لینک پرداخت، فاکتور، صفحه پرداخت میزبانی‌شده و اتصال فنی از طریق API و وب‌هوک.</p>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/solmint-pay" className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-7 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/15 transition hover:bg-emerald-300">معرفی کامل درگاه پرداخت <ArrowLeft size={17} /></a>
+          <button type="button" onClick={onExploreFeatures} className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-6 py-3.5 text-sm font-bold text-slate-200 transition hover:bg-white/10"><Wallet size={17} />مشاهده ابزارهای سولانا</button>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
