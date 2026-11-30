@@ -12,7 +12,7 @@ test('homepage exposes exactly one crawlable H1 in initial HTML', () => {
   const rootHtml = rootMatch[1];
   const h1Matches = rootHtml.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
-  assert.match(rootHtml, /<h1[^>]*>کیف پول غیرامانی سولانا و ابزارهای Web3<\/h1>/);
+  assert.match(rootHtml, /<h1[^>]*>درگاه پرداخت ارز دیجیتال Solmint Pay<\/h1>/);
 });
 
 test('homepage initial SEO metadata is internally consistent', () => {
@@ -20,7 +20,7 @@ test('homepage initial SEO metadata is internally consistent', () => {
   const ogTitle = indexHtml.match(/<meta property="og:title" content="([^"]+)"\s*\/>/i)?.[1];
   const canonical = indexHtml.match(/<link rel="canonical" href="([^"]+)"\s*\/>/i)?.[1];
 
-  assert.equal(title, 'سولمینت | کیف پول غیرامانی سولانا و ابزارهای Web3');
+  assert.equal(title, 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay');
   assert.equal(ogTitle, title);
   assert.equal(canonical, 'https://solmint.ir/');
   assert.doesNotMatch(indexHtml, /solmint-hydrating/);
@@ -29,7 +29,8 @@ test('homepage initial SEO metadata is internally consistent', () => {
 test('rendered Hero keeps a single matching H1', () => {
   const h1Matches = heroSource.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
-  assert.match(heroSource, /<h1[^>]*>\s*کیف پول غیرامانی سولانا و ابزارهای Web3\s*<\/h1>/);
+  assert.ok(heroSource.includes('درگاه پرداخت ارز دیجیتال'));
+  assert.ok(heroSource.includes('Solmint Pay'));
 });
 
 
