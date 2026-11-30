@@ -20,16 +20,14 @@ import {
   Terminal,
   FileCheck
 } from 'lucide-react';
-import { DownloadLinks } from '../../types';
 
 interface LandingPageProps {
   onNavigate: (path: string) => void;
-  downloadLinks?: DownloadLinks;
 }
 /* ====================================================================
    1. SOLANA WALLET PAGE (/solana-wallet)
    ==================================================================== */
-export const SolanaWalletPage: React.FC<LandingPageProps> = ({ onNavigate, downloadLinks }) => {
+export const SolanaWalletPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-6xl mx-auto px-4 py-12 space-y-16 dir-rtl">
       <div className="text-center space-y-6 max-w-3xl mx-auto">
