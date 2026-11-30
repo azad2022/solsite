@@ -43,9 +43,9 @@ function inject(html: string): string {
   if (headCloseIndex >= 0) output = output.slice(0, headCloseIndex) + canonicalTag + output.slice(headCloseIndex);
 
   const schemaScript = '<script id="solmint-pay-schema" type="application/ld+json">' + SEO_SCHEMA + '</script>';
-  const headCloseIndex = output.lastIndexOf('</head>');
-  if (headCloseIndex >= 0) {
-    output = output.slice(0, headCloseIndex) + schemaScript + output.slice(headCloseIndex);
+  const schemaHeadCloseIndex = output.lastIndexOf('</head>');
+  if (schemaHeadCloseIndex >= 0) {
+    output = output.slice(0, schemaHeadCloseIndex) + schemaScript + output.slice(schemaHeadCloseIndex);
   } else {
     output = schemaScript + output;
   }
