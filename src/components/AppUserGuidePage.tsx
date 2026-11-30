@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  ArrowDownToLine,
+  
   ArrowRight,
   BarChart3,
   Coins,
@@ -235,9 +235,7 @@ export const AppUserGuidePage: React.FC<{ onNavigate: (path: string) => void }> 
           در این راهنما، قابلیت‌های اصلی اپلیکیشن اندروید سولمینت و روش استفاده از هر بخش را مرحله‌به‌مرحله می‌بینید. سولمینت برای انجام عملیات واقعی روی شبکه Solana طراحی شده است و امضای تراکنش‌های مرتبط با کیف پول در خود اپلیکیشن انجام می‌شود.
         </p>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <button onClick={() => onNavigate('/download')} className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#9945FF] to-[#14F195] text-black font-extrabold flex items-center gap-2">
-            <ArrowDownToLine className="w-5 h-5" /> دانلود اپلیکیشن
-          </button>
+          
           <button onClick={() => onNavigate('/security')} className="px-6 py-3 rounded-2xl bg-white/5 border border-white/10 text-white font-bold flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#14F195]" /> معماری امنیتی
           </button>
@@ -304,10 +302,8 @@ export const AppUserGuidePage: React.FC<{ onNavigate: (path: string) => void }> 
 
       <section className="p-7 sm:p-10 rounded-3xl bg-gradient-to-r from-[#9945FF]/15 to-[#14F195]/10 border border-[#14F195]/20 text-center space-y-5">
         <h2 className="text-2xl font-black text-white">آماده استفاده از SolMint هستید؟</h2>
-        <p className="text-slate-300 text-sm leading-7">نسخه اندروید را از صفحه رسمی دانلود دریافت کنید و پیش از انجام عملیات مالی، راهنمای مربوط به همان قابلیت را مطالعه کنید.</p>
-        <button onClick={() => onNavigate('/download')} className="px-7 py-3.5 rounded-2xl bg-white text-slate-950 font-extrabold inline-flex items-center gap-2">
-          <ArrowDownToLine className="w-5 h-5" /> دانلود رسمی SolMint
-        </button>
+        <p className="text-slate-300 text-sm leading-7">پیش از انجام هر عملیات مالی، راهنمای مربوط به همان قابلیت را مطالعه کنید و جزئیات تراکنش را پیش از امضا بررسی نمایید.</p>
+        
       </section>
     </main>
   );
