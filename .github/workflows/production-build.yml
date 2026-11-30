@@ -121,6 +121,28 @@ jobs:
             await new Promise(resolve => setTimeout(resolve, 5000));
           }
           if (!previewUrl) throw new Error('Cloudflare Pages preview URL was not discovered.');
+
+          const payResponse = await fetch(previewUrl + '/solmint-pay', { redirect: 'manual', headers: { accept: 'text/html' } });
+          const payHtml = await payResponse.text();
+          console.log('PAGES_PREVIEW_SOLMINT_PAY ' + JSON.stringify({ status: payResponse.status, titlePresent: payHtml.includes('<title>درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay</title>'), canonicalPresent: payHtml.includes('https://solmint.ir/solmint-pay'), serviceSchemaPresent: payHtml.includes('"@type":"Service"') }));
+          if (payResponse.status !== 200) throw new Error('Solmint Pay landing page did not return HTTP 200.');
+          if (!payHtml.includes('<title>درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay</title>')) throw new Error('Solmint Pay title tag missing from preview HTML.');
+          if (!payHtml.includes('https://solmint.ir/solmint-pay')) throw new Error('Solmint Pay canonical URL missing from preview HTML.');
+          if (!payHtml.includes('"@type":"Service"')) throw new Error('Solmint Pay Service JSON-LD missing from preview HTML.');
+          if (!payHtml.includes('<h1>درگاه پرداخت ارز دیجیتال Solmint Pay</h1>')) throw new Error('Solmint Pay server-rendered H1 missing from preview HTML.');
+
+          const downloadResponse = await fetch(previewUrl + '/download', { redirect: 'manual' });
+          const downloadRobots = downloadResponse.headers.get('x-robots-tag') || '';
+          if (downloadResponse.status !== 410 || !/noindex/i.test(downloadRobots)) throw new Error('Retired /download endpoint must return HTTP 410 with X-Robots-Tag noindex.');
+
+          const robotsResponse = await fetch(previewUrl + '/robots.txt');
+          const robotsText = await robotsResponse.text();
+          if (!robotsResponse.ok || !robotsText.includes('Allow: /solmint-pay') || /Allow:\\s*\\/download/i.test(robotsText)) throw new Error('Generated robots.txt is not aligned with Solmint Pay and retired downloads.');
+
+          const sitemapResponse = await fetch(previewUrl + '/sitemap-pages.xml');
+          const sitemapText = await sitemapResponse.text();
+          if (!sitemapResponse.ok || !sitemapText.includes('https://solmint.ir/solmint-pay') || sitemapText.includes('https://solmint.ir/download')) throw new Error('Pages sitemap contains missing Solmint Pay or retired download URLs.');
+
           const response = await fetch(previewUrl + '/r/sm_000000000000', {
             redirect: 'manual',
             headers: { accept: 'text/plain' },
