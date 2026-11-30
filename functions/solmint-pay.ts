@@ -36,19 +36,27 @@ function inject(html: string): string {
     .replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + TITLE + '">')
     .replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + DESCRIPTION + '">');
 
-  // Replace any canonical link regardless of minifier attribute order.
-  output = output.replace(/<link\b(?=[^>]*\brel=["'][^"']*\bcanonical\b[^"']*["'])[^>]*>/gi, '');
-  const canonicalTag = '<link rel="canonical" href="' + CANONICAL + '">';
-  const headCloseIndex = output.lastIndexOf('</head>');
-  if (headCloseIndex >= 0) output = output.slice(0, headCloseIndex) + canonicalTag + output.slice(headCloseIndex);
+  // Remove any existing canonical tag regardless of attribute order.
+  output = output.replace(/<link\b[^>]*>/gi, (tag) => /\brel\s*=\s*["']?canonical\b/i.test(tag) ? '' : tag);
 
-  const schemaScript = '<script id="solmint-pay-schema" type="application/ld+json">' + SEO_SCHEMA + '</script>';
-  const schemaHeadCloseIndex = output.lastIndexOf('</head>');
-  if (schemaHeadCloseIndex >= 0) {
-    output = output.slice(0, schemaHeadCloseIndex) + schemaScript + output.slice(schemaHeadCloseIndex);
-  } else {
-    output = schemaScript + output;
-  }
+  const injectIntoHead = (html: string, tag: string): string => {
+    const headOpen = /<head\b[^>]*>/i.exec(html);
+    if (headOpen && typeof headOpen.index === 'number') {
+      const insertAt = headOpen.index + headOpen[0].length;
+      return html.slice(0, insertAt) + tag + html.slice(insertAt);
+    }
+
+    const htmlOpen = /<html\b[^>]*>/i.exec(html);
+    if (htmlOpen && typeof htmlOpen.index === 'number') {
+      const insertAt = htmlOpen.index + htmlOpen[0].length;
+      return html.slice(0, insertAt) + '<head>' + tag + '</head>' + html.slice(insertAt);
+    }
+
+    return tag + html;
+  };
+
+  output = injectIntoHead(output, '<link rel="canonical" href="' + CANONICAL + '">');
+  output = injectIntoHead(output, '<script id="solmint-pay-schema" type="application/ld+json">' + SEO_SCHEMA + '</script>');
 
   return output.replace(/<div id="root">[\s\S]*?<\/div>/i, '<div id="root">' + SEO_CONTENT + '</div>');
 }
