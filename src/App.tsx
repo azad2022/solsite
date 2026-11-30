@@ -230,7 +230,6 @@ export default function App() {
       const settings = await fetchCmsSettingsFromApi();
       if (cancelled || !settings) return;
       if (settings.chatbot) setChatbotSettings(prev => ({ ...prev, ...settings.chatbot, enabled: Boolean(settings.chatbot.enabled) }));
-      if (settings.downloads) setDownloadLinks(prev => ({ ...prev, ...settings.downloads }));
     };
     const timer = window.setTimeout(() => {
       void syncPublicSettings();
@@ -320,11 +319,11 @@ export default function App() {
       {currentPath === '/solmint-pay' && <SolmintPayLanding onNavigate={handleNavigate} />}
       {currentPath === '/solana-price' && <><SolanaPriceSeoEnhancer><SolanaPricePage onNavigate={handleNavigate} /></SolanaPriceSeoEnhancer><SolanaMarketInsights /></>}
       {currentPath === '/solana-wallet' && <SolanaWalletPage onNavigate={handleNavigate} />}
-      {currentPath === '/solana-token' && <SolanaTokenPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/solana-meme-coin' && <MemeCoinPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/solana-nft' && <NftPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/security' && <SecurityPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/faq' && <FaqPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
+      {currentPath === '/solana-token' && <SolanaTokenPage onNavigate={handleNavigate} />}
+      {currentPath === '/solana-meme-coin' && <MemeCoinPage onNavigate={handleNavigate} />}
+      {currentPath === '/solana-nft' && <NftPage onNavigate={handleNavigate} />}
+      {currentPath === '/security' && <SecurityPage onNavigate={handleNavigate} />}
+      {currentPath === '/faq' && <FaqPage onNavigate={handleNavigate} />}
       {currentPath === '/app-guide' && <AppUserGuidePage onNavigate={handleNavigate} />}
       {currentPath === '/wallet-analyzer' && <WalletAnalyzerPage onNavigate={handleNavigate} />}
       {currentPath === '/tools/solana-token-tools' && <SolanaTokenToolsHub onNavigate={handleNavigate} />}
