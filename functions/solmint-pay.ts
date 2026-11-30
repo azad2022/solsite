@@ -37,7 +37,7 @@ function inject(html: string): string {
     .replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + TITLE + '">')
     .replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + DESCRIPTION + '">')
     .replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/i, '<script type="application/ld+json">' + SEO_SCHEMA + '</script>')
-    .replace(/<div id="root"><\/div>/i, '<div id="root">' + SEO_CONTENT + '</div>');
+    .replace(/<div id="root">[\s\S]*?<\/div>/i, '<div id="root">' + SEO_CONTENT + '</div>');
 }
 
 export async function onRequest(context: PageContext): Promise<Response> {
