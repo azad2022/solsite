@@ -3,6 +3,13 @@ type PageContext = { next: () => Promise<Response> };
 const TITLE = 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay';
 const DESCRIPTION = 'معرفی درگاه پرداخت رمزارزی Solmint Pay برای کسب‌وکارها؛ مدیریت لینک پرداخت، فاکتور، صفحه پرداخت میزبانی‌شده، تراکنش‌ها و اتصال API روی شبکه سولانا.';
 const CANONICAL = 'https://solmint.ir/solmint-pay';
+const SEO_SCHEMA = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebPage', '@id': CANONICAL + '#webpage', url: CANONICAL, name: TITLE, description: DESCRIPTION, inLanguage: 'fa-IR', isPartOf: { '@id': 'https://solmint.ir/#website' }, mainEntity: { '@id': CANONICAL + '#service' } },
+    { '@type': 'Service', '@id': CANONICAL + '#service', name: 'Solmint Pay', alternateName: 'درگاه پرداخت سولمینت', url: CANONICAL, serviceType: 'Cryptocurrency payment gateway', description: DESCRIPTION, provider: { '@id': 'https://solmint.ir/#organization' } }
+  ]
+});
 
 const SEO_CONTENT = `<main id="seo-static-content" dir="rtl" lang="fa">
   <article>
