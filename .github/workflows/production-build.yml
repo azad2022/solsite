@@ -137,7 +137,7 @@ jobs:
 
           const robotsResponse = await fetch(previewUrl + '/robots.txt');
           const robotsText = await robotsResponse.text();
-          if (!robotsResponse.ok || !robotsText.includes('Allow: /solmint-pay') || /Allow:\\s*\\/download/i.test(robotsText)) throw new Error('Generated robots.txt is not aligned with Solmint Pay and retired downloads.');
+          if (!robotsResponse.ok || !robotsText.includes('Allow: /solmint-pay') || robotsText.includes('Allow: /download')) throw new Error('Generated robots.txt is not aligned with Solmint Pay and retired downloads.');
 
           const sitemapResponse = await fetch(previewUrl + '/sitemap-pages.xml');
           const sitemapText = await sitemapResponse.text();
