@@ -815,7 +815,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           repository: azad2022/solmint-subscriptions-program
-          ref: a2e4f765080508eab17581b22c29b1b2a822922c
+          ref: aba0d9697f0f23a8b49b926a12f58009a3e03a23
           path: vnext-subscriptions
           persist-credentials: false
 
@@ -823,7 +823,7 @@ jobs:
         working-directory: vnext-subscriptions
         run: |
           actual="$(git rev-parse HEAD)"
-          expected="a2e4f765080508eab17581b22c29b1b2a822922c"
+          expected="aba0d9697f0f23a8b49b926a12f58009a3e03a23"
           printf 'EXPECTED_VNEXT_SHA=%s\nACTUAL_VNEXT_SHA=%s\n' "$expected" "$actual"
           test "$actual" = "$expected"
 
