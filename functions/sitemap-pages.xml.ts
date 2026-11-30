@@ -16,9 +16,9 @@ const CORE_PAGES: PageItem[] = [
   { path: '/tools/solana-token-scanner' },
   { path: '/tools/token-2022-inspector' },
   { path: '/blog' },
+  { path: '/solmint-pay' },
   { path: '/app-guide' },
   { path: '/security' },
-  { path: '/download' },
   { path: '/faq' }
 ];
 
