@@ -37,15 +37,15 @@ function inject(html: string): string {
     .replace(/<meta\s+name=["']twitter:title["'][^>]*>/i, '<meta name="twitter:title" content="' + TITLE + '">')
     .replace(/<meta\s+name=["']twitter:description["'][^>]*>/i, '<meta name="twitter:description" content="' + DESCRIPTION + '">');
 
-  const schemaTag = '<script type="application/ld+json">';
-  const schemaStart = output.indexOf(schemaTag);
-  if (schemaStart >= 0) {
-    const schemaEnd = output.indexOf('</script>', schemaStart);
-    if (schemaEnd >= 0) {
-      output = output.slice(0, schemaStart) + schemaTag + SEO_SCHEMA + '</script>' + output.slice(schemaEnd + '</script>'.length);
+  const schemaTypeIndex = output.indexOf('application/ld+json');
+  if (schemaTypeIndex >= 0) {
+    const schemaStart = output.lastIndexOf('<script', schemaTypeIndex);
+    const schemaEnd = output.indexOf('</script>', schemaTypeIndex);
+    if (schemaStart >= 0 && schemaEnd > schemaStart) {
+      output = output.slice(0, schemaStart) + '<script type="application/ld+json">' + SEO_SCHEMA + '</script>' + output.slice(schemaEnd + '</script>'.length);
     }
   } else {
-    output = output.replace('</head>', schemaTag + SEO_SCHEMA + '</script></head>');
+    output = output.replace('</head>', '<script type="application/ld+json">' + SEO_SCHEMA + '</script></head>');
   }
 
   return output.replace(/<div id="root">[\s\S]*?<\/div>/i, '<div id="root">' + SEO_CONTENT + '</div>');
