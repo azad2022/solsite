@@ -6005,3 +6005,58 @@ Continue G1 security evidence without freezing ABI: extend the exact immutable-v
 - Final ABI freeze, complete G1 review, independent Program review, new Program identity/deployment boundary, VNext Fixed/Recurring V2 lifecycle registry and handlers remain **BLOCKED / NOT IMPLEMENTED** as recorded in the upstream design gates.
 - Existing Pay accounting/verification must not be reused unchanged for Subscription; the dedicated independent Subscription verification/accounting adapter remains **NOT IMPLEMENTED**.
 - No Production DDL, migration application, secrets, keys, wallets, Devnet/Mainnet state, Program deployment, or release action was performed. No merge to `main` occurred.
+
+## 2026-11-30 — G1 VNext Revoke/Recovery and Authority account-substitution matrix
+
+**Product repository:** `azad2022/solsite`  
+**Product branch:** `feat/pay-subscription-billing`  
+**Exact Product HEAD tested by CI:** `9acee94bf1af840631ccaae0c2c97b7e618abfeb`  
+**Product PR:** [#366](https://github.com/azad2022/solsite/pull/366) — OPEN / DRAFT / NOT MERGED.  
+**Program repository:** `azad2022/solmint-subscriptions-program`  
+**Program branch:** `feat/solmint-g1-authority-vnext`  
+**Exact Program source tested by Product CI:** `0cf8cd6acca5ff23c1dfac426b77f99a8867573d`  
+**Program PR:** [#1](https://github.com/azad2022/solmint-subscriptions-program/pull/1) — OPEN / DRAFT / NOT MERGED.  
+**GitHub Actions:** [CI run 46461485191](https://github.com/azad2022/solsite/actions/runs/46461485191) — SUCCESS.  
+**Focused VNext job:** `141999685779` — SUCCESS.
+
+### Scope
+
+This checkpoint adds/executes test-only security coverage for the current VNext source-account lineage and its compatibility boundary with the immutable upstream v0.5.0 Program.
+
+- `tests/integration-tests/src/test_vnext_authority_consent.rs`: exercises VNext Revoke substitutions for Subscriber, Mint, Authority derived from a different source account, and Token Program; snapshots Registry, Authority, source token account, balances, lamports and delegate allowance to ensure failed requests do not mutate the authorized lineage.
+- `tests/integration-tests/src/test_vnext_subscription.rs`: exercises Legacy RevokeDelegation, RevokeAbandonedDelegation and RevokeAbandonedSubscription against VNext Authority, Plan, Subscription, Authority Consent Registry, Plan Revision Registry and Subscription Lifecycle Registry accounts. Each attempt must fail without closing or mutating the target. Legacy unversioned Authority Init/Close/Revoke selectors and the additive legacy migration selectors are also checked against the VNext lineage.
+- `tests/integration-tests/src/test_vnext_legacy_isolation.rs`: the exact immutable-v0.5.0 binary is tested for Legacy Init account substitution (VNext Authority/Registry and the non-ATA VNext source) while retaining a positive control for the valid legacy ATA path.
+- Product `.github/workflows/ci.yml` pins the exact 40-character Program source SHA `0cf8cd6acca5ff23c1dfac426b77f99a8867573d` and verifies the checkout SHA before running the dedicated job.
+
+No Program runtime handler, discriminator, public ABI, generated IDL/client, Product runtime/API, database schema or business rule was changed in this checkpoint. The only Program file changes are integration-test code; the Product changes are the workflow source pin and this Progress Ledger entry.
+
+### Evidence — exact-source CI run 46461485191
+
+- **PASS:** Product Quality, typecheck, Production Build, unit tests, fail-closed Production migration guard and unchanged-source assertion.
+- **PASS:** Subscription change-scope classification; `vnext=true` and reproducible build scope selected.
+- **PASS:** Production migration CLI and Subscription production-migration CLI validation. These were CLI validations only; no migration was applied.
+- **PASS:** Reproducible build step checked out the pinned Program source and verified the `solana-verify` CLI checksum.
+- **PASS:** Program Rust formatting and LiteSVM test Rust formatting.
+- **PASS:** Program unit tests — `109 passed; 0 failed`.
+- **PASS:** Deterministic VNext SBF build and Token-2022 TransferHook fixture build. The VNext SBF SHA-256 reported by CI was `b177192f78afd4ada55c50c97af76c1055af81f02202741d815f425f7e160d6b`.
+- **PASS:** VNext and migration LiteSVM suite — `28 passed; 0 failed; 5 ignored`. The five ignored tests in this run require the separately built immutable legacy binary and are executed in the dedicated step below.
+- **PASS:** Legacy Authority Generation integration suite — `3 passed; 0 failed`.
+- **PASS:** Historical Legacy integration suite against immutable upstream v0.5.0 source `364a41976c33347d092902443bbec2def9227e75` — `274 passed; 0 failed`.
+- **PASS:** Exact immutable-v0.5.0-to-VNext isolation matrix — `5 passed; 0 failed`, including the expanded Legacy Init, Authority/transfer, Plan/Subscription, discriminator rejection and Token-2022 TransferHook cases.
+- **PASS:** Codama IDL regeneration and structural equality with the committed Program IDL. Canonical IDL SHA-256: `4b9e4f1e560cb5b1f01117de2e9feef8bcbc7b99f6395d6ad71a2661571b925e` (31 instructions, 12 accounts, 21 defined types, 12 PDAs).
+- **PASS:** VNext SBF/IDL build evidence artifact uploaded by the workflow.
+
+- **SKIPPED, not PASS:** Subscription Squads SDK, sponsored-plan TM06/refund, SDK compatibility, atomic split-transfer and Mainnet ProgramData jobs were outside this changed-path checkpoint and were not executed.
+
+### Disposition
+
+- **PASS:** The exact-source LiteSVM matrix now covers the stated Legacy Revoke/Recovery and Authority account-substitution cases, with state-preservation assertions, against the pinned VNext binary; the immutable v0.5.0 binary also passes the five separate VNext isolation tests.
+- **BLOCKED:** Overall G1 and Program identity/deployment boundary remain open. The Program source still declares the upstream ID `De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44`; Path B's independent SolMint Program ID, key custody and deployment authorization are not established. This test checkpoint does not constitute an independent protocol/security audit or a complete threat-model sign-off.
+- **NOT IMPLEMENTED:** Persistent Fixed/Recurring Lifecycle Registry serialization/PDA and Create/Transfer/Revoke handlers; Subscription production API/DB, Billing Scheduler, Collector, reconciliation/recovery plane, independent verifier and accounting adapter remain unimplemented. Existing Pay verification/accounting must not be reused unchanged for Subscription.
+- **UNKNOWN:** Local Working Tree cleanliness; the remote GitHub connection cannot inspect a local checkout.
+
+### Mutation boundary and next step
+
+Only test files, Product CI source pin and this Progress Ledger were changed. No Production DDL/migration, database data/RLS/grants, secret, keypair, signer, Program ID, Program deployment/upgrade authority, Devnet/Mainnet transaction or account state, customer consent, accounting ledger, customer funds, main-branch merge or release was changed.
+
+Next bounded gate: complete the remaining independent review of Program identity/key custody and the full G1 threat matrix before freezing ABI or beginning Subscription Billing backend/financial operations. Keep Path B identity and deployment outside scope until the separate authorization and independently reviewed custody procedure exist.
