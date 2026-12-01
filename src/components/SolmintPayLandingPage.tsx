@@ -16,42 +16,81 @@ const workflow = [
   { number: '۰۳', title: 'وضعیت پرداخت را پیگیری کنید', description: 'وضعیت پرداخت را در پنل دنبال کنید یا برای اتصال نرم‌افزاری از API و وب‌هوک استفاده کنید.' },
 ];
 
-export const SolmintPayHomeSection: React.FC<Props> = ({ onNavigate }) => (
-  <section id="pay-overview" className="relative overflow-hidden border-b border-white/[0.06] py-16 sm:py-20" aria-labelledby="solmint-pay-home-title" dir="rtl">
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-start lg:gap-14">
-        <div className="space-y-5">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#14F195]/20 bg-[#14F195]/[0.06] px-3 py-1.5 text-[11px] font-extrabold text-[#14F195]">محصول اصلی و فعال سولمینت</span>
-          <h2 id="solmint-pay-home-title" className="text-3xl font-black leading-[1.45] text-white sm:text-4xl">یک مسیر روشن برای دریافت پرداخت رمزارزی</h2>
-          <p className="text-sm leading-8 text-slate-300 sm:text-base">Solmint Pay جریان دریافت پرداخت را برای کسب‌وکارها متمرکز می‌کند: از ساخت لینک و فاکتور تا مشاهده وضعیت و اتصال فنی. هدف این صفحه آن است که قبل از ورود به پنل، دقیقاً بدانید محصول چه کاری انجام می‌دهد.</p>
-          <div className="flex flex-wrap gap-3 pt-1">
-            <a href="/pay" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#14F195] px-5 py-3 text-sm font-black text-[#04130d] transition hover:bg-[#55f7b3]">ورود به پنل پذیرندگان <ArrowLeft className="h-4 w-4" aria-hidden="true" /></a>
-            <a href="/api-docs/" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.035] px-5 py-3 text-sm font-bold text-slate-200 transition hover:border-[#14F195]/30 hover:text-white">مستندات API <ArrowUpLeft className="h-4 w-4" aria-hidden="true" /></a>
-          </div>
+export const SolmintPayHomeSection: React.FC<Props> = () => (
+  <section id="pay-overview" className="relative isolate overflow-hidden border-b border-white/[0.06] py-16 sm:py-20 lg:py-24" aria-labelledby="solmint-pay-home-title" dir="rtl">
+    <div className="pointer-events-none absolute -left-40 top-16 -z-10 h-80 w-80 rounded-full bg-[#9945FF]/[0.07] blur-[100px]" aria-hidden="true" />
+    <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <header className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-[#14F195]/20 bg-[#14F195]/[0.06] px-3.5 py-2 text-[10px] font-extrabold text-[#9af7ce] sm:text-[11px]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#14F195]" aria-hidden="true" />
+          ابزارهای اصلی Solmint Pay
+        </span>
+        <h2 id="solmint-pay-home-title" className="mt-5 text-2xl font-black leading-[1.5] text-white sm:text-3xl lg:text-4xl">
+          از ساخت درخواست تا پیگیری پرداخت؛
+          <span className="block text-[#14F195]">یک جریان مشخص برای کسب‌وکار</span>
+        </h2>
+        <p className="mt-4 max-w-3xl text-sm leading-8 text-slate-400 sm:text-base sm:leading-9">
+          Solmint Pay ابزارهای دریافت و مدیریت پرداخت رمزارزی را در کنار هم قرار می‌دهد. از لینک پرداخت و فاکتور شروع کنید و در صورت نیاز، جزئیات فنی اتصال را در مستندات API و وب‌هوک دنبال کنید.
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a href="/pay" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#14F195] px-5 py-3 text-xs font-black text-[#04130d] transition duration-300 hover:-translate-y-0.5 hover:bg-[#6af8bd] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14F195]">
+            ورود به پنل پذیرندگان <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a href="/api-docs/" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.035] px-5 py-3 text-xs font-bold text-slate-200 transition hover:border-[#14F195]/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14F195]">
+            مستندات API <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
+      </header>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          {features.map(({ icon: Icon, title, description }) => (
-            <article key={title} className="rounded-2xl border border-white/[0.09] bg-[#101725]/75 p-5 transition hover:border-[#14F195]/25">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#14F195]/15 bg-[#14F195]/[0.07] text-[#14F195]"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-              <h3 className="mt-4 text-base font-black text-white">{title}</h3>
-              <p className="mt-2 text-xs leading-7 text-slate-400">{description}</p>
+      <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        {features.map(({ icon: Icon, title, description }, index) => (
+          <article key={title} className="solmint-home-feature-card group relative flex min-h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e1522]/85 p-5 sm:p-6">
+            <div className="absolute inset-x-5 top-0 h-px bg-gradient-to-l from-transparent via-[#14F195]/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true" />
+            <div className="flex items-start justify-between gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#14F195]/15 bg-[#14F195]/[0.07] text-[#14F195] transition duration-300 group-hover:scale-105 group-hover:border-[#14F195]/30 group-hover:bg-[#14F195]/[0.12]">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="font-mono text-[10px] font-bold text-slate-600">۰{index + 1}</span>
+            </div>
+            <h3 className="mt-5 text-base font-black text-white">{title}</h3>
+            <p className="mt-2 flex-1 text-xs leading-7 text-slate-400">{description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-8 overflow-hidden rounded-3xl border border-white/[0.09] bg-gradient-to-br from-[#101d2b] via-[#0d1421] to-[#171126] p-5 sm:p-8 lg:mt-10">
+        <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="text-[10px] font-extrabold tracking-wide text-[#14F195]">جریان کار</span>
+            <h3 className="mt-2 text-xl font-black text-white sm:text-2xl">سه گام برای مدیریت یک درخواست پرداخت</h3>
+          </div>
+          <p className="max-w-xl text-xs leading-7 text-slate-400">این مسیر نمای کلی محصول است؛ دسترسی به هر قابلیت بر اساس وضعیت حساب پذیرنده و پیکربندی فعال مشخص می‌شود.</p>
+        </div>
+        <div className="mt-6 grid gap-3 lg:grid-cols-3">
+          {workflow.map((step, index) => (
+            <article key={step.number} className="relative flex gap-4 rounded-2xl border border-white/[0.07] bg-black/15 p-4 sm:p-5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#14F195]/15 bg-[#14F195]/[0.07] text-xs font-black text-[#14F195]">{step.number}</span>
+              <div className="min-w-0">
+                <h4 className="text-sm font-extrabold text-white">{step.title}</h4>
+                <p className="mt-2 text-xs leading-7 text-slate-400">{step.description}</p>
+              </div>
+              {index < workflow.length - 1 && <ArrowLeft className="absolute left-3 top-1/2 hidden h-4 w-4 -translate-y-1/2 text-slate-600 lg:block" aria-hidden="true" />}
             </article>
           ))}
         </div>
       </div>
 
-      <div className="mt-12 rounded-3xl border border-white/[0.08] bg-gradient-to-br from-[#111b29] via-[#0d1421] to-[#141126] p-6 sm:p-8">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div><span className="text-[11px] font-extrabold text-[#14F195]">از شروع تا پیگیری</span><h3 className="mt-2 text-xl font-black text-white sm:text-2xl">فرآیند کار با Solmint Pay</h3></div>
-          <p className="max-w-xl text-xs leading-7 text-slate-400">جزئیات در دسترس ممکن است بر اساس وضعیت حساب پذیرنده و پیکربندی محصول متفاوت باشد.</p>
+      <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#14F195]/15 bg-[#14F195]/[0.035] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-300">
+          <span className="font-extrabold text-white">دارایی‌های پیکربندی‌شده فعلی</span>
+          <span className="rounded-lg border border-white/[0.08] bg-black/15 px-2.5 py-1 font-mono text-[10px] font-bold" dir="ltr">SOL</span>
+          <span className="rounded-lg border border-white/[0.08] bg-black/15 px-2.5 py-1 font-mono text-[10px] font-bold" dir="ltr">USDC</span>
+          <span className="rounded-lg border border-white/[0.08] bg-black/15 px-2.5 py-1 font-mono text-[10px] font-bold" dir="ltr">USDT</span>
+          <span className="text-[10px] text-slate-500">روی شبکه سولانا</span>
         </div>
-        <div className="mt-7 grid gap-3 lg:grid-cols-3">
-          {workflow.map(step => <div key={step.number} className="flex gap-4 rounded-2xl border border-white/[0.07] bg-black/15 p-5">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#14F195]/10 text-xs font-black text-[#14F195]">{step.number}</span>
-            <div><h4 className="text-sm font-extrabold text-white">{step.title}</h4><p className="mt-2 text-xs leading-7 text-slate-400">{step.description}</p></div>
-          </div>)}
-        </div>
+        <a href="/solmint-pay" className="inline-flex min-h-9 shrink-0 items-center gap-1.5 text-xs font-extrabold text-[#14F195] transition hover:text-white">
+          جزئیات کامل محصول <ArrowUpLeft className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
       </div>
     </div>
   </section>
