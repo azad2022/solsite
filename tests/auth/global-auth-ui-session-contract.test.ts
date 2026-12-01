@@ -24,7 +24,7 @@ test('Header exposes guest account sign-in separately from an active Better Auth
   assert.ok(headerSource.includes('aria-label="ورود / ثبت‌نام"'));
   assert.ok(headerSource.includes('title="خروج از حساب"'));
 
-  const guestAuthEntryTitles = [...headerSource.matchAll(/title="ورود / ثبت‌نام"/g)].length;
+  const guestAuthEntryTitles = headerSource.split('title="ورود / ثبت‌نام"').length - 1;
   assert.equal(guestAuthEntryTitles, 2, 'desktop and mobile account entry must remain available only in the guest UI branches');
 });
 
