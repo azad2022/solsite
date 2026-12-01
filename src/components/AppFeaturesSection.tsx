@@ -46,7 +46,7 @@ export const AppFeaturesSection: React.FC = () => (
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {roadmap.map(({ icon: Icon, eyebrow, title, description, href, action, planned }) => (
-          <article key={title} className={`flex min-h-full flex-col rounded-2xl border p-5 transition-colors ${planned ? 'border-white/[0.08] bg-[#101725]/55' : 'border-[#14F195]/20 bg-[#14F195]/[0.035]'}`}>
+          <article key={title} className={`solmint-home-feature-card flex min-h-full flex-col rounded-2xl border p-5 transition-colors ${planned ? 'border-white/[0.08] bg-[#101725]/55' : 'border-[#14F195]/20 bg-[#14F195]/[0.035]'}`}>
             <div className="flex items-center justify-between gap-3">
               <span className={`text-[11px] font-extrabold ${planned ? 'text-slate-400' : 'text-[#14F195]'}`}>{eyebrow}</span>
               <span className={`flex h-10 w-10 items-center justify-center rounded-xl border ${planned ? 'border-white/[0.08] bg-white/[0.03] text-slate-300' : 'border-[#14F195]/15 bg-[#14F195]/[0.07] text-[#14F195]'}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
