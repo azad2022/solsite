@@ -422,15 +422,22 @@ try {
   const guestLoginButton = guestPage.locator('header button[aria-label="ورود / ثبت‌نام"]:visible');
   await guestLoginButton.waitFor({ state: 'visible', timeout: 10000 });
   assert.equal(await guestLoginButton.count(), 1, 'Desktop header must expose exactly one visible login/register control.');
-  await guestPage.getByRole('link', { name: 'درگاه پرداخت', exact: true }).waitFor({ state: 'visible', timeout: 10000 });
-  await guestPage.getByRole('link', { name: 'درگاه پرداخت', exact: true }).click();
-  assert.equal(new URL(await guestPage.url()).pathname, '/', 'Guest Pay navigation must not enter /pay.');
+  // The account entry owns sign-in/registration; the public Pay link must
+  // navigate to its indexable marketing landing page without opening auth.
+  await guestLoginButton.click();
   const authDialog = guestPage.getByRole('dialog');
   await authDialog.waitFor({ state: 'visible', timeout: 10000 });
   await authDialog.getByRole('heading', { name: 'ورود به حساب', exact: true }).waitFor({ state: 'visible', timeout: 10000 });
   await authDialog.getByRole('button', { name: 'ساخت حساب جدید', exact: true }).click();
   await authDialog.getByRole('heading', { name: 'ایجاد حساب', exact: true }).waitFor({ state: 'visible', timeout: 10000 });
   await guestPage.locator('[aria-label="بستن پنجره ورود"]').click();
+
+  await guestPage.getByRole('link', { name: 'درگاه پرداخت', exact: true }).waitFor({ state: 'visible', timeout: 10000 });
+  await guestPage.getByRole('link', { name: 'درگاه پرداخت', exact: true }).click();
+  await guestPage.waitForURL((url) => url.pathname === '/solmint-pay', { timeout: 10000 });
+  assert.equal(new URL(await guestPage.url()).pathname, '/solmint-pay', 'Guest Pay marketing navigation must reach /solmint-pay, not the protected dashboard.');
+  assert.equal(await guestPage.getByRole('dialog').count(), 0, 'Public Pay marketing navigation must not force authentication.');
+  console.log('PAY_GUEST_MARKETING_NAVIGATION_PRODUCTION_E2E PASS');
 
   await guestPage.goto(ORIGIN + '/pay', { waitUntil: 'domcontentloaded' });
   await guestPage.waitForFunction(() => window.location.pathname === '/', { timeout: 10000 });
