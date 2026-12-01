@@ -1,266 +1,51 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown } from 'lucide-react';
+import React from 'react';
 
-interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
-  category: string;
-}
-
-const FAQ_ITEMS: FaqItem[] = [
+const faqs = [
   {
-    id: 'faq-1',
-    category: 'معرفی اپلیکیشن',
-    question: 'اپلیکیشن سولمینت (SolMint) چیست و چه کارهایی می‌توان با آن انجام داد؟',
-    answer: 'سولمینت یک اپلیکیشن اندرویدی برای کار با شبکه Solana است که قابلیت‌هایی مانند کیف پول غیرامانی، مدیریت SOL و توکن‌ها، ساخت توکن، ساخت Meme Coin، ساخت و Mint NFT، Swap، سوزاندن توکن، بازیابی Rent، انتقال گروهی دارایی‌ها، ایجاد استخر CPMM و مدیریت برخی عملیات مرتبط با نقدینگی را در یک محیط واحد ارائه می‌کند.'
+    question: 'Solmint Pay چیست؟',
+    answer: 'Solmint Pay درگاه دریافت و مدیریت پرداخت رمزارزی روی شبکه سولاناست. ابزارهایی مانند لینک پرداخت، فاکتور، پنل پذیرندگان و اتصال فنی از طریق API و وب‌هوک در اختیار کسب‌وکار قرار می‌گیرد.',
   },
   {
-    id: 'faq-2',
-    category: 'کیف پول',
-    question: 'آیا سولمینت یک کیف پول غیرامانی (Non-Custodial) است؟',
-    answer: 'بله. مدل کیف پول سولمینت غیرامانی است؛ یعنی کنترل کلیدهای کیف پول و امضای تراکنش‌ها در اختیار کاربر باقی می‌ماند و عملیات بلاکچینی از طریق دستگاه کاربر انجام می‌شود. وب‌سایت solmint.ir نقش معرفی و آموزش اپلیکیشن را دارد و جایگزین کیف پول یا نگهدارنده دارایی کاربر نیست.'
+    question: 'برای شروع استفاده از درگاه از کجا باید اقدام کنم؟',
+    answer: 'از مسیر ورود به پنل پذیرندگان وارد Solmint Pay شوید. امکانات در دسترس و مراحل بعدی بر اساس وضعیت حساب و پیکربندی محصول در پنل نمایش داده می‌شود.',
   },
   {
-    id: 'faq-3',
-    category: 'کیف پول',
-    question: 'چگونه در سولمینت کیف پول سولانا ایجاد یا بازیابی کنم؟',
-    answer: 'پس از ورود به بخش کیف پول، می‌توانید فرآیند ایجاد کیف پول یا بازیابی کیف پول موجود را دنبال کنید. در زمان ایجاد یا بازیابی، اطلاعات بازیابی را با دقت و به‌صورت آفلاین نگهداری کنید و هرگز عبارت بازیابی یا کلید خصوصی را در اختیار شخص دیگری قرار ندهید.'
+    question: 'چه دارایی‌هایی در Solmint Pay پیکربندی شده‌اند؟',
+    answer: 'پیکربندی فعلی محصول شامل SOL، USDC و USDT روی شبکه سولاناست. پیش از پرداخت، دارایی و شبکه درج‌شده در درخواست پرداخت را با کیف پول خود تطبیق دهید.',
   },
   {
-    id: 'faq-4',
-    category: 'امنیت',
-    question: 'آیا برای استفاده از سولمینت باید عبارت بازیابی یا کلید خصوصی خود را در وب‌سایت وارد کنم؟',
-    answer: 'خیر. وب‌سایت solmint.ir برای معرفی و آموزش است. اطلاعات حساس کیف پول را در وب‌سایت، پیام‌رسان‌ها، فرم‌های ناشناس یا برای پشتیبانی ارسال نکنید. عبارت بازیابی و کلید خصوصی باید فقط در محیط امن خود اپلیکیشن و مطابق فرآیند رسمی کیف پول استفاده شوند.'
+    question: 'آیا برای دریافت پرداخت باید برنامه‌نویسی بلد باشم؟',
+    answer: 'برای شروع می‌توانید از جریان لینک پرداخت و فاکتور در پنل پذیرندگان استفاده کنید. برای اتصال مستقیم به سایت یا نرم‌افزار کسب‌وکار، مستندات API و وب‌هوک مسیر فنی را توضیح می‌دهد.',
   },
   {
-    id: 'faq-5',
-    category: 'امنیت',
-    question: 'اگر گوشی من گم یا خراب شود، چگونه کیف پولم را بازیابی کنم؟',
-    answer: 'بازیابی کیف پول به اطلاعات بازیابی آن وابسته است. عبارت بازیابی را در زمان ایجاد کیف پول به‌صورت امن و آفلاین نگهداری کنید. بدون اطلاعات لازم برای بازیابی، هیچ سرویس غیرامانی نمی‌تواند مالکیت کیف پول را برای شما بازگرداند.'
+    question: 'آیا ساخت میم‌کوین، توکن و NFT در حال حاضر فعال است؟',
+    answer: 'خیر. این ابزارها بخشی از نقشه راه توسعه اکوسیستم سولمینت هستند و در حال حاضر نباید آن‌ها را قابلیت قابل استفاده محصول در نظر گرفت. زمان انتشار پس از آماده‌شدن و آزمایش نسخه واقعی اعلام می‌شود.',
   },
   {
-    id: 'faq-6',
-    category: 'توکن سولانا',
-    question: 'آیا می‌توانم بدون برنامه‌نویسی در سولمینت توکن سولانا بسازم؟',
-    answer: 'بله. بخش ساخت توکن برای ایجاد توکن روی شبکه Solana طراحی شده است و اطلاعاتی مانند نام، نماد، عرضه و تعداد اعشار را در فرآیند ایجاد در اختیار شما قرار می‌دهد. تراکنش نهایی باید توسط خود کاربر بررسی و امضا شود.'
+    question: 'آیا کیف پول سولانا از اکوسیستم حذف شده است؟',
+    answer: 'خیر. کیف پول سولانا به‌عنوان محصول مکمل و بخشی از اکوسیستم باقی می‌ماند؛ با این تفاوت که تمرکز اصلی وب‌سایت و مسیر معرفی محصول روی Solmint Pay قرار گرفته است.',
   },
-  {
-    id: 'faq-7',
-    category: 'توکن سولانا',
-    question: 'هنگام ساخت توکن چه اطلاعاتی باید تعیین کنم؟',
-    answer: 'بسته به نوع توکن و گزینه‌های فعال، اطلاعاتی مانند نام توکن، Symbol، مقدار Supply، تعداد Decimals و اطلاعات مربوط به Metadata و تصویر توکن مورد نیاز است. قبل از ارسال تراکنش، این مقادیر را با دقت بررسی کنید زیرا برخی تنظیمات پس از ایجاد توکن قابل تغییر نیستند یا به Authorityهای مربوط به Mint وابسته‌اند.'
-  },
-  {
-    id: 'faq-8',
-    category: 'Meme Coin',
-    question: 'چگونه با سولمینت یک Meme Coin روی Solana ایجاد کنم؟',
-    answer: 'در بخش Meme Coin اطلاعات اصلی پروژه مانند نام، نماد، تصویر و پارامترهای توکن را تعیین می‌کنید، سپس تراکنش‌های لازم ساخته و پس از بررسی توسط کاربر امضا می‌شوند. سولمینت ابزار ایجاد و مدیریت را فراهم می‌کند؛ اعتبار، کاربرد و ارزش بازار یک Meme Coin به خود پروژه و بازار وابسته است.'
-  },
-  {
-    id: 'faq-9',
-    category: 'Authority توکن',
-    question: 'Mint Authority و Freeze Authority در توکن سولانا چه اهمیتی دارند؟',
-    answer: 'Mint Authority تعیین می‌کند چه حسابی اختیار ایجاد واحدهای جدید توکن را دارد و Freeze Authority می‌تواند در شرایط مربوط به Token Program برای حساب‌های توکن محدودیت ایجاد کند. سولمینت در جریان ساخت و مدیریت توکن، گزینه‌های مرتبط با Authority را در اختیار کاربر قرار می‌دهد تا بتواند وضعیت موردنظر خود را انتخاب و تراکنش را بررسی کند.'
-  },
-  {
-    id: 'faq-10',
-    category: 'NFT',
-    question: 'آیا می‌توان با سولمینت NFT روی شبکه Solana ساخت و Mint کرد؟',
-    answer: 'بله. بخش NFT سولمینت برای ایجاد و Mint دارایی‌های NFT در اکوسیستم Solana طراحی شده است. در فرآیند ساخت می‌توانید اطلاعات اثر و Metadata موردنیاز را تنظیم کنید و سپس تراکنش را در کیف پول خود بررسی و امضا کنید.'
-  },
-  {
-    id: 'faq-11',
-    category: 'NFT',
-    question: 'برای ساخت NFT چه اطلاعاتی لازم است؟',
-    answer: 'معمولاً به اطلاعاتی مانند نام اثر، تصویر یا فایل مربوط به اثر، توضیحات و اطلاعات Metadata نیاز دارید. بسته به نوع فرآیند NFT و تنظیمات انتخاب‌شده، اطلاعات تکمیلی مانند Royalty نیز ممکن است مورد استفاده قرار گیرد.'
-  },
-  {
-    id: 'faq-12',
-    category: 'Swap',
-    question: 'Swap در سولمینت چیست و چگونه کار می‌کند؟',
-    answer: 'بخش Swap برای تبدیل یک دارایی Solana به دارایی دیگر از مسیرهای نقدینگی و زیرساخت Jupiter طراحی شده است. کاربر توکن ورودی، توکن مقصد و مقدار را انتخاب می‌کند، Quote را بررسی می‌کند و پس از تأیید، تراکنش Swap را در کیف پول خود امضا و ارسال می‌کند.'
-  },
-  {
-    id: 'faq-13',
-    category: 'Swap',
-    question: 'قبل از انجام Swap چه مواردی را باید بررسی کنم؟',
-    answer: 'توکن ورودی و خروجی، مقدار Swap، نرخ یا Quote، میزان Slippage، کارمزد شبکه و مقدار SOL موردنیاز برای انجام تراکنش را بررسی کنید. همچنین آدرس Mint توکن‌ها را در موارد حساس کنترل کنید تا دارایی اشتباه را انتخاب نکنید.'
-  },
-  {
-    id: 'faq-14',
-    category: 'Burn',
-    question: 'قابلیت Burn در سولمینت چه کاربردی دارد؟',
-    answer: 'Burn برای سوزاندن واحدهای یک توکن و کاهش موجودی آن Token Account طراحی شده است. مقدار سوزاندن از موجودی واقعی حساب توکن محاسبه می‌شود و تراکنش پس از بررسی کاربر امضا و روی شبکه Solana ارسال می‌شود.'
-  },
-  {
-    id: 'faq-15',
-    category: 'Burn',
-    question: 'آیا می‌توان چند توکن را به‌صورت گروهی Burn کرد؟',
-    answer: 'بله. سولمینت قابلیت Batch Burn را برای پردازش چند Token Account فراهم می‌کند. هر توکن باید با Mint مربوط به خودش پردازش شود و موجودی حساب توکن همان دارایی مبنای محاسبه Burn قرار می‌گیرد.'
-  },
-  {
-    id: 'faq-16',
-    category: 'Rent Recovery',
-    question: 'Rent Recovery در سولانا چیست و سولمینت چگونه از آن استفاده می‌کند؟',
-    answer: 'برخی حساب‌های روی Solana برای ایجاد و نگهداری به مقدار مشخصی SOL به‌عنوان Rent-Exemption نیاز دارند. وقتی یک Token Account دیگر موردنیاز نیست و شرایط بسته‌شدن آن فراهم باشد، بستن حساب می‌تواند SOL مرتبط با آن حساب را به مقصد مجاز بازگرداند. سولمینت ابزار شناسایی و مدیریت این حساب‌ها را ارائه می‌کند.'
-  },
-  {
-    id: 'faq-17',
-    category: 'انتقال دارایی',
-    question: 'آیا سولمینت از انتقال گروهی SOL و توکن‌ها پشتیبانی می‌کند؟',
-    answer: 'بله. بخش انتقال گروهی برای ارسال SOL یا توکن‌ها به چند مقصد طراحی شده است. قبل از ارسال، آدرس تمام گیرندگان، نوع دارایی و مقدار هر انتقال را بررسی کنید؛ تراکنش‌های بلاکچینی پس از تأیید شبکه معمولاً قابل برگشت نیستند.'
-  },
-  {
-    id: 'faq-18',
-    category: 'Raydium CPMM',
-    question: 'آیا می‌توان با سولمینت استخر نقدینگی CPMM ایجاد کرد؟',
-    answer: 'بله. سولمینت بخشی برای کار با استخرهای CPMM در اکوسیستم Raydium دارد. در این فرآیند باید جفت دارایی و مقادیر موردنظر را تعیین کنید و سپس تراکنش‌های مرتبط با ایجاد یا تأمین نقدینگی را بررسی و امضا کنید.'
-  },
-  {
-    id: 'faq-19',
-    category: 'نقدینگی و LP',
-    question: 'LP Token چیست و چه ارتباطی با استخر نقدینگی دارد؟',
-    answer: 'وقتی در یک استخر نقدینگی مشارکت می‌کنید، پروتکل می‌تواند نماینده‌ای از سهم شما در استخر ایجاد کند که معمولاً با عنوان LP Token شناخته می‌شود. مدیریت، سوزاندن یا قفل‌کردن LP باید با دقت انجام شود زیرا این عملیات می‌تواند بر دسترسی شما به موقعیت نقدینگی اثر بگذارد.'
-  },
-  {
-    id: 'faq-20',
-    category: 'تراکنش‌ها',
-    question: 'چگونه وضعیت تراکنش‌های سولمینت را بررسی کنم؟',
-    answer: 'پس از ارسال تراکنش، Signature تراکنش را می‌توانید برای پیگیری وضعیت آن در شبکه Solana استفاده کنید. سولمینت همچنین بخش تاریخچه تراکنش‌ها را برای مشاهده فعالیت‌های کیف پول در اختیار کاربر قرار می‌دهد. در صورت تأخیر شبکه، قبل از ارسال دوباره تراکنش، ابتدا وضعیت تراکنش قبلی را بررسی کنید.'
-  },
-  {
-    id: 'faq-21',
-    category: 'کارمزد',
-    question: 'کارمزد استفاده از سولمینت چقدر است؟',
-    answer: 'هزینه نهایی هر عملیات به نوع تراکنش، وضعیت شبکه Solana، عملیات پروتکل‌های شخص ثالث و در برخی قابلیت‌ها به پارامترهای همان سرویس بستگی دارد. کارمزد شبکه را با هزینه احتمالی سرویس یا پروتکل اشتباه نگیرید و قبل از تأیید تراکنش مقدار نهایی را بررسی کنید.'
-  },
-  {
-    id: 'faq-22',
-    category: 'تراکنش ناموفق',
-    question: 'اگر یک تراکنش در سولمینت ناموفق شود چه کاری انجام دهم؟',
-    answer: 'ابتدا Signature تراکنش و وضعیت آن را روی شبکه بررسی کنید. سپس موجودی SOL برای پرداخت کارمزد، موجودی Token Account، وضعیت حساب مقصد، مقدار دارایی و پارامترهای عملیات را بررسی کنید. از ارسال چندباره یک تراکنش بدون بررسی وضعیت تراکنش قبلی خودداری کنید.'
-  },
-  {
-    id: 'faq-23',
-    category: 'توکن‌ها',
-    question: 'چرا یک توکن در کیف پول من نمایش داده نمی‌شود؟',
-    answer: 'نمایش توکن به وجود Token Account مناسب، اطلاعات Mint، وضعیت شبکه و اطلاعاتی که از RPC دریافت می‌شود وابسته است. اگر توکن جدیدی ساخته یا دریافت کرده‌اید، ابتدا Mint Address و شبکه انتخاب‌شده را بررسی کنید و سپس موجودی و Token Account مربوط به آن را بررسی کنید.'
-  },
-  {
-    id: 'faq-24',
-    category: 'امنیت',
-    question: 'آیا سولمینت می‌تواند دارایی‌های کیف پول من را بدون اجازه من منتقل کند؟',
-    answer: 'در مدل غیرامانی، انتقال دارایی‌های متعلق به کیف پول به امضای معتبر تراکنش نیاز دارد. اطلاعات حساس کیف پول را در اختیار هیچ فرد یا وب‌سایتی قرار ندهید و همیشه جزئیات تراکنش و مقصد را قبل از امضا بررسی کنید.'
-  },
-  {
-    id: 'faq-25',
-    category: 'درگاه پرداخت',
-    question: 'Solmint Pay چه خدماتی ارائه می‌کند؟',
-    answer: 'Solmint Pay ابزارهای دریافت و مدیریت پرداخت رمزارزی روی شبکه سولانا را فراهم می‌کند؛ از لینک پرداخت و فاکتور تا پیگیری تراکنش‌ها و ابزارهای اتصال فنی. جزئیات فعال‌بودن هر قابلیت را در پنل و مستندات رسمی بررسی کنید.'
-  },
-  {
-    id: 'faq-26',
-    category: 'شبکه Solana',
-    question: 'سولمینت روی کدام شبکه کار می‌کند؟',
-    answer: 'قابلیت‌های اصلی اپلیکیشن برای شبکه Solana طراحی شده‌اند. هنگام انجام هر عملیات، شبکه و آدرس‌های Mint را بررسی کنید تا تراکنش را روی محیط موردنظر خود انجام دهید.'
-  },
-  {
-    id: 'faq-27',
-    category: 'آموزش',
-    question: 'آیا برای استفاده از قابلیت‌های سولمینت آموزش مرحله‌به‌مرحله وجود دارد؟',
-    answer: 'بله. در وب‌سایت solmint.ir بخش «راهنمای کامل اپلیکیشن» برای آموزش استفاده از قابلیت‌های اصلی اپلیکیشن در نظر گرفته شده است. برای هر عملیات، ابتدا آموزش مربوط به همان قابلیت را مطالعه کنید و سپس تراکنش را در اپلیکیشن انجام دهید.'
-  },
-  {
-    id: 'faq-28',
-    category: 'مفهوم غیرامانی',
-    question: 'تفاوت کیف پول غیرامانی سولمینت با یک صرافی متمرکز چیست؟',
-    answer: 'در کیف پول غیرامانی، کاربر کنترل کلیدهای کیف پول و امضای تراکنش‌ها را در اختیار دارد؛ در یک صرافی متمرکز معمولاً دارایی‌ها تحت زیرساخت و حساب‌های آن سرویس نگهداری می‌شوند. سولمینت برای استفاده مستقیم کاربر از شبکه Solana و پروتکل‌های آن طراحی شده است و نباید با یک حساب صرافی متمرکز اشتباه گرفته شود.'
-  }
 ];
 
-export const FaqSection: React.FC = () => {
-  const [openId, setOpenId] = useState<string | null>('faq-1');
-
-  const toggleAccordion = (id: string) => {
-    setOpenId(openId === id ? null : id);
-  };
-
-  return (
-    <section id="faq-section" className="py-20 border-b border-white/5 relative" dir="rtl">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-12">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-center space-y-4 max-w-2xl mx-auto"
-        >
-          <div className="text-xs font-bold text-[#14F195] tracking-wide">راهنمای کاربران SolMint</div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white">
-            سوالات متداول <span className="bg-gradient-to-r from-[#9945FF] to-[#14F195] bg-clip-text text-transparent">سولمینت</span>
-          </h2>
-          <p className="text-slate-400 text-sm leading-7">
-            پاسخ به پرسش‌های رایج درباره کیف پول، امنیت، ساخت توکن، Meme Coin، NFT، Swap، Burn، انتقال دارایی، نقدینگی و استفاده از اپلیکیشن اندروید سولمینت.
-          </p>
-        </motion.div>
-
-        <div className="space-y-3">
-          {FAQ_ITEMS.map((item, index) => {
-            const isOpen = openId === item.id;
-            return (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-20px" }}
-                transition={{ duration: 0.45, delay: Math.min(index, 8) * 0.04, ease: "easeOut" }}
-                className={`bg-[#101020]/80 rounded-3xl border transition-colors backdrop-blur-xl overflow-hidden ${
-                  isOpen ? 'border-[#9945FF]/50 bg-[#101020]' : 'border-white/10 hover:border-white/20'
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`${item.id}-answer`}
-                  onClick={() => toggleAccordion(item.id)}
-                  className="w-full text-right p-6 flex items-center justify-between gap-4 cursor-pointer"
-                >
-                  <span className="font-bold text-sm sm:text-base text-white flex items-center gap-3">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#14F195] shrink-0" aria-hidden="true"></span>
-                    <span>{item.question}</span>
-                  </span>
-                  <div className={`p-2 rounded-xl bg-white/5 text-slate-400 transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180 text-[#14F195]' : ''}`}>
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`${item.id}-answer`}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="px-6 pb-6 pt-1 text-slate-300 text-xs sm:text-sm leading-7 border-t border-white/5"
-                    >
-                      <p className="bg-black/40 p-4 rounded-2xl border border-white/5">
-                        {item.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        <div className="text-center text-xs text-slate-500 leading-6">
-          برای آموزش کامل هر قابلیت، راهنمای استفاده از اپلیکیشن را در بخش «راهنمای کامل سولمینت» مطالعه کنید.
-        </div>
+export const FaqSection: React.FC = () => (
+  <section id="faq-section" className="border-b border-white/[0.06] py-16 sm:py-20" dir="rtl" aria-labelledby="faq-section-title">
+    <div className="mx-auto max-w-4xl space-y-8 px-4 sm:px-6">
+      <header className="space-y-3 text-center">
+        <span className="text-[11px] font-extrabold text-[#14F195]">پاسخ‌های روشن</span>
+        <h2 id="faq-section-title" className="text-3xl font-black text-white sm:text-4xl">سوالات متداول درباره Solmint Pay</h2>
+        <p className="text-sm leading-7 text-slate-400">اطلاعات اصلی درباره درگاه پرداخت فعلی و جایگاه ابزارهای آینده سولمینت.</p>
+      </header>
+      <div className="space-y-3">
+        {faqs.map((faq, index) => (
+          <details key={faq.question} open={index === 0} className="group rounded-2xl border border-white/[0.08] bg-[#101725]/65 p-5 open:border-[#14F195]/20 open:bg-[#101725]/90">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold text-white marker:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14F195]">
+              <span>{faq.question}</span>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.09] text-[#14F195] transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p className="mt-4 border-t border-white/[0.07] pt-4 text-xs leading-8 text-slate-400 sm:text-sm">{faq.answer}</p>
+          </details>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
