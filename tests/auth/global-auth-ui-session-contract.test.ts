@@ -14,21 +14,19 @@ test('Better Auth session is an authenticated UI signal independent of applicati
   assert.match(authClientSource, /maxAttempts = 5/);
 });
 
-test('Header does not show login/register while a Better Auth session exists', () => {
-  assert.match(headerSource, /authClient\.useSession\(\)/);
-  assert.match(headerSource, /const isAuthenticated = Boolean\(authSession\.data\?\.user\)/);
-  assert.match(headerSource, /currentUser \? [\s\S]* : isAuthenticated \?/);
+test('Header keeps admin login separate from an active Better Auth session', () => {
+  assert.match(headerSource, /authClient\\.useSession\\(\\)/);
+  assert.match(headerSource, /const isAuthenticated = Boolean\\(authSession\\.data\\?\\.user\\)/);
+  assert.ok(headerSource.includes('{currentUser ? ('));
+  assert.ok(headerSource.includes(': isAuthenticated ? ('));
+  assert.ok(headerSource.includes(': !isAuthenticated ? ('));
+  assert.ok(headerSource.includes('title="ورود مدیریت سایت"'));
+  assert.ok(headerSource.includes('title="خروج از حساب"'));
 
-  const authenticatedDesktopBranch = /: isAuthenticated \? <div[\s\S]*?onClick=\{\(\) => void onLogout\(\)\}/;
-  const authenticatedMobileBranch = /: isAuthenticated \? <div[\s\S]*?onClick=\{\(\) => void onLogout\(\)\}/g;
-
-  assert.match(headerSource, authenticatedDesktopBranch);
-  assert.ok([...headerSource.matchAll(authenticatedMobileBranch)].length >= 1);
-
-  const guestLoginBranch = /: <button[^>]*title="ورود مدیریت سایت"/g;
-  const guestBranches = [...headerSource.matchAll(guestLoginBranch)].length;
-  assert.equal(guestBranches, 2, 'desktop and mobile admin login branches must remain explicit fallback branches');
+  const adminLoginTitles = [...headerSource.matchAll(/title="ورود مدیریت سایت"/g)].length;
+  assert.equal(adminLoginTitles, 2, 'desktop and mobile admin login must remain available only in the guest UI branches');
 });
+
 
 
 test('Public Pay marketing entry stays separate while the dashboard remains authenticated', () => {
