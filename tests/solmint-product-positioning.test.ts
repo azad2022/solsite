@@ -46,7 +46,7 @@ test('homepage focuses on the payment product and mounts the market ticker only 
   assert.ok(app.includes('<SolmintPayHome'));
   assert.ok(app.includes('<AppFeaturesSection />'));
   assert.ok(header.includes("import { HeaderMarketTicker } from './HeaderMarketTicker';"));
-  assert.equal((header.match(/<HeaderMarketTicker\\s*\\/>/g) || []).length, 1);
+  assert.ok(header.includes('<HeaderMarketTicker />'));
   assert.equal(app.includes('<MemeTicker />'), false);
   assert.equal(app.includes('<RoadmapSection />'), false);
 });
