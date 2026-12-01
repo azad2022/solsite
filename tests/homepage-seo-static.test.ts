@@ -21,7 +21,7 @@ test('homepage initial SEO metadata is internally consistent', () => {
   const ogTitle = indexHtml.match(/<meta property="og:title" content="([^"]+)"\s*\/>/i)?.[1];
   const canonical = indexHtml.match(/<link rel="canonical" href="([^"]+)"\s*\/>/i)?.[1];
 
-  assert.equal(title, 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay');
+  assert.equal(title, 'سولمینت | درگاه پرداخت رمزارزی Solmint Pay و اکوسیستم سولانا');
   assert.equal(ogTitle, title);
   assert.equal(canonical, 'https://solmint.ir/');
   assert.doesNotMatch(indexHtml, /solmint-hydrating/);
