@@ -25,9 +25,9 @@ test('Header does not show login/register while a Better Auth session exists', (
   assert.match(headerSource, authenticatedDesktopBranch);
   assert.ok([...headerSource.matchAll(authenticatedMobileBranch)].length >= 1);
 
-  const guestLoginBranch = /: <button[^>]*title="ورود \/ ثبت‌نام"/g;
+  const guestLoginBranch = /: <button[^>]*title="ورود مدیریت سایت"/g;
   const guestBranches = [...headerSource.matchAll(guestLoginBranch)].length;
-  assert.equal(guestBranches, 2, 'desktop and mobile guest branches must remain explicit fallback branches');
+  assert.equal(guestBranches, 2, 'desktop and mobile admin login branches must remain explicit fallback branches');
 });
 
 
