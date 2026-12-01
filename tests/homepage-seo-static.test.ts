@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 
 const indexHtml = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const heroSource = fs.readFileSync(new URL('../src/components/HeroSection.tsx', import.meta.url), 'utf8');
+const heroSource = fs.readFileSync(new URL('../src/components/HomeExperience.tsx', import.meta.url), 'utf8');
 const headersFile = fs.readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
 
 test('homepage exposes exactly one crawlable H1 in initial HTML', () => {
@@ -30,7 +30,8 @@ test('homepage initial SEO metadata is internally consistent', () => {
 test('rendered Hero keeps a single matching H1', () => {
   const h1Matches = heroSource.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
-  assert.ok(heroSource.includes('درگاه پرداخت ارز دیجیتال'));
+  assert.ok(heroSource.includes('درگاه پرداخت رمزارزی'));
+  assert.ok(heroSource.includes('سولمینت؛ مسیر روشن'));
   assert.ok(heroSource.includes('Solmint Pay'));
 });
 
@@ -57,7 +58,8 @@ test('homepage static HTML explains the active payment product and keeps roadmap
 });
 
 test('homepage Hero describes the actual payment gateway instead of generic crypto creation', () => {
-  assert.ok(heroSource.includes('درگاه پرداخت ارز دیجیتال'));
+  assert.ok(heroSource.includes('درگاه پرداخت رمزارزی'));
+  assert.ok(heroSource.includes('سولمینت؛ مسیر روشن'));
   assert.ok(heroSource.includes('ورود به پنل پذیرندگان'));
   assert.ok(heroSource.includes('Solmint Pay'));
 });
