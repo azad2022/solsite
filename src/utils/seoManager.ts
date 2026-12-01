@@ -16,8 +16,8 @@ export const SITE_DOMAIN = 'https://solmint.ir';
 export const ROUTES_SEO_MAP: Record<string, RouteSeoInfo> = {
   '/': {
     path: '/',
-    title: 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay',
-    description: 'درگاه پرداخت رمزارزی Solmint Pay برای دریافت و مدیریت پرداخت روی شبکه سولانا؛ با لینک پرداخت، فاکتور، صفحه پرداخت میزبانی‌شده و ابزارهای API و وب‌هوک.',
+    title: 'سولمینت | درگاه پرداخت رمزارزی Solmint Pay و اکوسیستم سولانا',
+    description: 'سولمینت، اکوسیستم محصولات سولانا با تمرکز بر درگاه پرداخت رمزارزی Solmint Pay؛ آشنایی با محصول اصلی، ابزارهای مکمل و آموزش‌های کاربردی.',
     canonical: `${SITE_DOMAIN}/`,
     ogType: 'website',
     ogImage: `${SITE_DOMAIN}/images/solmint-banner.jpg`,
@@ -26,8 +26,8 @@ export const ROUTES_SEO_MAP: Record<string, RouteSeoInfo> = {
   },
   '/solmint-pay': {
     path: '/solmint-pay',
-    title: 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay',
-    description: 'معرفی درگاه پرداخت رمزارزی سولمینت پی برای کسب‌وکارها؛ مدیریت لینک پرداخت، فاکتور، پرداخت میزبانی‌شده، تراکنش‌ها و اتصال API روی شبکه سولانا.',
+    title: 'درگاه پرداخت رمزارزی Solmint Pay برای کسب‌وکارها | سولمینت',
+    description: 'درگاه پرداخت رمزارزی Solmint Pay برای کسب‌وکارها؛ ساخت لینک پرداخت و فاکتور، پیگیری تراکنش‌ها و اتصال نرم‌افزاری از طریق API و وب‌هوک روی شبکه سولانا.',
     canonical: `${SITE_DOMAIN}/solmint-pay`,
     ogType: 'website',
     ogImage: `${SITE_DOMAIN}/images/solmint-banner.jpg`,
