@@ -7,7 +7,7 @@ const header = read('src/components/Header.tsx');
 const app = read('src/App.tsx');
 const ticker = read('src/components/HeaderMarketTicker.tsx');
 const tickerService = read('src/utils/memeTickerService.ts');
-const hero = read('src/components/HeroSection.tsx');
+const hero = read('src/components/HomeExperience.tsx');
 const styles = read('src/index.css');
 
 test('live market ticker is mounted once in the shared responsive header', () => {
@@ -30,16 +30,18 @@ test('home hero keeps one brand-level heading and labels its payment mock as ill
   assert.equal((hero.match(/<h1\b/g) || []).length, 1);
   assert.ok(hero.includes('سولمینت؛ مسیر روشن'));
   assert.ok(hero.includes('Solmint Pay'));
-  assert.ok(hero.includes('نمونه رابط کاربری'));
-  assert.ok(hero.includes('به تراکنش واقعی تعلق ندارند'));
+  assert.ok(hero.includes('نمای مفهومی'));
+  assert.ok(hero.includes('نه تراکنش واقعی'));
 });
 
 test('homepage motion is CSS-based, responsive and disabled for reduced-motion users', () => {
   for (const token of ['sm:grid-cols', 'lg:grid-cols', 'min-w-0', 'overflow-hidden']) {
     assert.ok(hero.includes(token), 'Missing responsive layout constraint: ' + token);
   }
-  assert.ok(styles.includes('@keyframes solmintHeroReveal'));
-  assert.ok(styles.includes('@keyframes solmintHeroPanelFloat'));
+  assert.ok(styles.includes('@keyframes solmintPaymentCardFloat'));
+  assert.ok(styles.includes('@keyframes solmintSceneAura'));
   assert.ok(styles.includes('@media (prefers-reduced-motion: reduce)'));
+  assert.ok(styles.includes('.solmint-3d-payment-card'));
+  assert.ok(styles.includes('perspective: 1250px'));
   assert.ok(styles.includes('.solmint-header-market-rail > [aria-hidden="true"]'));
 });
