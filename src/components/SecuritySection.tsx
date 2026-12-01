@@ -19,7 +19,7 @@ export const SecuritySection: React.FC = () => (
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {trustPoints.map(({ icon: Icon, title, description }) => (
-          <article key={title} className="rounded-2xl border border-white/[0.08] bg-[#101725]/65 p-5">
+          <article key={title} className="solmint-home-feature-card rounded-2xl border border-white/[0.08] bg-[#101725]/65 p-5">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#14F195]/15 bg-[#14F195]/[0.06] text-[#14F195]"><Icon className="h-5 w-5" aria-hidden="true" /></span>
             <h3 className="mt-4 text-base font-black text-white">{title}</h3>
             <p className="mt-2 text-xs leading-7 text-slate-400">{description}</p>

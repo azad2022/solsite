@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { authClient } from '../utils/authClient';
+import { HeaderMarketTicker } from './HeaderMarketTicker';
 import { SolanaStatus, UserAccount } from '../types';
 import { Menu, X, BookOpen, User, LogOut, ShieldCheck, Smartphone, ArrowUpRight, Wallet } from 'lucide-react';
 
@@ -75,6 +76,10 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate, openAdm
           </div>
 
           <button onClick={() => setMobileMenuOpen(value => !value)} aria-label={mobileMenuOpen ? 'بستن منوی اصلی' : 'باز کردن منوی اصلی'} aria-expanded={mobileMenuOpen} className="rounded-xl border border-white/10 bg-white/5 p-2.5 text-slate-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14F195] lg:hidden">{mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+        </div>
+
+        <div className="border-t border-white/[0.06]">
+          <HeaderMarketTicker />
         </div>
 
         {mobileMenuOpen && (

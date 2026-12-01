@@ -38,13 +38,15 @@ test('active read-only token analysis tools remain indexable and in the sitemap'
   }
 });
 
-test('homepage focuses on the payment product and does not render the ticker or duplicate roadmap', () => {
+test('homepage focuses on the payment product and mounts the market ticker only in the shared header', () => {
   assert.ok(app.includes("import { SolmintPayLandingPage as SolmintPayLanding, SolmintPayHomeSection as SolmintPayHome } from './components/SolmintPayLandingPage'"));
   assert.equal(app.includes('const SolmintPayHome = lazy'), false);
   assert.equal(app.includes('const SolmintPayLanding = lazy'), false);
   assert.ok(app.includes('<HeroSection onExploreFeatures={scrollToFeatures} />'));
   assert.ok(app.includes('<SolmintPayHome'));
   assert.ok(app.includes('<AppFeaturesSection />'));
+  assert.ok(header.includes("import { HeaderMarketTicker } from './HeaderMarketTicker';"));
+  assert.ok(header.includes('<HeaderMarketTicker />'));
   assert.equal(app.includes('<MemeTicker />'), false);
   assert.equal(app.includes('<RoadmapSection />'), false);
 });

@@ -121,3 +121,120 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   div.fixed.inset-0.z-50 > article.glass-card { width: 100%; height: 100dvh; max-height: 100dvh; min-height: 0 !important; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
   div.fixed.inset-0.z-30 > article.glass-card { width: 100%; height: 100dvh; max-height: 100dvh; min-height: 0 !important; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); border-radius: 0 !important; }
 }
+
+
+/* Homepage visual system: lightweight motion, GPU-friendly transforms and
+   reduced-motion support. Keep the hero illustration CSS-driven and image-free. */
+.solmint-hero-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, .075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, .075) 1px, transparent 1px);
+  background-size: 52px 52px;
+  opacity: .46;
+  mask-image: radial-gradient(ellipse at 50% 34%, #000 12%, transparent 76%);
+}
+.solmint-hero-orb { filter: blur(88px); opacity: .55; transform: translate3d(0, 0, 0); }
+.solmint-hero-orb--green {
+  background: radial-gradient(circle, rgba(20, 241, 149, .25) 0%, rgba(20, 241, 149, 0) 70%);
+  animation: solmintHeroOrb 15s ease-in-out infinite alternate;
+}
+.solmint-hero-orb--purple {
+  background: radial-gradient(circle, rgba(153, 69, 255, .24) 0%, rgba(153, 69, 255, 0) 72%);
+  animation: solmintHeroOrb 18s ease-in-out infinite alternate-reverse;
+}
+.solmint-hero-heading-accent {
+  background: linear-gradient(100deg, #f8fffc 0%, #7df5bd 42%, #14f195 78%, #b4ffe0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.solmint-hero-reveal {
+  animation: solmintHeroReveal .78s cubic-bezier(.2, .7, .2, 1) both;
+}
+.solmint-hero-reveal--second { animation-delay: .08s; }
+.solmint-hero-reveal--third { animation-delay: .16s; }
+.solmint-hero-reveal--fourth { animation-delay: .24s; }
+.solmint-hero-reveal--visual { animation-delay: .12s; }
+.solmint-hero-panel {
+  animation: solmintHeroPanelFloat 8s ease-in-out .8s infinite;
+  transform: translate3d(0, 0, 0);
+}
+.solmint-hero-visual-glow {
+  background: linear-gradient(135deg, rgba(20, 241, 149, .16), rgba(153, 69, 255, .14) 60%, rgba(0, 194, 255, .08));
+  filter: blur(38px);
+}
+.solmint-hero-progress > span {
+  animation: solmintHeroProgress 4.8s ease-in-out .5s infinite;
+  transform-origin: right center;
+}
+.solmint-hero-float {
+  animation: solmintHeroBadgeFloat 6s ease-in-out infinite;
+}
+.solmint-hero-float--delay { animation-delay: -2.7s; }
+.solmint-ticker-live-dot {
+  box-shadow: 0 0 0 4px rgba(20, 241, 149, .09);
+  animation: solmintTickerPulse 2.4s ease-in-out infinite;
+}
+.solmint-header-market-rail {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.solmint-header-market-rail:hover { animation-play-state: paused; }
+.solmint-home-feature-card {
+  transition: transform .28s ease, border-color .28s ease, background-color .28s ease, box-shadow .28s ease;
+}
+.solmint-home-feature-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(20, 241, 149, .25);
+  background-color: rgba(16, 29, 43, .96);
+  box-shadow: 0 20px 46px -30px rgba(20, 241, 149, .22);
+}
+@keyframes solmintHeroReveal {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes solmintHeroOrb {
+  from { transform: translate3d(-12px, -10px, 0) scale(.96); }
+  to { transform: translate3d(18px, 22px, 0) scale(1.08); }
+}
+@keyframes solmintHeroPanelFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+@keyframes solmintHeroBadgeFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+@keyframes solmintHeroProgress {
+  0%, 100% { transform: scaleX(.68); opacity: .84; }
+  50% { transform: scaleX(.94); opacity: 1; }
+}
+@keyframes solmintTickerPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(20, 241, 149, .08); opacity: .9; }
+  50% { box-shadow: 0 0 0 5px rgba(20, 241, 149, .025); opacity: 1; }
+}
+@keyframes solmintHeaderMarketRail {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (max-width: 767px) {
+  .solmint-hero-orb { filter: blur(68px); opacity: .42; }
+  .solmint-hero-panel { animation-duration: 10s; }
+  .solmint-hero-reveal--visual { animation-delay: .08s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solmint-hero-reveal,
+  .solmint-hero-orb,
+  .solmint-hero-panel,
+  .solmint-hero-progress > span,
+  .solmint-hero-float,
+  .solmint-ticker-live-dot,
+  .solmint-header-market-rail {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  .solmint-header-market-rail > [aria-hidden="true"] { display: none !important; }
+  .solmint-home-feature-card { transition: none !important; }
+}
