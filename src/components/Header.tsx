@@ -44,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate, openAdm
         <div className="flex min-h-[68px] items-center justify-between gap-3">
           <a href="/" onClick={event => { if (!event.ctrlKey && !event.metaKey && event.button === 0) { event.preventDefault(); handleNav('/'); } }} aria-label="صفحه اصلی سولمینت" className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14F195]">
             <span className="relative flex h-11 w-11 shrink-0 items-center justify-center">
-              <img src="/assets/solmint-mascot-solana-coin.webp?v=3" alt="" aria-hidden="true" width="60" height="60" decoding="async" className="absolute left-1/2 top-1/2 h-[60px] w-[60px] -translate-x-1/2 -translate-y-[54%] object-contain transition-transform group-hover:scale-105" />
+              <img src="/assets/solmint-mascot-solana-coin.webp?v=2" alt="لوگوی سولمینت" width="60" height="60" decoding="async" className="absolute left-1/2 top-1/2 h-[60px] w-[60px] -translate-x-1/2 -translate-y-[54%] object-contain transition-transform group-hover:scale-105" />
             </span>
             <span className="hidden flex-col sm:flex"><span className="text-base font-black tracking-tight text-white">سولمینت</span><span className="font-mono text-[9px] font-bold uppercase tracking-[.18em] text-[#14F195]">Solmint Pay</span></span>
           </a>
