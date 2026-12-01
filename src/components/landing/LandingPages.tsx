@@ -27,51 +27,52 @@ interface LandingPageProps {
 /* ====================================================================
    1. SOLANA WALLET PAGE (/solana-wallet)
    ==================================================================== */
-export const SolanaWalletPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-12 space-y-16 dir-rtl">
-      <div className="text-center space-y-6 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#9945FF]/10 border border-[#9945FF]/30 text-[#14F195] text-xs font-bold">
-          <ShieldCheck className="w-4 h-4 text-[#14F195]" />
-          <span>مدل ساختاری غیرامانی (Non-Custodial)</span>
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">
-          کیف پول غیرامانی و امن سولانا در اپلیکیشن <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#9945FF] via-[#14F195] to-cyan-400">سولمینت</span>
-        </h1>
-        <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-          اپلیکیشن سولمینت برای سیستم‌عامل اندروید، کلیدهای خصوصی و عبارت‌های بازیابی (Mnemonic Seed) شما را مستقیماً در بستر کلیددار سخت‌افزاری و امن موبایل ذخیره می‌کند. سرورهای وب‌سایت به هیچ‌وجه به دارایی‌ها یا کلیدهای شما دسترسی ندارند.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-          
-          <button onClick={() => onNavigate('/security')} className="px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
-            <Lock className="w-4 h-4 text-emerald-400" /><span>مطالعه معماری امنیتی</span>
-          </button>
-        </div>
+export const SolanaWalletPage: React.FC<LandingPageProps> = ({ onNavigate }) => (
+  <section className="mx-auto max-w-6xl space-y-12 px-4 py-14 sm:px-6 sm:py-20" dir="rtl" aria-labelledby="solana-wallet-title">
+    <header className="mx-auto max-w-3xl space-y-5 text-center">
+      <span className="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/[0.06] px-4 py-2 text-xs font-extrabold text-violet-200">
+        <Wallet className="h-4 w-4" aria-hidden="true" /> محصول مکمل اکوسیستم سولمینت
+      </span>
+      <h1 id="solana-wallet-title" className="text-3xl font-black leading-[1.5] text-white sm:text-5xl">
+        کیف پول سولانا در اکوسیستم سولمینت
+      </h1>
+      <p className="text-sm leading-8 text-slate-300 sm:text-base">
+        کیف پول سولانا بخش مکمل اکوسیستم سولمینت است. این صفحه برای معرفی جایگاه کیف پول و مسیرهای مرتبط با آن حفظ شده؛ محصول اصلی و محور فعلی وب‌سایت، درگاه پرداخت Solmint Pay است.
+      </p>
+      <div className="flex flex-col justify-center gap-3 sm:flex-row">
+        <a href="/solmint-pay" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#14F195] px-5 py-3 text-sm font-black text-[#04130d]">معرفی Solmint Pay <ArrowLeft className="h-4 w-4" aria-hidden="true" /></a>
+        <a href="/security" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.035] px-5 py-3 text-sm font-bold text-slate-200">اصول امنیت کیف پول</a>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4 relative overflow-hidden group hover:border-[#14F195]/40 transition-all">
-          <div className="w-12 h-12 rounded-2xl bg-[#9945FF]/20 text-[#14F195] flex items-center justify-center border border-[#9945FF]/30"><Key className="w-6 h-6" /></div>
-          <h3 className="text-lg font-bold text-white">کنترل کامل کلید خصوصی</h3>
-          <p className="text-xs text-slate-300 leading-relaxed">عبارت ۲۴ یا ۱۲ کلمه‌ای بازیابی تنها روی دستگاه کاربر نگهداری می‌شود و کلید خصوصی برای استفاده در وب‌سایت به سرور ارسال نمی‌شود.</p>
-        </div>
-        <div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4 relative overflow-hidden group hover:border-[#14F195]/40 transition-all">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30"><Zap className="w-6 h-6" /></div>
-          <h3 className="text-lg font-bold text-white">امضای تراکنش روی دستگاه</h3>
-          <p className="text-xs text-slate-300 leading-relaxed">تراکنش‌ها در محیط اپلیکیشن آماده و با کلید کاربر روی دستگاه امضا می‌شوند؛ سرویس وب‌سایت نقش نگهدارنده دارایی را ندارد.</p>
-        </div>
-        <div className="p-6 rounded-3xl bg-slate-900/80 border border-white/10 space-y-4 relative overflow-hidden group hover:border-[#14F195]/40 transition-all">
-          <div className="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center border border-cyan-500/30"><Coins className="w-6 h-6" /></div>
-          <h3 className="text-lg font-bold text-white">مدیریت دارایی‌های سولانا</h3>
-          <p className="text-xs text-slate-300 leading-relaxed">ارسال، دریافت و مدیریت SOL و توکن‌های استاندارد سولانا در یک کیف پول غیرامانی انجام می‌شود.</p>
-        </div>
-      </div>
-      <div className="p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-[#0a0a16] to-[#120c24] border border-[#9945FF]/30 space-y-6">
-        <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2"><Smartphone className="w-6 h-6 text-[#14F195]" /><span>چرا عملیات حساس روی اپلیکیشن انجام می‌شود؟</span></h2>
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">برای کاهش ریسک‌های فیشینگ و قرار نگرفتن کلید خصوصی در محیط مرورگر، عملیات حساس کیف پول و امضای تراکنش در اپلیکیشن انجام می‌شود.</p>
+    </header>
+
+    <div className="grid gap-4 md:grid-cols-3">
+      <article className="rounded-2xl border border-white/[0.08] bg-[#101725]/70 p-6">
+        <Key className="h-6 w-6 text-[#14F195]" aria-hidden="true" />
+        <h2 className="mt-4 text-base font-black text-white">کنترل دارایی</h2>
+        <p className="mt-2 text-xs leading-7 text-slate-400">کیف پول غیرامانی باید کنترل کلید و تأیید عملیات را در اختیار کاربر نگه دارد. عبارت بازیابی را در وب‌سایت یا برای هیچ شخصی ارسال نکنید.</p>
+      </article>
+      <article className="rounded-2xl border border-white/[0.08] bg-[#101725]/70 p-6">
+        <ShieldCheck className="h-6 w-6 text-emerald-300" aria-hidden="true" />
+        <h2 className="mt-4 text-base font-black text-white">بررسی پیش از امضا</h2>
+        <p className="mt-2 text-xs leading-7 text-slate-400">آدرس مقصد، مقدار، شبکه و جزئیات تراکنش را پیش از تأیید نهایی بررسی کنید. تراکنش‌های بلاک‌چین معمولاً برگشت‌پذیر نیستند.</p>
+      </article>
+      <article className="rounded-2xl border border-white/[0.08] bg-[#101725]/70 p-6">
+        <Coins className="h-6 w-6 text-cyan-300" aria-hidden="true" />
+        <h2 className="mt-4 text-base font-black text-white">اکوسیستم سولانا</h2>
+        <p className="mt-2 text-xs leading-7 text-slate-400">کیف پول در کنار ابزارهای بررسی توکن و درگاه پرداخت، بخشی از مسیر توسعه اکوسیستم سولمینت است؛ هر قابلیت باید بر اساس نسخه منتشرشده بررسی شود.</p>
+      </article>
+    </div>
+
+    <div className="rounded-3xl border border-white/[0.08] bg-black/15 p-6 sm:p-8">
+      <h2 className="text-xl font-black text-white">جایگاه کیف پول در محصول امروز</h2>
+      <p className="mt-3 text-sm leading-8 text-slate-400">سولمینت کیف پول را از اکوسیستم حذف نمی‌کند؛ اما برای جلوگیری از سردرگمی، معرفی تجاری سایت روی Solmint Pay متمرکز شده است. ابزارهای ساخت توکن، میم‌کوین و NFT تا زمان انتشار رسمی در نقشه راه باقی می‌مانند.</p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <a href="/tools/solana-token-tools" className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-bold text-slate-200">ابزارهای بررسی توکن</a>
+        <a href="/blog" className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-bold text-slate-200">آموزش‌ها و مقالات</a>
       </div>
     </div>
-  );
-};
+  </section>
+);
 /* ====================================================================
    2–4. TOKEN, MEME COIN AND NFT ARE ROADMAP ITEMS
    ==================================================================== */
@@ -135,7 +136,7 @@ export const SecurityPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <main className="max-w-5xl mx-auto px-4 py-12 space-y-14 dir-rtl">
+    <section className="mx-auto max-w-5xl px-4 py-12 space-y-14" dir="rtl">
       <header className="text-center space-y-5 max-w-3xl mx-auto">
         <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/30" aria-hidden="true"><ShieldCheck className="w-8 h-8" /></div>
         <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">امنیت کیف پول سولانا و معماری غیرامانی سولمینت</h1>
