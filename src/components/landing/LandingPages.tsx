@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   ShieldCheck,
+  Wallet,
   Key,
   Download,
   Coins,
@@ -190,7 +191,7 @@ export const SecurityPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       <footer className="p-6 rounded-3xl bg-amber-500/5 border border-amber-500/15"><p className="text-xs sm:text-sm text-slate-400 leading-7">این صفحه توصیه سرمایه‌گذاری یا تضمین امنیت مالی نیست. قبل از امضای تراکنش، مقصد و جزئیات عملیات را بررسی کنید و عبارت بازیابی را هرگز با شخص یا سرویس دیگری به اشتراک نگذارید.</p></footer>
-    </main>
+    </section>
   );
 };
 /* The Android download route is retired; the Pages endpoint returns HTTP 410. */
