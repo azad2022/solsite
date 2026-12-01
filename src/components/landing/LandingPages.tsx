@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ShieldCheck,
   Key,
@@ -73,44 +73,56 @@ export const SolanaWalletPage: React.FC<LandingPageProps> = ({ onNavigate }) => 
   );
 };
 /* ====================================================================
-   2. SOLANA TOKEN PAGE (/solana-token)
+   2–4. TOKEN, MEME COIN AND NFT ARE ROADMAP ITEMS
    ==================================================================== */
-export const SolanaTokenPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-12 space-y-16 dir-rtl">
-      <div className="text-center space-y-6 max-w-3xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold"><Coins className="w-4 h-4 text-cyan-400" /><span>استاندارد SPL Token سولانا</span></div>
-        <h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">ساخت و مدیریت توکن سولانا با ابزار <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-[#14F195]">سولمینت</span></h1>
-        <p className="text-slate-300 text-sm sm:text-base leading-relaxed">در اپلیکیشن اندروید سولمینت بدون نیاز به حتی یک سطر کدنویسی یا دانش اسمارت‌کانتراکت، می‌توانید توکن اختصاصی خود را روی شبکه سولانا ایجاد کرده، لوگو و متادیتای آن را ثبت کنید.</p>
-        <div className="flex justify-center gap-4 pt-2"></div>
+const PlannedFeaturePage: React.FC<LandingPageProps & { title: string; description: string; detail: string }> = ({ onNavigate, title, description, detail }) => (
+  <section className="mx-auto max-w-5xl space-y-8 px-4 py-14 sm:px-6 sm:py-20" dir="rtl" aria-labelledby="planned-feature-title">
+    <header className="mx-auto max-w-3xl space-y-5 text-center">
+      <span className="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/[0.06] px-4 py-2 text-xs font-extrabold text-violet-200">
+        <Sparkles className="h-4 w-4" aria-hidden="true" /> در نقشه راه توسعه
+      </span>
+      <h1 id="planned-feature-title" className="text-3xl font-black leading-[1.5] text-white sm:text-5xl">{title}</h1>
+      <p className="text-sm leading-8 text-slate-300 sm:text-base">{description}</p>
+    </header>
+
+    <div className="rounded-3xl border border-white/[0.08] bg-[#101725]/75 p-6 sm:p-8">
+      <h2 className="text-xl font-black text-white">وضعیت فعلی این قابلیت</h2>
+      <p className="mt-4 text-sm leading-8 text-slate-400">{detail}</p>
+      <p className="mt-4 text-sm leading-8 text-slate-400">تمرکز فعلی وب‌سایت و محصول عملیاتی سولمینت روی درگاه پرداخت Solmint Pay است. این صفحه برای شفاف‌سازی مسیر آینده حفظ شده؛ اما تا زمان انتشار نسخه قابل استفاده، نباید آن را ابزار فعال تلقی کرد.</p>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href="/solmint-pay" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#14F195] px-5 py-3 text-sm font-black text-[#04130d]">معرفی درگاه Solmint Pay <ArrowLeft className="h-4 w-4" aria-hidden="true" /></a>
+        <a href="/tools/solana-token-tools" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.035] px-5 py-3 text-sm font-bold text-slate-200">مشاهده ابزارهای بررسی توکن</a>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">{[
-        { title: '۱. تعیین اطلاعات', desc: 'نام، نماد (Symbol)، تعداد کل واحدها (Supply) و تعداد اعشار (Decimals).' },
-        { title: '۲. آپلود لوگو و متادیتا', desc: 'ذخیره‌سازی متادیتای توکن در پروتکل Metaplex و IPFS بر بستر سولانا.' },
-        { title: '۳. امضای تراکنش ساخت', desc: 'تایید و امضای مستقیم ساخت اکانت Mint با کارمزد بسیار ناچیز شبکه‌ای.' },
-        { title: '۴. دریافت و مدیریت', desc: 'توکن‌های ساخته‌شده مستقیماً به کیف پول غیرامانی شما منتقل می‌گردند.' }
-      ].map((step, idx) => <div key={idx} className="p-6 rounded-3xl bg-slate-900 border border-white/10 space-y-3"><span className="text-xs font-mono font-bold text-[#14F195]">{step.title}</span><p className="text-xs text-slate-300 leading-relaxed">{step.desc}</p></div>)}</div>
     </div>
-  );
-};
-/* ====================================================================
-   3. MEME COIN PAGE (/solana-meme-coin)
-   ==================================================================== */
-export const MemeCoinPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-12 space-y-16 dir-rtl">
-      <div className="text-center space-y-6 max-w-3xl mx-auto"><div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold"><Flame className="w-4 h-4 text-amber-400" /><span>لانچ‌پد و ساخت میم کوین</span></div><h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">چگونه در شبکه سولانا <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-[#14F195]">میم کوین</span> بسازیم؟</h1><p className="text-slate-300 text-sm sm:text-base leading-relaxed">اپلیکیشن اندروید سولمینت امکان ساخت سریع میم کوین با ابزارهای مدیریت Mint Authority، Freeze Authority و سلب مالکیت (Renounce Ownership) را جهت ارتقای اعتماد جامعه کاربران ارائه می‌دهد.</p><div className="flex justify-center gap-4 pt-2"></div></div>
-    </div>
-  );
-};
-/* ====================================================================
-   4. NFT PAGE (/solana-nft)
-   ==================================================================== */
-export const NftPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-12 space-y-16 dir-rtl"><div className="text-center space-y-6 max-w-3xl mx-auto"><div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold"><Sparkles className="w-4 h-4 text-purple-400" /><span>استاندارد NFT در سولانا</span></div><h1 className="text-3xl sm:text-5xl font-black text-white leading-tight">ساخت و ضرب (Mint) آثار <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-[#14F195]">NFT</span> در اندروید</h1><p className="text-slate-300 text-sm sm:text-base leading-relaxed">با اپلیکیشن سولمینت آثار هنری یا کلکسیون‌های دیجیتال خود را روی شبکه سولانا بر بستر استاندارد Metaplex ضرب کنید و آنها را در گالری کیف پول اختصاصی خود نمایش دهید.</p><div className="flex justify-center gap-4 pt-2"></div></div></div>
-  );
-};
+  </section>
+);
+
+export const SolanaTokenPage: React.FC<LandingPageProps> = ({ onNavigate }) => (
+  <PlannedFeaturePage
+    onNavigate={onNavigate}
+    title="استودیو ساخت توکن سولانا در نقشه راه سولمینت"
+    description="ابزار ساخت و مدیریت توکن SPL یکی از مسیرهای توسعه آینده اکوسیستم سولمینت است. این قابلیت هنوز به‌عنوان ابزار قابل استفاده در وب‌سایت منتشر نشده است."
+    detail="در طراحی آینده، بررسی اطلاعات توکن، تعریف عرضه و اعشار، مدیریت Authorityها و ثبت Metadata باید در یک جریان شفاف و قابل بررسی قرار بگیرند. جزئیات فنی و دامنه قابلیت‌ها پس از آماده‌شدن نسخه واقعی اعلام می‌شود."
+  />
+);
+
+export const MemeCoinPage: React.FC<LandingPageProps> = ({ onNavigate }) => (
+  <PlannedFeaturePage
+    onNavigate={onNavigate}
+    title="ابزار ساخت میم‌کوین سولانا در نقشه راه سولمینت"
+    description="استودیو ساخت میم‌کوین بخشی از چشم‌انداز آینده سولمینت است؛ اما در حال حاضر ابزار ساخت میم‌کوین در این وب‌سایت منتشر نشده است."
+    detail="مسیر توسعه می‌تواند شامل تعریف مشخصات توکن، عرضه، Metadata و مدیریت آگاهانه Authorityها باشد. تا زمان ارائه نسخه واقعی، هیچ فرم ساخت یا وعده اجرای تراکنش در این صفحه ارائه نمی‌شود."
+  />
+);
+
+export const NftPage: React.FC<LandingPageProps> = ({ onNavigate }) => (
+  <PlannedFeaturePage
+    onNavigate={onNavigate}
+    title="استودیو ساخت NFT سولانا در نقشه راه سولمینت"
+    description="ساخت و مدیریت NFT در نقشه راه اکوسیستم سولمینت قرار دارد؛ این قابلیت هنوز به‌عنوان ابزار عملیاتی وب‌سایت منتشر نشده است."
+    detail="هدف آینده، فراهم‌کردن مسیر روشن برای اطلاعات اثر، Metadata و تعامل با استانداردهای رایج NFT در سولاناست. جزئیات پیاده‌سازی و زمان عرضه پس از تکمیل و آزمایش محصول اعلام خواهد شد."
+  />
+);
 /* ====================================================================
    5. SECURITY PAGE (/security)
    ==================================================================== */
@@ -184,12 +196,33 @@ export const SecurityPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 export const OfficialDownloadPage: React.FC<LandingPageProps> = () => null;
 
 export const FaqPage: React.FC<LandingPageProps> = () => {
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
   const faqs = [
-    { q: 'آیا وب‌سایت solmint.ir کلیدهای خصوصی من را ذخیره می‌کند؟', a: 'خیر، به هیچ وجه. وب‌سایت سولمینت صرفاً یک درگاه معرفی، آکادمی آموزشی و ارائه اخبار است. تمامی عملیات کلید خصوصی داخل اپلیکیشن اندروید انجام شده و فقط در حافظه ایزوله دستگاه شما نگهداری می‌شود.' },
-    { q: 'چگونه در سولمینت توکن سولانا بسازیم؟', a: 'در بخش ساخت توکن، نام، نماد و تعداد توکن را مشخص کنید و پیش از تأیید، جزئیات تراکنش را بررسی نمایید.' },
-    { q: 'کارمزد ساخت توکن در سولمینت چقدر است؟', a: 'کارمزد شبکه سولانا (Mint Account Rent) متغیر و معمولاً حدود ۰٫۰۰۲ تا ۰٫۰۰۳ SOL می‌باشد که توسط خود شبکه دریافت می‌شود.' },
-    { q: 'آیا می‌توانم عبارت ۲۴ کلمه‌ای تراست ولت یا فانتوم را در سولمینت وارد کنم؟', a: 'بله، اپلیکیشن سولمینت کاملاً با استاندارد BIP-39 سازگار بوده و می‌توانید کیف پول‌های موجود روی سولانا را فراخوانی نمایید.' }
+    ['Solmint Pay چیست؟', 'Solmint Pay درگاه دریافت و مدیریت پرداخت رمزارزی روی شبکه سولانا برای کسب‌وکارهاست؛ همراه با ابزارهایی مانند لینک پرداخت، فاکتور، پنل پذیرندگان و اتصال فنی.'],
+    ['از کجا استفاده از درگاه را شروع کنم؟', 'از مسیر ورود به پنل پذیرندگان وارد /pay شوید. امکانات در دسترس و مراحل بعدی بر اساس وضعیت حساب و پیکربندی محصول در پنل نمایش داده می‌شود.'],
+    ['چه دارایی‌هایی در Solmint Pay پیکربندی شده‌اند؟', 'پیکربندی فعلی محصول شامل SOL، USDC و USDT روی شبکه سولاناست. پیش از پرداخت، دارایی و شبکه نمایش‌داده‌شده در درخواست پرداخت را با کیف پول خود تطبیق دهید.'],
+    ['آیا برای اتصال به وب‌سایت خود API وجود دارد؟', 'برای جزئیات اتصال فنی، مستندات API و رویدادهای وب‌هوک را در /api-docs/ مطالعه کنید. امکانات قابل استفاده به وضعیت حساب و نسخه فعال محصول بستگی دارد.'],
+    ['آیا ساخت میم‌کوین، توکن و NFT در حال حاضر فعال است؟', 'خیر. استودیو ساخت توکن، میم‌کوین و NFT بخشی از نقشه راه سولمینت است و هنوز به‌عنوان ابزار قابل استفاده منتشر نشده است.'],
+    ['آیا کیف پول سولانا حذف شده است؟', 'خیر. کیف پول سولانا به‌عنوان محصول مکمل اکوسیستم باقی می‌ماند؛ تمرکز اصلی وب‌سایت و معرفی محصول روی Solmint Pay قرار گرفته است.'],
   ];
-  return (<div className="max-w-4xl mx-auto px-4 py-12 space-y-10 dir-rtl"><div className="text-center space-y-4"><div className="w-16 h-16 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto border border-cyan-500/30"><HelpCircle className="w-8 h-8" /></div><h1 className="text-3xl font-black text-white">سوالات متداول سولمینت</h1><p className="text-xs sm:text-sm text-slate-300">پاسخ شفاف به سوالات شما درباره امنیت، اپلیکیشن و شبکه سولانا</p></div><div className="space-y-4">{faqs.map((faq, idx) => <div key={idx} className="rounded-2xl bg-slate-900 border border-white/10 overflow-hidden"><button onClick={() => setOpenIdx(openIdx === idx ? null : idx)} className="w-full p-5 text-right font-bold text-sm text-white flex items-center justify-between gap-4 cursor-pointer hover:bg-white/5 transition-colors"><span>{faq.q}</span><ChevronDown className={`w-5 h-5 text-[#14F195] transition-transform ${openIdx === idx ? 'rotate-180' : ''}`} /></button>{openIdx === idx && <div className="p-5 pt-0 text-xs text-slate-300 leading-relaxed border-t border-white/5 bg-black/20">{faq.a}</div>}</div>)}</div></div>);
+
+  return (
+    <section className="mx-auto max-w-4xl space-y-8 px-4 py-14 sm:px-6 sm:py-20" dir="rtl" aria-labelledby="faq-page-title">
+      <header className="space-y-4 text-center">
+        <span className="text-xs font-extrabold text-[#14F195]">راهنمای Solmint Pay</span>
+        <h1 id="faq-page-title" className="text-3xl font-black text-white sm:text-5xl">سوالات متداول درباره درگاه پرداخت سولمینت</h1>
+        <p className="text-sm leading-8 text-slate-400">اطلاعات مربوط به محصول فعال، مسیر ورود پذیرندگان و قابلیت‌هایی که هنوز در نقشه راه توسعه قرار دارند.</p>
+      </header>
+      <div className="space-y-3">
+        {faqs.map(([question, answer]) => (
+          <details key={question} className="group rounded-2xl border border-white/[0.08] bg-[#101725]/65 p-5 open:border-[#14F195]/20">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-white marker:hidden">
+              <span>{question}</span><ChevronDown className="h-4 w-4 shrink-0 text-[#14F195] transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <p className="mt-4 border-t border-white/[0.07] pt-4 text-sm leading-8 text-slate-400">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
 };
+
