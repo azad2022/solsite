@@ -22,7 +22,8 @@ permissions:
 
 jobs:
   live-audit:
-    runs-on: ubuntu-latest
+    # Keep Playwright 1.55.0 on its supported Ubuntu LTS runner.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       SOLMINT_PAY_PRODUCTION_ORIGIN: https://solmint.ir
