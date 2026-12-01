@@ -21,19 +21,19 @@ function routeBlock(path: string): string {
 
 test('token, meme coin and NFT creation URLs are explicitly unpublished and noindex', () => {
   for (const path of ['/solana-token', '/solana-meme-coin', '/solana-nft']) {
-    assert.match(routeBlock(path), /noindex:\\s*true/);
-    assert.doesNotMatch(sitemap, new RegExp(path.replaceAll('/', '\\\\/')));
+    assert.ok(routeBlock(path).includes('noindex: true'));
+    assert.equal(sitemap.includes(path), false);
   }
 });
 
 test('legacy Android application guide is excluded until its claims are reviewed', () => {
-  assert.match(routeBlock('/app-guide'), /noindex:\\s*true/);
-  assert.doesNotMatch(sitemap, /app-guide/);
+  assert.ok(routeBlock('/app-guide').includes('noindex: true'));
+  assert.equal(sitemap.includes('/app-guide'), false);
 });
 
 test('active read-only token analysis tools remain indexable and in the sitemap', () => {
   for (const path of ['/tools/solana-token-tools', '/tools/solana-token-scanner']) {
-    assert.doesNotMatch(routeBlock(path), /noindex:\\s*true/);
+    assert.equal(routeBlock(path).includes('noindex: true'), false);
     assert.ok(sitemap.includes(path));
   }
 });
@@ -42,8 +42,8 @@ test('homepage focuses on the payment product and does not render the ticker or 
   assert.ok(app.includes('<HeroSection onExploreFeatures={scrollToFeatures} />'));
   assert.ok(app.includes('<SolmintPayHome'));
   assert.ok(app.includes('<AppFeaturesSection />'));
-  assert.doesNotMatch(app, /<MemeTicker\\s*\\/>/);
-  assert.doesNotMatch(app, /<RoadmapSection\\s*\\/>/);
+  assert.equal(app.includes('<MemeTicker />'), false);
+  assert.equal(app.includes('<RoadmapSection />'), false);
 });
 
 test('unreleased token and NFT tools are described as roadmap items, not active product features', () => {
