@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import { createPortal } from 'react-dom';
-import { SolanaStatus, Article, MediaItem, Testimonial, UserAccount, DownloadLinks, DEFAULT_DOWNLOAD_LINKS, DeepSeekAiSettings, DEFAULT_DEEPSEEK_SETTINGS, ChatbotSettings, DEFAULT_CHATBOT_SETTINGS } from './types';
+import { SolanaStatus, Article, MediaItem, Testimonial, UserAccount, DeepSeekAiSettings, DEFAULT_DEEPSEEK_SETTINGS, ChatbotSettings, DEFAULT_CHATBOT_SETTINGS } from './types';
 import { INITIAL_ARTICLES, INITIAL_MEDIA_ITEMS, INITIAL_TESTIMONIALS } from './data/initialBlogData';
 import { safeGetLocalStorage } from './utils/security';
 import { Header } from './components/Header';
@@ -16,10 +16,8 @@ import { matchPayRoute } from './pay/route-match';
 
 const ParticleCanvas = lazy(() => import('./components/ParticleCanvas').then(m => ({ default: m.ParticleCanvas })));
 const AppShowcase = lazy(() => import('./components/AppShowcase').then(m => ({ default: m.AppShowcase })));
-const MemeTicker = lazy(() => import('./components/MemeTicker').then(m => ({ default: m.MemeTicker })));
 const AppFeaturesSection = lazy(() => import('./components/AppFeaturesSection').then(m => ({ default: m.AppFeaturesSection })));
 const SecuritySection = lazy(() => import('./components/SecuritySection').then(m => ({ default: m.SecuritySection })));
-const RoadmapSection = lazy(() => import('./components/RoadmapSection').then(m => ({ default: m.RoadmapSection })));
 const FaqSection = lazy(() => import('./components/FaqSection').then(m => ({ default: m.FaqSection })));
 const LatestArticlesSection = lazy(() => import('./components/LatestArticlesSection').then(m => ({ default: m.LatestArticlesSection })));
 
@@ -31,7 +29,6 @@ const SolanaTokenPage = lazy(() => import('./components/landing/LandingPages').t
 const MemeCoinPage = lazy(() => import('./components/landing/LandingPages').then(m => ({ default: m.MemeCoinPage })));
 const NftPage = lazy(() => import('./components/landing/LandingPages').then(m => ({ default: m.NftPage })));
 const SecurityPage = lazy(() => import('./components/landing/LandingPages').then(m => ({ default: m.SecurityPage })));
-const OfficialDownloadPage = lazy(() => import('./components/landing/LandingPages').then(m => ({ default: m.OfficialDownloadPage })));
 const FaqPage = lazy(() => import('./components/landing/LandingPages').then(m => ({ default: m.FaqPage })));
 const AppUserGuidePage = lazy(() => import('./components/AppUserGuidePage').then(m => ({ default: m.AppUserGuidePage })));
 const SolanaTokenToolsHub = lazy(() => import('./components/tools/SolanaTokenToolsHub').then(m => ({ default: m.SolanaTokenToolsHub })));
@@ -45,6 +42,8 @@ const SolanaMarketInsights = lazy(() => import('./components/SolanaMarketInsight
 const AppShowcaseAdminPanel = lazy(() => import('./components/AppShowcaseAdminPanel').then(m => ({ default: m.AppShowcaseAdminPanel })));
 const MemeTickerAdminPanel = lazy(() => import('./components/MemeTickerAdminPanel').then(m => ({ default: m.MemeTickerAdminPanel })));
 const PayApp = lazy(() => import('./pay/PayApp').then(m => ({ default: m.PayApp })));
+const SolmintPayLanding = lazy(() => import('./components/SolmintPayLandingPage').then(m => ({ default: m.SolmintPayLandingPage })));
+const SolmintPayHome = lazy(() => import('./components/SolmintPayLandingPage').then(m => ({ default: m.SolmintPayHomeSection })));
 
 const normalizePath = (path: string) => { const withoutQuery = (path || '/').split('?')[0].split('#')[0]; const normalized = withoutQuery.replace(/\/+$/, ''); return normalized || '/'; };
 const SuspenseFallback = () => <div className="flex items-center justify-center min-h-[300px] text-slate-400 text-sm"><div className="w-8 h-8 border-2 border-[#14F195] border-t-transparent rounded-full animate-spin" /></div>;
@@ -127,7 +126,6 @@ export default function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => normalizePath(window.location.pathname || '/'));
   const [currentUser, setCurrentUser] = useState<UserAccount | null>(null);
   const { user: applicationSessionUser, isPending: authPending } = useApplicationSession();
-  const [downloadLinks, setDownloadLinks] = useState<DownloadLinks>(() => safeGetLocalStorage<DownloadLinks>('solmint_download_links', DEFAULT_DOWNLOAD_LINKS));
   const [deepseekSettings, setDeepseekSettings] = useState<DeepSeekAiSettings>(() => safeGetLocalStorage<DeepSeekAiSettings>('solmint_deepseek_settings', DEFAULT_DEEPSEEK_SETTINGS));
   const [chatbotSettings, setChatbotSettings] = useState<ChatbotSettings>(() => safeGetLocalStorage<ChatbotSettings>('solmint_chatbot_settings', DEFAULT_CHATBOT_SETTINGS));
   const [solanaStatus, setSolanaStatus] = useState<SolanaStatus>({ price: 184.25, change24h: 4.38, tps: 2890, avgFeeUsd: 0.00025, avgFeeSol: 0.000005, status: 'Mainnet Beta Online', slot: 284910283 });
@@ -230,7 +228,6 @@ export default function App() {
       const settings = await fetchCmsSettingsFromApi();
       if (cancelled || !settings) return;
       if (settings.chatbot) setChatbotSettings(prev => ({ ...prev, ...settings.chatbot, enabled: Boolean(settings.chatbot.enabled) }));
-      if (settings.downloads) setDownloadLinks(prev => ({ ...prev, ...settings.downloads }));
     };
     const timer = window.setTimeout(() => {
       void syncPublicSettings();
@@ -306,25 +303,23 @@ export default function App() {
     <Header solanaStatus={solanaStatus} refreshStatus={refreshSolanaStatus} currentPath={currentPath} onNavigate={handleNavigate} openAdminModal={openAdminModal} currentUser={currentUser} onLogout={handleLogout} />
     <main className="flex-1 relative z-10"><Suspense fallback={<SuspenseFallback />}>
       {currentPath === '/' && <>
-        <HeroSection onExploreFeatures={scrollToFeatures} downloadLinks={downloadLinks} />
+        <HeroSection onExploreFeatures={scrollToFeatures} />
+        <SolmintPayHome onNavigate={handleNavigate} />
         <Suspense fallback={null}>
-          <AppShowcase />
-          <MemeTicker />
           <AppFeaturesSection />
           <SecuritySection />
-          <RoadmapSection />
           <FaqSection />
           <LatestArticlesSection articles={articles} setArticles={setArticles} onGoToBlog={() => handleNavigate('/blog')} onNavigate={handleNavigate} />
         </Suspense>
       </>}
+      {currentPath === '/solmint-pay' && <SolmintPayLanding onNavigate={handleNavigate} />}
       {currentPath === '/solana-price' && <><SolanaPriceSeoEnhancer><SolanaPricePage onNavigate={handleNavigate} /></SolanaPriceSeoEnhancer><SolanaMarketInsights /></>}
-      {currentPath === '/solana-wallet' && <SolanaWalletPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/solana-token' && <SolanaTokenPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/solana-meme-coin' && <MemeCoinPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/solana-nft' && <NftPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/security' && <SecurityPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/download' && <OfficialDownloadPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
-      {currentPath === '/faq' && <FaqPage onNavigate={handleNavigate} downloadLinks={downloadLinks} />}
+      {currentPath === '/solana-wallet' && <SolanaWalletPage onNavigate={handleNavigate} />}
+      {currentPath === '/solana-token' && <SolanaTokenPage onNavigate={handleNavigate} />}
+      {currentPath === '/solana-meme-coin' && <MemeCoinPage onNavigate={handleNavigate} />}
+      {currentPath === '/solana-nft' && <NftPage onNavigate={handleNavigate} />}
+      {currentPath === '/security' && <SecurityPage onNavigate={handleNavigate} />}
+      {currentPath === '/faq' && <FaqPage onNavigate={handleNavigate} />}
       {currentPath === '/app-guide' && <AppUserGuidePage onNavigate={handleNavigate} />}
       {currentPath === '/wallet-analyzer' && <WalletAnalyzerPage onNavigate={handleNavigate} />}
       {currentPath === '/tools/solana-token-tools' && <SolanaTokenToolsHub onNavigate={handleNavigate} />}
@@ -333,7 +328,7 @@ export default function App() {
       {taxonomyMatch && activeTaxonomy && <ArticleTaxonomyPage articles={articles} type={taxonomyMatch.type} slug={taxonomyMatch.slug} onNavigate={handleNavigate} />}
       {(currentPath === '/blog' || currentPath.startsWith('/article/')) && <div className="py-4"><BlogHub articles={articles} setArticles={setArticles} initialArticleSlug={activeArticleSlug} onNavigate={handleNavigate} /></div>}
     </Suspense></main>
-    {isAdminModalOpen && <div className="relative z-[60]"><Suspense fallback={null}><AdminCmsModal isOpen={isAdminModalOpen} onClose={() => setIsAdminModalOpen(false)} articles={articles} setArticles={setArticles} mediaItems={mediaItems} setMediaItems={setMediaItems} testimonials={testimonials} setTestimonials={setTestimonials} currentUser={currentUser} setCurrentUser={setCurrentUser} downloadLinks={downloadLinks} setDownloadLinks={setDownloadLinks} deepseekSettings={deepseekSettings} setDeepseekSettings={setDeepseekSettings} chatbotSettings={chatbotSettings} setChatbotSettings={setChatbotSettings} onGoToBlog={() => handleNavigate('/blog')} /></Suspense><AdminQuickActionsPortal enabled={isPrivilegedAdmin} onOpenMarket={() => setIsMemeTickerAdminOpen(true)} onOpenShowcase={() => setIsShowcaseAdminOpen(true)} />{isPrivilegedAdmin && <><Suspense fallback={null}><MemeTickerAdminPanel isOpen={isMemeTickerAdminOpen} onClose={() => setIsMemeTickerAdminOpen(false)} /></Suspense><Suspense fallback={null}><AppShowcaseAdminPanel isOpen={isShowcaseAdminOpen} onClose={() => setIsShowcaseAdminOpen(false)} /></Suspense></>}</div>}
+    {isAdminModalOpen && <div className="relative z-[60]"><Suspense fallback={null}><AdminCmsModal isOpen={isAdminModalOpen} onClose={() => setIsAdminModalOpen(false)} articles={articles} setArticles={setArticles} mediaItems={mediaItems} setMediaItems={setMediaItems} testimonials={testimonials} setTestimonials={setTestimonials} currentUser={currentUser} setCurrentUser={setCurrentUser} deepseekSettings={deepseekSettings} setDeepseekSettings={setDeepseekSettings} chatbotSettings={chatbotSettings} setChatbotSettings={setChatbotSettings} onGoToBlog={() => handleNavigate('/blog')} /></Suspense><AdminQuickActionsPortal enabled={isPrivilegedAdmin} onOpenMarket={() => setIsMemeTickerAdminOpen(true)} onOpenShowcase={() => setIsShowcaseAdminOpen(true)} />{isPrivilegedAdmin && <><Suspense fallback={null}><MemeTickerAdminPanel isOpen={isMemeTickerAdminOpen} onClose={() => setIsMemeTickerAdminOpen(false)} /></Suspense><Suspense fallback={null}><AppShowcaseAdminPanel isOpen={isShowcaseAdminOpen} onClose={() => setIsShowcaseAdminOpen(false)} /></Suspense></>}</div>}
     {!isAdminModalOpen && <Suspense fallback={null}><DeepSeekChatbot chatbotSettings={chatbotSettings} deepseekSettings={deepseekSettings} openAdminModal={openAdminModal} /></Suspense>}
     <Footer onNavigate={handleNavigate} openAdminModal={openAdminModal} currentPath={currentPath} articles={articles} />
   </div>;

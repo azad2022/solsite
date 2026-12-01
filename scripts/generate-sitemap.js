@@ -18,7 +18,7 @@ Allow: /app-guide
 Allow: /wallet-analyzer
 Allow: /tools/
 Allow: /security
-Allow: /download
+Allow: /solmint-pay
 Allow: /blog
 Allow: /article/
 Allow: /blog/category/

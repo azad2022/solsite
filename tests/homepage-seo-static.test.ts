@@ -7,12 +7,13 @@ const heroSource = fs.readFileSync(new URL('../src/components/HeroSection.tsx', 
 const headersFile = fs.readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
 
 test('homepage exposes exactly one crawlable H1 in initial HTML', () => {
-  const rootMatch = indexHtml.match(/<div id="root">([\s\S]*?)<\/div>/i);
-  assert.ok(rootMatch, 'root container is missing');
-  const rootHtml = rootMatch[1];
+  const rootStart = indexHtml.indexOf('<div id="root">');
+  const rootEnd = indexHtml.indexOf('<script type="module"');
+  assert.ok(rootStart >= 0 && rootEnd > rootStart, 'root container is missing');
+  const rootHtml = indexHtml.slice(rootStart, rootEnd);
   const h1Matches = rootHtml.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
-  assert.match(rootHtml, /<h1[^>]*>کیف پول غیرامانی سولانا و ابزارهای Web3<\/h1>/);
+  assert.match(rootHtml, /<h1[^>]*>درگاه پرداخت ارز دیجیتال Solmint Pay<\/h1>/);
 });
 
 test('homepage initial SEO metadata is internally consistent', () => {
@@ -20,7 +21,7 @@ test('homepage initial SEO metadata is internally consistent', () => {
   const ogTitle = indexHtml.match(/<meta property="og:title" content="([^"]+)"\s*\/>/i)?.[1];
   const canonical = indexHtml.match(/<link rel="canonical" href="([^"]+)"\s*\/>/i)?.[1];
 
-  assert.equal(title, 'سولمینت | کیف پول غیرامانی سولانا و ابزارهای Web3');
+  assert.equal(title, 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay');
   assert.equal(ogTitle, title);
   assert.equal(canonical, 'https://solmint.ir/');
   assert.doesNotMatch(indexHtml, /solmint-hydrating/);
@@ -29,9 +30,9 @@ test('homepage initial SEO metadata is internally consistent', () => {
 test('rendered Hero keeps a single matching H1', () => {
   const h1Matches = heroSource.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
-  assert.match(heroSource, /<h1[^>]*>\s*کیف پول غیرامانی سولانا و ابزارهای Web3\s*<\/h1>/);
+  assert.ok(heroSource.includes('درگاه پرداخت ارز دیجیتال'));
+  assert.ok(heroSource.includes('Solmint Pay'));
 });
-
 
 test('homepage SPA shell must revalidate so deployment asset fingerprints cannot go stale', () => {
   const match = headersFile.match(/\/\n\s+Cache-Control:\s*([^\n]+)/);
@@ -39,4 +40,24 @@ test('homepage SPA shell must revalidate so deployment asset fingerprints cannot
   assert.match(match[1], /max-age=0/);
   assert.match(match[1], /must-revalidate/);
   assert.doesNotMatch(match[1], /s-maxage|stale-while-revalidate/);
+});
+
+test('homepage static HTML explains the active payment product and keeps roadmap tools secondary', () => {
+  const rootStart = indexHtml.indexOf('<div id="root">');
+  const rootEnd = indexHtml.indexOf('<script type="module"');
+  const rootHtml = indexHtml.slice(rootStart, rootEnd);
+  assert.ok(rootHtml.includes('لینک پرداخت'));
+  assert.ok(rootHtml.includes('فاکتور'));
+  assert.ok(rootHtml.includes('مستندات API'));
+  assert.ok(rootHtml.includes('در نقشه راه توسعه قرار دارند'));
+  assert.ok(rootHtml.includes('href="/pay"'));
+  assert.equal(rootHtml.includes('href="/solana-meme-coin"'), false);
+  assert.equal(rootHtml.includes('href="/solana-token"'), false);
+  assert.equal(rootHtml.includes('href="/solana-nft"'), false);
+});
+
+test('homepage Hero describes the actual payment gateway instead of generic crypto creation', () => {
+  assert.ok(heroSource.includes('درگاه پرداخت ارز دیجیتال'));
+  assert.ok(heroSource.includes('ورود به پنل پذیرندگان'));
+  assert.ok(heroSource.includes('Solmint Pay'));
 });

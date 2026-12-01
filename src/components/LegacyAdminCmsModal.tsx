@@ -6,8 +6,6 @@ import {
   ArticleComment, 
   UserAccount, 
   AdminPermission, 
-  DownloadLinks, 
-  DEFAULT_DOWNLOAD_LINKS, 
   DeepSeekAiSettings, 
   DEFAULT_DEEPSEEK_SETTINGS, 
   ChatbotSettings, 
@@ -139,7 +137,6 @@ const ALL_ADMIN_PERMISSIONS: AdminPermission[] = [
   'seo',
   'audit',
   'redirects',
-  'downloads',
   'deepseek',
   'chatbot',
   'database',
@@ -155,7 +152,6 @@ const PERMISSION_LABELS: Record<AdminPermission, { title: string; desc: string; 
   seo: { title: 'سئو و پیکربندی', desc: 'کنسول گوگل، فاویکون و کلودفلر', icon: '🌐' },
   audit: { title: 'آودیت و تست سئو', desc: 'بررسی سلامت ساختار سئو، متاتگ‌ها و اسکیما', icon: '🔍' },
   redirects: { title: 'مدیریت 301 Redirects', desc: 'مدیریت ریدارکت‌های دائم و حفظ رتبه صفحات', icon: '↪️' },
-  downloads: { title: 'لینک‌های دانلود', desc: 'تغییر لینک‌های دانلود مستقیم، APK و تلگرام', icon: '📥' },
   deepseek: { title: 'نویسنده DeepSeek AI', desc: 'تنظیمات و کلیدهای API تولید مقاله هوشمند', icon: '🤖', sensitive: true },
   chatbot: { title: 'تنظیمات چت‌بات AI', desc: 'پیکربندی هوش مصنوعی پشتیبانی', icon: '🤖', sensitive: true },
   database: { title: 'دیتابیس آنلاین', desc: 'اتصال به Supabase و Cloudflare D1', icon: '🗄️', sensitive: true },
@@ -174,8 +170,6 @@ interface AdminCmsModalProps {
   setTestimonials: React.Dispatch<React.SetStateAction<Testimonial[]>>;
   currentUser: UserAccount | null;
   setCurrentUser: React.Dispatch<React.SetStateAction<UserAccount | null>>;
-  downloadLinks?: DownloadLinks;
-  setDownloadLinks?: React.Dispatch<React.SetStateAction<DownloadLinks>>;
   deepseekSettings?: DeepSeekAiSettings;
   setDeepseekSettings?: React.Dispatch<React.SetStateAction<DeepSeekAiSettings>>;
   chatbotSettings?: ChatbotSettings;
@@ -194,8 +188,6 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
   setTestimonials,
   currentUser,
   setCurrentUser,
-  downloadLinks,
-  setDownloadLinks,
   deepseekSettings,
   setDeepseekSettings,
   chatbotSettings,
@@ -289,15 +281,6 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
           if (settings.chatbot && setChatbotSettings) {
             setChatbotState(settings.chatbot as any);
             setChatbotSettings(settings.chatbot as any);
-          }
-          if (settings.downloads && setDownloadLinks) {
-            setDownloadLinks(settings.downloads as any);
-            setApkUrlInput(settings.downloads.apkUrl || '');
-            setTelegramUrlInput((settings.downloads as any).telegramUrl || '');
-            setGooglePlayUrlInput((settings.downloads as any).googlePlayUrl || '');
-            setWebAppUrlInput(settings.downloads.webAppUrl || '');
-            setApkVersionInput((settings.downloads as any).apkVersion || 'v2.4.0');
-            setDownloadNoticeInput((settings.downloads as any).downloadNotice || '');
           }
         }
       });
@@ -541,22 +524,12 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     }));
   };
 
-  // Download Links Manager Form State
-  const [apkUrlInput, setApkUrlInput] = useState(downloadLinks?.apkUrl || DEFAULT_DOWNLOAD_LINKS.apkUrl);
-  const [telegramUrlInput, setTelegramUrlInput] = useState(downloadLinks?.telegramUrl || DEFAULT_DOWNLOAD_LINKS.telegramUrl);
-  const [googlePlayUrlInput, setGooglePlayUrlInput] = useState(downloadLinks?.googlePlayUrl || DEFAULT_DOWNLOAD_LINKS.googlePlayUrl || '');
-  const [webAppUrlInput, setWebAppUrlInput] = useState(downloadLinks?.webAppUrl || DEFAULT_DOWNLOAD_LINKS.webAppUrl || '');
-  const [apkVersionInput, setApkVersionInput] = useState(downloadLinks?.apkVersion || DEFAULT_DOWNLOAD_LINKS.apkVersion || 'v2.4.0');
-  const [downloadNoticeInput, setDownloadNoticeInput] = useState(downloadLinks?.downloadNotice || DEFAULT_DOWNLOAD_LINKS.downloadNotice || '');
-  const [downloadSaveSuccess, setDownloadSaveSuccess] = useState('');
-
   // 301 Redirect Rules State
   const [redirectRules, setRedirectRules] = useState<Array<{ id: string; sourcePath: string; targetPath: string; statusCode: number; isActive: boolean; createdAt: string }>>(() => {
-    return safeGetLocalStorage('solmint_redirect_rules', [
+    return safeGetLocalStorage<Array<{ id: string; sourcePath: string; targetPath: string; statusCode: number; isActive: boolean; createdAt: string }>>('solmint_redirect_rules', [
       { id: '1', sourcePath: '/wallet', targetPath: '/solana-wallet', statusCode: 301, isActive: true, createdAt: '۱۴۰۴/۰۱/۰۱' },
-      { id: '2', sourcePath: '/token-builder', targetPath: '/solana-token', statusCode: 301, isActive: true, createdAt: '۱۴۰۴/۰۱/۰۱' },
-      { id: '3', sourcePath: '/apk-download', targetPath: '/download', statusCode: 301, isActive: true, createdAt: '۱۴۰۴/۰۱/۰۱' }
-    ]);
+      { id: '2', sourcePath: '/token-builder', targetPath: '/solana-token', statusCode: 301, isActive: true, createdAt: '۱۴۰۴/۰۱/۰۱' }
+    ]).filter(rule => !['/download', '/apk-download'].includes(String(rule.sourcePath).toLowerCase()) && !['/download', '/apk-download'].includes(String(rule.targetPath).toLowerCase()));
   });
   const [newSourcePath, setNewSourcePath] = useState('');
   const [newTargetPath, setNewTargetPath] = useState('');
@@ -576,6 +549,11 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
     }
     const cleanSrc = src.startsWith('/') ? src : '/' + src;
     const cleanTgt = tgt.startsWith('/') || tgt.startsWith('http') ? tgt : '/' + tgt;
+    const retiredDownloadPaths = ['/download', '/apk-download'];
+    if (retiredDownloadPaths.includes(cleanSrc.toLowerCase()) || retiredDownloadPaths.includes(cleanTgt.toLowerCase())) {
+      alert('مسیر دانلود اپلیکیشن بازنشسته شده و ایجاد ریدایرکت جدید به آن مجاز نیست.');
+      return;
+    }
 
     const newRule = {
       id: 'red-' + Date.now(),
@@ -606,54 +584,6 @@ export const AdminCmsModal: React.FC<AdminCmsModalProps> = ({
       const updated = redirectRules.filter(r => r.id !== id);
       setRedirectRules(updated);
       safeSetLocalStorage('solmint_redirect_rules', updated);
-    }
-  };
-
-  // Synchronize download inputs when props or modal open state changes
-  useEffect(() => {
-    if (downloadLinks) {
-      setApkUrlInput(downloadLinks.apkUrl || '');
-      setTelegramUrlInput(downloadLinks.telegramUrl || '');
-      setGooglePlayUrlInput(downloadLinks.googlePlayUrl || '');
-      setWebAppUrlInput(downloadLinks.webAppUrl || '');
-      setApkVersionInput(downloadLinks.apkVersion || 'v2.4.0');
-      setDownloadNoticeInput(downloadLinks.downloadNotice || '');
-    }
-  }, [downloadLinks, isOpen]);
-
-  const handleSaveDownloadLinks = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const updatedLinks: DownloadLinks = {
-      apkUrl: apkUrlInput.trim(),
-      telegramUrl: telegramUrlInput.trim(),
-      googlePlayUrl: googlePlayUrlInput.trim(),
-      webAppUrl: webAppUrlInput.trim(),
-      apkVersion: apkVersionInput.trim(),
-      downloadNotice: downloadNoticeInput.trim()
-    };
-    if (setDownloadLinks) {
-      setDownloadLinks(updatedLinks);
-    }
-    localStorage.setItem('solmint_download_links', JSON.stringify(updatedLinks));
-    await saveCmsSettingsToApi({ downloads: updatedLinks as any });
-    setDownloadSaveSuccess('لینک‌های دانلود اپلیکیشن با موفقیت در دیتابیس سرور بروزرسانی و ذخیره شدند.');
-    setTimeout(() => setDownloadSaveSuccess(''), 4000);
-  };
-
-  const handleResetDownloadLinks = () => {
-    if (window.confirm('آیا از بازنشانی لینک‌های دانلود به تنظیمات پیش‌فرض اطمینان دارید؟')) {
-      if (setDownloadLinks) {
-        setDownloadLinks(DEFAULT_DOWNLOAD_LINKS);
-      }
-      localStorage.setItem('solmint_download_links', JSON.stringify(DEFAULT_DOWNLOAD_LINKS));
-      setApkUrlInput(DEFAULT_DOWNLOAD_LINKS.apkUrl);
-      setTelegramUrlInput(DEFAULT_DOWNLOAD_LINKS.telegramUrl);
-      setGooglePlayUrlInput(DEFAULT_DOWNLOAD_LINKS.googlePlayUrl || '');
-      setWebAppUrlInput(DEFAULT_DOWNLOAD_LINKS.webAppUrl || '');
-      setApkVersionInput(DEFAULT_DOWNLOAD_LINKS.apkVersion || 'v2.4.0');
-      setDownloadNoticeInput(DEFAULT_DOWNLOAD_LINKS.downloadNotice || '');
-      setDownloadSaveSuccess('تنظیمات لینک‌های دانلود به مقادیر پیش‌فرض بازگردانده شدند.');
-      setTimeout(() => setDownloadSaveSuccess(''), 4000);
     }
   };
 
@@ -1789,9 +1719,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                   {hasPermission('redirects') && (
                     <option value="redirects">🔄 مدیریت 301 Redirects</option>
                   )}
-                  {hasPermission('downloads') && (
-                    <option value="downloads">📥 مدیریت لینک‌های دانلود اختصاصی</option>
-                  )}
+                  
                   {hasPermission('deepseek') && (
                     <option value="deepseek">🧠 نویسنده هوشمند DeepSeek</option>
                   )}
@@ -1895,18 +1823,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                       <span>ریدایرکت</span>
                     </button>
                   )}
-                  {hasPermission('downloads') && (
-                    <button
-                      type="button"
-                      onClick={() => setAdminTab('downloads')}
-                      className={`px-2.5 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap flex items-center gap-1 shrink-0 ${
-                        adminTab === 'downloads' ? 'bg-emerald-500 text-slate-950 shadow-md' : 'bg-slate-950 text-slate-300 border border-slate-800'
-                      }`}
-                    >
-                      <Download className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>دانلودها</span>
-                    </button>
-                  )}
+                  
                   {hasPermission('deepseek') && (
                     <button
                       type="button"
@@ -2057,17 +1974,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                     </button>
                   )}
 
-                  {hasPermission('downloads') && (
-                    <button
-                      onClick={() => setAdminTab('downloads')}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                        adminTab === 'downloads' ? 'bg-[#9945FF] text-white shadow-md' : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      <Download className="w-4 h-4 text-[#14F195]" />
-                      <span>لینک‌های دانلود</span>
-                    </button>
-                  )}
+                  
 
                   {hasPermission('deepseek') && (
                     <button
@@ -3408,12 +3315,12 @@ Sitemap: https://solmint.ir/sitemap.xml
                 {/* Diagnostic Cards per Route */}
                 <div className="grid grid-cols-1 gap-4">
                   {[
-                    { path: '/', name: 'صفحه اصلی (Home)', title: 'کیف پول سولانا و پلتفرم وب۳ سولمینت | Solmint', titleLen: 52, descLen: 145, h1: 'ساخت توکن، میم کوین و کیف پول امن سولانا', og: true, schema: 'SoftwareApplication & Organization', sitemap: true, status: 'PASS' },
-                    { path: '/solana-wallet', name: 'کیف پول سولانا', title: 'دانلود کیف پول غیرامانی سولانا برای اندروید | سولمینت', titleLen: 54, descLen: 148, h1: 'کیف پول غیرامانی و امن سولانا', og: true, schema: 'SoftwareApplication', sitemap: true, status: 'PASS' },
+                    { path: '/', name: 'صفحه اصلی (Home)', title: 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay', titleLen: 48, descLen: 150, h1: 'درگاه پرداخت ارز دیجیتال Solmint Pay', og: true, schema: 'Service & Organization', sitemap: true, status: 'PASS' },
+                    { path: '/solmint-pay', name: 'معرفی Solmint Pay', title: 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay', titleLen: 48, descLen: 150, h1: 'درگاه پرداخت ارز دیجیتال Solmint Pay', og: true, schema: 'Service', sitemap: true, status: 'PASS' },
+                    { path: '/solana-wallet', name: 'کیف پول سولانا', title: 'کیف پول غیرامانی سولانا و راهنمای امنیت | سولمینت', titleLen: 54, descLen: 148, h1: 'کیف پول غیرامانی و امن سولانا', og: true, schema: 'SoftwareApplication', sitemap: true, status: 'PASS' },
                     { path: '/solana-token', name: 'ساخت توکن SPL', title: 'ساخت توکن سولانا بدون کدنویسی در ۳ دقیقه | سولمینت', titleLen: 51, descLen: 152, h1: 'ساخت توکن SPL سولانا بدون کدنویسی', og: true, schema: 'SoftwareApplication', sitemap: true, status: 'PASS' },
                     { path: '/solana-meme-coin', name: 'ساخت میم کوین', title: 'ساخت میم کوین سولانا + توکن‌سوزی و سوزاندن نقدینگی | سولمینت', titleLen: 62, descLen: 156, h1: 'ساخت و راه‌اندازی میم کوین روی سولانا', og: true, schema: 'SoftwareApplication', sitemap: true, status: 'PASS' },
                     { path: '/security', name: 'معماری امنیتی', title: 'معماری امنیتی غیرامانی و رمزنگاری کلید خصوصی | سولمینت', titleLen: 55, descLen: 140, h1: 'معماری امنیتی غیرامانی کلید خصوصی', og: true, schema: 'Organization', sitemap: true, status: 'PASS' },
-                    { path: '/download', name: 'دانلود رسمی اپلیکیشن', title: 'دانلود فایل مستقیم APK اپلیکیشن اندروید سولمینت', titleLen: 48, descLen: 135, h1: 'دانلود نسخه رسمی اپلیکیشن اندروید', og: true, schema: 'SoftwareApplication', sitemap: true, status: 'PASS' },
                     { path: '/blog', name: 'آکادمی و وبلاگ', title: 'وبلاگ و آکادمی تخصصی سولانا و وب۳ | سولمینت', titleLen: 46, descLen: 138, h1: 'آکادمی آموزشی و تحلیل‌های تخصصی سولانا', og: true, schema: 'Blog & BreadcrumbList', sitemap: true, status: 'PASS' },
                     { path: '/faq', name: 'سوالات متداول', title: 'سوالات متداول و راهنمای ساخت توکن و کیف پول سولانا | سولمینت', titleLen: 61, descLen: 144, h1: 'پاسخ به سوالات متداول کاربران', og: true, schema: 'FAQPage', sitemap: true, status: 'PASS' }
                   ].map((item, idx) => (
@@ -3516,7 +3423,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                       <input
                         type="text"
                         required
-                        placeholder="مثال: /wallet یا /apk-download"
+                        placeholder="مثال: /wallet یا /old-wallet"
                         value={newSourcePath}
                         onChange={(e) => setNewSourcePath(e.target.value)}
                         className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white font-mono dir-ltr focus:border-amber-400 focus:outline-none transition-colors text-xs"
@@ -3530,7 +3437,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                       <input
                         type="text"
                         required
-                        placeholder="مثال: /solana-wallet یا /download"
+                        placeholder="مثال: /solana-wallet یا /solmint-pay"
                         value={newTargetPath}
                         onChange={(e) => setNewTargetPath(e.target.value)}
                         className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white font-mono dir-ltr focus:border-amber-400 focus:outline-none transition-colors text-xs"
@@ -3592,235 +3499,6 @@ Sitemap: https://solmint.ir/sitemap.xml
                 </div>
 
               </div>
-            )}
-
-            {/* TAB 6: DOWNLOAD LINKS MANAGER */}
-            {adminTab === 'downloads' && (
-              <form onSubmit={handleSaveDownloadLinks} className="space-y-6 py-2 text-xs">
-                
-                {/* Header Banner */}
-                <div className="p-5 rounded-2xl bg-gradient-to-r from-[#9945FF]/15 via-slate-900 to-[#14F195]/15 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <h4 className="font-bold text-white text-base flex items-center gap-2">
-                      <Download className="w-5 h-5 text-[#14F195]" />
-                      <span>مدیریت لینک‌های دانلود اپلیکیشن سولمینت</span>
-                    </h4>
-                    <p className="text-slate-400 text-xs leading-relaxed">
-                      در این بخش می‌توانید کلیه لینک‌های دانلود (فایل نصبی APK مستقیم، تلگرام، گوگل‌پلی، نسخه وب) را بروزرسانی کرده و نسخه فعال اپلیکیشن را تغییر دهید.
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleResetDownloadLinks}
-                    className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold border border-slate-700 flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
-                  >
-                    <RotateCcw className="w-4 h-4 text-amber-400" />
-                    <span>بازنشانی به پیش‌فرض</span>
-                  </button>
-                </div>
-
-                {downloadSaveSuccess && (
-                  <div className="p-4 rounded-2xl bg-emerald-500/20 text-emerald-300 font-bold text-xs border border-emerald-500/40 flex items-center gap-2 shadow-lg">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                    <span>{downloadSaveSuccess}</span>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  
-                  {/* Field 1: APK Direct URL */}
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
-                    <label className="block font-bold text-white text-xs flex items-center justify-between">
-                      <span className="flex items-center gap-1.5">
-                        <Smartphone className="w-4 h-4 text-[#14F195]" />
-                        لینک مستقیم دانلود APK (اندروید):
-                      </span>
-                      <span className="text-[10px] text-emerald-400 font-mono">اصلی</span>
-                    </label>
-                    <input
-                      type="url"
-                      required
-                      placeholder="https://solmint.ir/downloads/solmint.apk یا لینک مستقیم تلگرام"
-                      value={apkUrlInput}
-                      onChange={(e) => setApkUrlInput(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white font-mono dir-ltr focus:border-[#14F195] focus:outline-none transition-colors"
-                    />
-                    <p className="text-[11px] text-slate-400">
-                      این لینک در دکمه اصلی دانلود در فریم گوشی دسکتاپ و بخش دانلود مستقیم قرار می‌گیرد.
-                    </p>
-                  </div>
-
-                  {/* Field 2: Telegram Channel URL */}
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
-                    <label className="block font-bold text-white text-xs flex items-center gap-1.5">
-                      <Send className="w-4 h-4 text-sky-400" />
-                      لینک کانال یا ربات تلگرام:
-                    </label>
-                    <input
-                      type="url"
-                      required
-                      placeholder="https://t.me/solmintchannel"
-                      value={telegramUrlInput}
-                      onChange={(e) => setTelegramUrlInput(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white font-mono dir-ltr focus:border-sky-400 focus:outline-none transition-colors"
-                    />
-                    <p className="text-[11px] text-slate-400">
-                      لینک ورود به کانال یا ربات رسمی دریافت آخرین نسخه‌های بتا و پشتیبانی.
-                    </p>
-                  </div>
-
-                  {/* Field 3: Google Play Store URL */}
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
-                    <label className="block font-bold text-white text-xs flex items-center justify-between">
-                      <span className="flex items-center gap-1.5">
-                        <Play className="w-4 h-4 text-emerald-400" />
-                        لینک صفحه گوگل پلی (Google Play):
-                      </span>
-                      <span className="text-[10px] text-slate-400 font-mono">اختیاری</span>
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="https://play.google.com/store/apps/details?id=com.solmint.wallet"
-                      value={googlePlayUrlInput}
-                      onChange={(e) => setGooglePlayUrlInput(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white font-mono dir-ltr focus:border-emerald-400 focus:outline-none transition-colors"
-                    />
-                    <p className="text-[11px] text-slate-400">
-                      در صورت فعال بودن، دکمه دانلود از گوگل پلی به کاربران نشان داده می‌شود.
-                    </p>
-                  </div>
-
-                  {/* Field 4: Web App URL (PWA) */}
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
-                    <label className="block font-bold text-white text-xs flex items-center justify-between">
-                      <span className="flex items-center gap-1.5">
-                        <Globe className="w-4 h-4 text-purple-400" />
-                        لینک نسخه وب‌اپلیکیشن (Web App / PWA):
-                      </span>
-                      <span className="text-[10px] text-slate-400 font-mono">اختیاری</span>
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="https://app.solmint.ir"
-                      value={webAppUrlInput}
-                      onChange={(e) => setWebAppUrlInput(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white font-mono dir-ltr focus:border-purple-400 focus:outline-none transition-colors"
-                    />
-                    <p className="text-[11px] text-slate-400">
-                      آدرس ورود مستقیم به نسخه مرورگری اپلیکیشن بدون نیاز به نصب.
-                    </p>
-                  </div>
-
-                  {/* Field 5: Version Tag */}
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
-                    <label className="block font-bold text-white text-xs flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-amber-400" />
-                      شماره نسخه فعال اپلیکیشن:
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="v2.4.0 (جدید)"
-                      value={apkVersionInput}
-                      onChange={(e) => setApkVersionInput(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white font-mono dir-ltr focus:border-amber-400 focus:outline-none transition-colors"
-                    />
-                    <p className="text-[11px] text-slate-400">
-                      برچسب نسخه که روی دکمه‌های دانلود نمایان می‌شود (مانند v2.4.0).
-                    </p>
-                  </div>
-
-                  {/* Field 6: Security Notice */}
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
-                    <label className="block font-bold text-white text-xs flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                      اطلاعیه امنیتی دانلود:
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="تست شده با Play Protect گوگل و بدون نیاز به دسترسی‌های مشکوک"
-                      value={downloadNoticeInput}
-                      onChange={(e) => setDownloadNoticeInput(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:border-emerald-400 focus:outline-none transition-colors"
-                    />
-                    <p className="text-[11px] text-slate-400">
-                      پیام تاییدیه سلامت و امنیت فایل نصبی که در پایین بخش دانلود درج می‌شود.
-                    </p>
-                  </div>
-
-                </div>
-
-                {/* Live Preview of Download Buttons */}
-                <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
-                  <h5 className="font-bold text-slate-300 text-xs flex items-center gap-2">
-                    <Eye className="w-4 h-4 text-sky-400" />
-                    <span>پیش‌نمایش زنده دکمه‌های دانلود روی وبسایت:</span>
-                  </h5>
-
-                  <div className="p-4 rounded-xl bg-slate-900 border border-slate-800/80 flex flex-wrap items-center justify-center gap-3">
-                    {apkUrlInput && (
-                      <a
-                        href={apkUrlInput}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#9945FF] to-[#14F195] text-black font-extrabold text-[11px] flex items-center gap-2 shadow-md"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>دانلود APK ({apkVersionInput || 'v2.4.0'})</span>
-                      </a>
-                    )}
-
-                    {telegramUrlInput && (
-                      <a
-                        href={telegramUrlInput}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-4 py-2 rounded-xl bg-sky-500/20 text-sky-300 font-extrabold text-[11px] border border-sky-500/30 flex items-center gap-2"
-                      >
-                        <Send className="w-3.5 h-3.5 text-sky-400" />
-                        <span>کانال تلگرام</span>
-                      </a>
-                    )}
-
-                    {googlePlayUrlInput && (
-                      <a
-                        href={googlePlayUrlInput}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 font-extrabold text-[11px] border border-emerald-500/30 flex items-center gap-2"
-                      >
-                        <Play className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />
-                        <span>گوگل پلی</span>
-                      </a>
-                    )}
-
-                    {webAppUrlInput && (
-                      <a
-                        href={webAppUrlInput}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-4 py-2 rounded-xl bg-white/10 text-white font-extrabold text-[11px] border border-white/20 flex items-center gap-2"
-                      >
-                        <Globe className="w-3.5 h-3.5 text-purple-400" />
-                        <span>نسخه وب</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                {/* Submit Action */}
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 rounded-2xl btn-gradient font-extrabold text-sm text-black cursor-pointer shadow-xl flex items-center justify-center gap-2"
-                  >
-                    <CheckCircle2 className="w-5 h-5 text-black" />
-                    <span>ذخیره کلیه تغییرات لینک‌های دانلود</span>
-                  </button>
-                </div>
-
-              </form>
             )}
 
             {/* TAB 8: DEEPSEEK AI ADVANCED CONFIGURATION */}
@@ -4517,7 +4195,7 @@ Sitemap: https://solmint.ir/sitemap.xml
                             })}
                             className="w-4 h-4 accent-cyan-500"
                           />
-                          <span className="text-slate-200">درج خودکار دعوت به اقدام (CTA) و دانلود سولمینت</span>
+                          <span className="text-slate-200">درج دعوت به اقدام متناسب با موضوع مقاله؛ اولویت با معرفی Solmint Pay در مقالات مرتبط</span>
                         </label>
                       </div>
 

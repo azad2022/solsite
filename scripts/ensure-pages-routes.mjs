@@ -23,17 +23,19 @@ if (
   !Array.isArray(parsed.include) ||
   !Array.isArray(parsed.exclude) ||
   !parsed.include.includes('/r/*') ||
-  !parsed.include.includes('/assets/*')
+  !parsed.include.includes('/assets/*') ||
+  !parsed.include.includes('/solmint-pay') ||
+  !parsed.include.includes('/download')
 ) {
-  throw new Error('[pages-routes] _routes.json must use schema v1 and explicitly include /r/*.');
+  throw new Error('[pages-routes] _routes.json must use schema v1 and include /r/*, /assets/*, /solmint-pay, and /download.');
 }
 
 fs.mkdirSync(distDir, { recursive: true });
 fs.writeFileSync(outputPath, JSON.stringify(parsed, null, 2) + '\n', 'utf8');
 
 const emitted = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
-if (!emitted.include.includes('/r/*') || !emitted.include.includes('/assets/*')) {
-  throw new Error('[pages-routes] dist/_routes.json must contain /r/* and /assets/*.');
+if (!emitted.include.includes('/r/*') || !emitted.include.includes('/assets/*') || !emitted.include.includes('/solmint-pay') || !emitted.include.includes('/download')) {
+  throw new Error('[pages-routes] dist/_routes.json must contain /r/*, /assets/*, /solmint-pay, and /download.');
 }
 
 console.log('✓ Pages routing manifest emitted to dist/_routes.json with /r/* included.');

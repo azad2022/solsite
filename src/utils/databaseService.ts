@@ -119,11 +119,36 @@ CREATE TABLE IF NOT EXISTS cms_settings (
 );
 `;
 
+function mapPublicArticle(raw: any): Article {
+  return {
+    id: String(raw?.id || ''),
+    title: String(raw?.title || ''),
+    slug: String(raw?.slug || ''),
+    category: String(raw?.category || 'آموزش سولانا') as Article['category'],
+    tags: Array.isArray(raw?.tags) ? raw.tags.map((tag: unknown) => String(tag)) : [],
+    summary: String(raw?.summary || ''),
+    content: String(raw?.content || ''),
+    coverImage: String(raw?.coverImage || ''),
+    ...(raw?.coverImageAssetId ? { coverImageAssetId: String(raw.coverImageAssetId) } : {}),
+    ...(raw?.videoUrl ? { videoUrl: String(raw.videoUrl) } : {}),
+    author: raw?.author && typeof raw.author === 'object'
+      ? { name: String(raw.author.name || 'تیم سولمینت'), role: String(raw.author.role || 'تیم محتوا'), avatar: String(raw.author.avatar || '') }
+      : { name: 'تیم سولمینت', role: 'تیم محتوا', avatar: '' },
+    publishedAt: String(raw?.publishedAt || ''),
+    ...(raw?.publishedAtJalali ? { publishedAtJalali: String(raw.publishedAtJalali) } : {}),
+    ...(raw?.publishedAtGregorian ? { publishedAtGregorian: String(raw.publishedAtGregorian) } : {}),
+    readTimeMinutes: Number(raw?.readTimeMinutes || 5),
+    viewsCount: Number(raw?.viewsCount || 0),
+    comments: Array.isArray(raw?.comments) ? raw.comments : [],
+    isDraft: false
+  };
+}
+
 export async function fetchArticlesFromActiveDatabase(): Promise<Article[] | null> {
   try {
-    const res = await fetch('/api/articles', { credentials: 'same-origin', cache: 'no-store' });
+    const res = await fetch('/api/v1/articles?page=1&limit=50', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } });
     const data = await parseApiResponse(res);
-    if (res.ok && data && Array.isArray(data.articles)) return data.articles;
+    if (res.ok && data?.success && Array.isArray(data.data)) return data.data.map(mapPublicArticle);
   } catch (err) { console.warn('Error fetching articles from server API:', err); }
 
   const config = getDatabaseConfig();

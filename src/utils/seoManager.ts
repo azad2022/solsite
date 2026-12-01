@@ -16,22 +16,32 @@ export const SITE_DOMAIN = 'https://solmint.ir';
 export const ROUTES_SEO_MAP: Record<string, RouteSeoInfo> = {
   '/': {
     path: '/',
-    title: 'سولمینت | اپلیکیشن غیرمتمرکز و کیف پول سولانا (SolMint.ir)',
-    description: 'سولمینت رسمی‌ترین وب‌سایت و درگاه معرفی اپلیکیشن غیرمتمرکز سولانا. کیف پول غیرامانی، ساخت توکن SPL، ساخت میم کوین و مدیریت دارایی‌های وب۳ در اندروید.',
+    title: 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay',
+    description: 'درگاه پرداخت رمزارزی Solmint Pay برای دریافت و مدیریت پرداخت روی شبکه سولانا؛ با لینک پرداخت، فاکتور، صفحه پرداخت میزبانی‌شده و ابزارهای API و وب‌هوک.',
     canonical: `${SITE_DOMAIN}/`,
     ogType: 'website',
     ogImage: `${SITE_DOMAIN}/images/solmint-banner.jpg`,
-    h1: 'پلتفرم غیرمتمرکز و اپلیکیشن سولانا سولمینت',
+    h1: 'درگاه پرداخت ارز دیجیتال سولمینت پی',
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }]
+  },
+  '/solmint-pay': {
+    path: '/solmint-pay',
+    title: 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay',
+    description: 'معرفی درگاه پرداخت رمزارزی سولمینت پی برای کسب‌وکارها؛ مدیریت لینک پرداخت، فاکتور، پرداخت میزبانی‌شده، تراکنش‌ها و اتصال API روی شبکه سولانا.',
+    canonical: `${SITE_DOMAIN}/solmint-pay`,
+    ogType: 'website',
+    ogImage: `${SITE_DOMAIN}/images/solmint-banner.jpg`,
+    h1: 'درگاه پرداخت ارز دیجیتال Solmint Pay',
+    breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'درگاه پرداخت Solmint Pay', url: `${SITE_DOMAIN}/solmint-pay` }]
   },
   '/solana-wallet': {
     path: '/solana-wallet',
-    title: 'کیف پول سولانا (Solana Wallet) | غیرامانی، امن و فارسی - سولمینت',
-    description: 'معرفی کیف پول غیرامانی سولانا در اپلیکیشن سولمینت. کلیدهای خصوصی در کنترل کامل کاربر روی حافظه امن دستگاه، مدیریت SOL، USDC و توکن‌های SPL.',
+    title: 'کیف پول سولانا در اکوسیستم سولمینت | Solana Wallet',
+    description: 'کیف پول سولانا به‌عنوان محصول مکمل اکوسیستم سولمینت معرفی می‌شود. برای اطلاعات جاری درباره محصول اصلی، معرفی درگاه پرداخت Solmint Pay را ببینید.',
     canonical: `${SITE_DOMAIN}/solana-wallet`,
     ogType: 'article',
     ogImage: `${SITE_DOMAIN}/images/solana-wallet-og.jpg`,
-    h1: 'کیف پول غیرامانی و امن سولانا در اپلیکیشن سولمینت',
+    h1: 'کیف پول سولانا در اکوسیستم سولمینت',
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'کیف پول سولانا', url: `${SITE_DOMAIN}/solana-wallet` }]
   },
   '/solana-price': {
@@ -46,42 +56,46 @@ export const ROUTES_SEO_MAP: Record<string, RouteSeoInfo> = {
   },
   '/solana-token': {
     path: '/solana-token',
-    title: 'ساخت توکن سولانا (SPL Token) | راهنما و ابزار اپلیکیشن - سولمینت',
-    description: 'راهنمای کامل ساخت توکن سولانا روی استاندارد SPL بدون نیاز به دانش کدنویسی. نحوه ایجاد، ثبت متادیتا و مدیریت توکن در اپلیکیشن اندروید سولمینت.',
+    title: 'ساخت توکن سولانا؛ در نقشه راه سولمینت | Solmint',
+    description: 'استودیو ساخت توکن SPL سولمینت در نقشه راه توسعه قرار دارد و هنوز به‌عنوان ابزار قابل استفاده منتشر نشده است. وضعیت انتشار و جزئیات قابلیت‌ها پس از آماده‌سازی نسخه واقعی اعلام می‌شود.',
     canonical: `${SITE_DOMAIN}/solana-token`,
     ogType: 'article',
     ogImage: `${SITE_DOMAIN}/images/solana-token-og.jpg`,
-    h1: 'آموزش و قابلیت ساخت توکن سولانا (SPL Token)',
+    h1: 'استودیو ساخت توکن سولانا در نقشه راه سولمینت',
+    noindex: true,
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'ساخت توکن سولانا', url: `${SITE_DOMAIN}/solana-token` }]
   },
   '/solana-meme-coin': {
     path: '/solana-meme-coin',
-    title: 'ساخت میم کوین سولانا | ساخت ارز دیجیتال میم بدون کد - سولمینت',
-    description: 'چگونه در شبکه سولانا میم کوین بسازیم؟ بررسی قابلیت‌های لانچ‌پد و ساخت میم کوین در اپلیکیشن اندروید سولمینت با کمترین کارمزد شبکه‌ای.',
+    title: 'ساخت میم‌کوین سولانا؛ در نقشه راه سولمینت | Solmint',
+    description: 'ابزار ساخت میم‌کوین سولانا در نقشه راه آینده اکوسیستم سولمینت قرار دارد و هنوز به‌عنوان محصول قابل استفاده منتشر نشده است. جزئیات فقط پس از آماده‌سازی و آزمایش نسخه واقعی اعلام خواهد شد.',
     canonical: `${SITE_DOMAIN}/solana-meme-coin`,
     ogType: 'article',
     ogImage: `${SITE_DOMAIN}/images/meme-coin-og.jpg`,
-    h1: 'راهنمای ساخت میم کوین در شبکه سولانا',
+    h1: 'ابزار ساخت میم‌کوین سولانا در نقشه راه سولمینت',
+    noindex: true,
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'ساخت میم کوین', url: `${SITE_DOMAIN}/solana-meme-coin` }]
   },
   '/solana-nft': {
     path: '/solana-nft',
-    title: 'ساخت و مدیریت NFT سولانا | پلتفرم ان‌اف‌تی - سولمینت',
-    description: 'مدیریت و ضرب (Mint) کلکسیون‌های NFT در شبکه سولانا از طریق اپلیکیشن موبایل سولمینت. نگهداری امن ان‌اف‌تی‌ها با پشتیبانی از استاندارد Metaplex.',
+    title: 'ساخت NFT سولانا؛ در نقشه راه سولمینت | Solmint',
+    description: 'استودیو ساخت و مدیریت NFT سولمینت در نقشه راه توسعه قرار دارد و هنوز به‌عنوان ابزار قابل استفاده منتشر نشده است. جزئیات قابلیت‌ها پس از آماده‌سازی و آزمایش نسخه واقعی منتشر می‌شود.',
     canonical: `${SITE_DOMAIN}/solana-nft`,
     ogType: 'article',
     ogImage: `${SITE_DOMAIN}/images/solana-nft-og.jpg`,
-    h1: 'مدیریت و ضرب NFT در شبکه قدرتمند سولانا',
+    h1: 'استودیو ساخت NFT سولانا در نقشه راه سولمینت',
+    noindex: true,
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'NFT سولانا', url: `${SITE_DOMAIN}/solana-nft` }]
   },
   '/app-guide': {
     path: '/app-guide',
-    title: 'راهنمای کامل اپلیکیشن سولمینت | آموزش کیف پول، Swap، توکن، NFT و نقدینگی',
-    description: 'راهنمای جامع استفاده از اپلیکیشن اندروید سولمینت؛ آموزش مرحله‌به‌مرحله کیف پول سولانا، ساخت توکن، Meme Coin، NFT، Swap، Burn، بازیابی Rent، انتقال گروهی و Raydium CPMM.',
+    title: 'راهنمای اپلیکیشن سولمینت | نسخه در حال بازنگری',
+    description: 'راهنمای قدیمی اپلیکیشن سولمینت در حال بازنگری است. برای اطلاعات جاری درباره درگاه پرداخت، به معرفی Solmint Pay و مستندات رسمی مراجعه کنید.',
     canonical: `${SITE_DOMAIN}/app-guide`,
     ogType: 'article',
     ogImage: `${SITE_DOMAIN}/images/solmint-banner.jpg`,
-    h1: 'آموزش کامل اپلیکیشن سولمینت',
+    h1: 'راهنمای اپلیکیشن سولمینت در حال بازنگری',
+    noindex: true,
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'راهنمای کامل اپلیکیشن', url: `${SITE_DOMAIN}/app-guide` }]
   },
   '/wallet-analyzer': {
@@ -134,20 +148,10 @@ export const ROUTES_SEO_MAP: Record<string, RouteSeoInfo> = {
     h1: 'معماری امنیتی و مدل غیرامانی اپلیکیشن سولمینت',
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'امنیت و معماری', url: `${SITE_DOMAIN}/security` }]
   },
-  '/download': {
-    path: '/download',
-    title: 'دانلود رسمی اپلیکیشن سولمینت اندروید (SolMint APK)',
-    description: 'دانلود مستقیم آخرین نسخه اپلیکیشن اندروید سولمینت. دانلود امن فایل APK با هش تایید شده، راهنمای نصب و به‌روزرسانی اپلیکیشن غیرامانی سولانا.',
-    canonical: `${SITE_DOMAIN}/download`,
-    ogType: 'website',
-    ogImage: `${SITE_DOMAIN}/images/download-og.jpg`,
-    h1: 'دانلود مستقیم نسخه اندروید اپلیکیشن سولمینت',
-    breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'دانلود اپلیکیشن', url: `${SITE_DOMAIN}/download` }]
-  },
   '/blog': {
     path: '/blog',
     title: 'وبلاگ و آکادمی آموزشی سولمینت | آموزش وب۳، سولانا و کریپتو',
-    description: 'مقالات تخصصی و آموزش‌های جامع سولانا، ساخت توکن، مدیریت کیف پول غیرامانی، امنیت کریپتو و اخبار تحلیلی شبکه سولانا در آکادمی solmint.ir.',
+    description: 'آموزش‌ها، تحلیل‌ها و مطالب تخصصی درباره شبکه سولانا، کیف پول و دارایی‌های دیجیتال؛ همراه با مطالب مرتبط با پرداخت رمزارزی و اکوسیستم سولمینت.',
     canonical: `${SITE_DOMAIN}/blog`,
     ogType: 'website',
     ogImage: `${SITE_DOMAIN}/images/blog-og.jpg`,
@@ -156,12 +160,12 @@ export const ROUTES_SEO_MAP: Record<string, RouteSeoInfo> = {
   },
   '/faq': {
     path: '/faq',
-    title: 'سوالات متداول سولمینت | پاسخ به پرسش‌های کلیدی اپلیکیشن',
-    description: 'پاسخ به سوالات متداول درباره کیف پول، امنیت، ساخت توکن، Meme Coin، NFT، Swap، Burn، انتقال دارایی، نقدینگی، تراکنش‌ها و استفاده از اپلیکیشن اندروید سولمینت.',
+    title: 'سوالات متداول درگاه پرداخت Solmint Pay | سولمینت',
+    description: 'پاسخ به پرسش‌های متداول درباره درگاه پرداخت Solmint Pay، پنل پذیرندگان، دارایی‌های پیکربندی‌شده، API و وب‌هوک و جایگاه ابزارهای آینده سولمینت.',
     canonical: `${SITE_DOMAIN}/faq`,
     ogType: 'website',
     ogImage: `${SITE_DOMAIN}/images/faq-og.jpg`,
-    h1: 'سوالات متداول و راهنمای کامل سولمینت',
+    h1: 'سوالات متداول درباره Solmint Pay',
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'سوالات متداول', url: `${SITE_DOMAIN}/faq` }]
   }
 };
@@ -408,13 +412,13 @@ function injectJsonLdSchema(info: RouteSeoInfo, articleData?: ArticleSeoData) {
       alternateName: 'سولمینت',
       url: SITE_DOMAIN,
       logo: `${SITE_DOMAIN}/images/logo.png`,
-      description: 'پلتفرم و مرجع آموزشی اپلیکیشن غیرامانی سولانا و ساخت توکن SPL'
+      description: 'درگاه پرداخت رمزارزی Solmint Pay برای کسب‌وکارها روی شبکه سولانا؛ در کنار کیف پول و ابزارهای بررسی توکن به‌عنوان محصولات مکمل اکوسیستم سولمینت.'
     },
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': `${SITE_DOMAIN}#website`,
-      name: 'سولمینت',
+      name: 'سولمینت | درگاه پرداخت Solmint Pay',
       alternateName: 'SolMint Ecosystem',
       url: SITE_DOMAIN,
       inLanguage: 'fa-IR',
@@ -453,23 +457,6 @@ function injectJsonLdSchema(info: RouteSeoInfo, articleData?: ArticleSeoData) {
         priceCurrency: 'USD'
       },
       description: info.description
-    });
-  }
-
-  if (!info.is404 && info.path === '/download') {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'SoftwareApplication',
-      '@id': `${info.canonical}#android-app`,
-      name: 'SolMint Android App',
-      operatingSystem: 'Android',
-      applicationCategory: 'FinanceApplication',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD'
-      },
-      description: 'اپلیکیشن و کیف پول غیرامانی سولانا برای سیستم‌عامل اندروید. ساخت توکن، مدیریت کلیدهای خصوصی و وب۳.'
     });
   }
 
@@ -527,7 +514,7 @@ function injectJsonLdSchema(info: RouteSeoInfo, articleData?: ArticleSeoData) {
       ['اگر یک تراکنش در سولمینت ناموفق شود چه کاری انجام دهم؟', 'ابتدا Signature تراکنش و وضعیت آن روی شبکه بررسی کنید، سپس موجودی SOL، Token Account، حساب مقصد، مقدار دارایی و پارامترهای عملیات را بررسی کنید.'],
       ['چرا یک توکن در کیف پول من نمایش داده نمی‌شود؟', 'نمایش توکن به وجود Token Account مناسب، اطلاعات Mint، وضعیت شبکه و اطلاعات دریافت‌شده از RPC وابسته است.'],
       ['آیا سولمینت می‌تواند دارایی‌های کیف پول من را بدون اجازه من منتقل کند؟', 'در مدل غیرامانی، انتقال دارایی‌های متعلق به کیف پول به امضای معتبر تراکنش نیاز دارد. همیشه جزئیات تراکنش و مقصد را قبل از امضا بررسی کنید.'],
-      ['اپلیکیشن سولمینت را از کجا دانلود کنم؟', 'برای کاهش ریسک دریافت نسخه جعلی، نسخه رسمی اپلیکیشن را فقط از مسیرهای دانلود رسمی معرفی‌شده در وب‌سایت solmint.ir دریافت کنید.'],
+      ['Solmint Pay چه کاربردی دارد؟', 'Solmint Pay ابزارهای دریافت و مدیریت پرداخت رمزارزی روی شبکه سولانا را برای پذیرندگان فراهم می‌کند؛ از لینک پرداخت و فاکتور تا گزارش تراکنش و ابزارهای اتصال فنی.'],
       ['سولمینت روی کدام شبکه کار می‌کند؟', 'قابلیت‌های اصلی اپلیکیشن برای شبکه Solana طراحی شده‌اند.'],
       ['آیا برای استفاده از قابلیت‌های سولمینت آموزش مرحله‌به‌مرحله وجود دارد؟', 'بله. در وب‌سایت solmint.ir بخش «راهنمای کامل اپلیکیشن» برای آموزش استفاده از قابلیت‌های اصلی اپلیکیشن در نظر گرفته شده است.'],
       ['تفاوت کیف پول غیرامانی سولمینت با یک صرافی متمرکز چیست؟', 'در کیف پول غیرامانی، کاربر کنترل کلیدهای کیف پول و امضای تراکنش‌ها را در اختیار دارد؛ در یک صرافی متمرکز معمولاً دارایی‌ها تحت زیرساخت و حساب‌های آن سرویس نگهداری می‌شوند.']

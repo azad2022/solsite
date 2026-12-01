@@ -1,10 +1,9 @@
-import { Article, UserAccount, ArticleComment, DeepSeekAiSettings, ChatbotSettings, DownloadLinks } from '../types';
+import { Article, UserAccount, ArticleComment, DeepSeekAiSettings, ChatbotSettings } from '../types';
 import { authClient, fetchApplicationUser } from './authClient';
 
 export interface CmsSettings {
   deepseek: DeepSeekAiSettings;
   chatbot: ChatbotSettings;
-  downloads: DownloadLinks;
   security?: { adminPasscode?: string };
 }
 

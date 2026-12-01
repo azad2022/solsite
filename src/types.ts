@@ -34,7 +34,6 @@ export type AdminPermission =
   | 'comments' 
   | 'media' 
   | 'seo' 
-  | 'downloads' 
   | 'deepseek' 
   | 'chatbot' 
   | 'database' 
@@ -72,7 +71,7 @@ export interface Article {
   id: string;
   title: string;
   slug: string;
-  category: 'آموزش سولانا' | 'توسعه وب۳' | 'امنیت' | 'اخبار و تحلیل' | 'آموزش ساخت میم کوین' | 'آموزش ساخت NFT' | 'کیف پول سولانا' | 'ترید' | 'پراپ تریدینگ';
+  category: 'آموزش سولانا' | 'پروژه های سولانا' | 'توسعه وب۳' | 'امنیت' | 'اخبار و تحلیل' | 'میم کوین' | 'آموزش ساخت میم کوین' | 'آموزش ساخت NFT' | 'کیف پول سولانا' | 'ترید' | 'پراپ تریدینگ';
   tags: string[];
   summary: string;
   content: string;
@@ -138,12 +137,6 @@ export interface MediaItem { id: string; name: string; type: 'image' | 'video'; 
 
 export interface Testimonial { id: string; name: string; role: string; comment: string; avatar: string; stars: number; createdAt: string; createdAtJalali?: string; createdAtGregorian?: string; approved?: boolean; }
 
-export interface DownloadLinks { apkUrl: string; telegramUrl: string; googlePlayUrl?: string; webAppUrl?: string; apkVersion?: string; downloadNotice?: string; }
-
-export const DEFAULT_DOWNLOAD_LINKS: DownloadLinks = {
-  apkUrl: 'https://t.me/solmintchannel', telegramUrl: 'https://t.me/solmintchannel', googlePlayUrl: 'https://play.google.com/store/apps', webAppUrl: 'https://app.solmint.ir', apkVersion: 'v2.4.0', downloadNotice: 'تست شده با Play Protect گوگل و بدون نیاز به دسترسی‌های مشکوک'
-};
-
 export interface DeepSeekAiSettings {
   apiKey: string; apiKeyConfigured?: boolean; apiBaseUrl: string; model: string; systemPrompt: string; requireCoverImage?: boolean; targetTopics: string[]; targetKeywords: string[];
   publishSchedule: { enabled: boolean; publishDays: string[]; publishTime: string; publishMode?: 'published' | 'draft'; autoPublishAsDraft: boolean; timezone?: string; intervalHours?: number; };
@@ -154,17 +147,17 @@ export interface DeepSeekAiSettings {
 
 export const DEFAULT_DEEPSEEK_SETTINGS: DeepSeekAiSettings = {
   apiKey: '', apiKeyConfigured: false, apiBaseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat',
-  systemPrompt: `شما دستیار نویسنده ارشد وبسایت "سولمینت (Solmint App)" هستید - اولین و امن‌ترین کیف پول غیرامانی سولانا و پلتفرم ساخت توکن، میم کوین و بازیابی کارمزد اجاره (Rent Claim) در ایران.
+  systemPrompt: `شما دستیار نویسنده ارشد وب‌سایت سولمینت (Solmint) هستید. محصول اصلی وب‌سایت درگاه پرداخت رمزارزی Solmint Pay است و کیف پول غیرامانی سولانا یک محصول مکمل محسوب می‌شود.
 
 دستورالعمل‌های تولید مقاله:
 ۱. مقاله باید کاملاً به زبان فارسی روان، جذاب، کاربردی و آموزنده نوشته شود.
-۲. مقاله شامل یک ساختار کامل: عنوان جذاب و بدون عبارات اضافی، خلاصه مقاله (Meta Description)، متون اصلی با تیترهای H2 و H3 به صورت مارک‌داون، جدول یا نکات کلیدی، بخش سوالات متداول (FAQ) و دعوت به اقدام (CTA) جهت دانلود اپلیکیشن سولمینت باشد.
+۲. مقاله شامل یک ساختار کامل: عنوان جذاب و بدون عبارات اضافی، خلاصه مقاله (Meta Description)، متون اصلی با تیترهای H2 و H3 به صورت مارک‌داون، جدول یا نکات کلیدی، بخش سوالات متداول (FAQ) و دعوت به اقدام (CTA) متناسب با هدف و موضوع همان مقاله باشد؛ از درج لینک دانلود اپلیکیشن اندروید خودداری شود.
 ۳. حتماً از کلمات کلیدی سئو تعیین شده در طول متن به طور طبیعی استفاده کنید.
 ۴. لحن مقاله روان و کاربردی برای علاقه‌مندان به بلاکچین، ارز دیجیتال و سولانا باشد.
 ۵. قوانین اکید عنوان و محتوا: به هیچ عنوان کلماتی نظیر "مقاله سئو شده"، "آموزش سئو شده"، "سئو شده" یا نام‌های هوش مصنوعی (مانند DeepSeek) را در عنوان مقاله یا متن یا به عنوان نویسنده یا لینک وارد نکنید. فقط عنوان اصلی مقاله درج شود.`,
   requireCoverImage: false,
-  targetTopics: ['آموزش جامع ساخت توکن در شبکه‌ی سولانا بدون کدنویسی','راهنمای ساخت میم کوین با سولمینت و افزودن نقدینگی','بازیابی کارمزد اجاره حساب‌های خالی سولانا (SOL Rent Claim)','آموزش ضرب NFT با استاندارد Metaplex در اپلیکیشن موبایل','بررسی امنیت کیف پول‌های غیرامانی و الگوریتم Ed25519','مقایسه کارمزد و سرعت سولانا با اتریوم و تون‌کوین (TON)','چگونه اولین آردراپ (Airdrop) خود را در بلاکچین سولانا دریافت کنیم؟'],
-  targetKeywords: ['سولمینت','کیف پول سولانا','ساخت توکن سولانا','بازیابی اجاره SOL','ساخت میم کوین','کیف پول غیرامانی','ضرب NFT سولانا','برنامه سولمینت'],
+  targetTopics: ['راهنمای انتخاب درگاه پرداخت ارز دیجیتال برای کسب‌وکارها','مقایسه پرداخت رمزارزی روی شبکه سولانا با روش‌های سنتی','آموزش ساخت لینک پرداخت و فاکتور رمزارزی','راهنمای اتصال API و وب‌هوک درگاه پرداخت','امنیت پرداخت‌های آن‌چین و بررسی تراکنش در سولانا','آموزش کیف پول غیرامانی سولانا به‌عنوان محصول مکمل','آموزش ساخت توکن SPL و کاربردهای اکوسیستم سولانا'],
+  targetKeywords: ['درگاه پرداخت ارز دیجیتال','درگاه پرداخت رمزارزی','Solmint Pay','پرداخت سولانا','لینک پرداخت رمزارزی','فاکتور ارز دیجیتال','API درگاه پرداخت','وب‌هوک پرداخت','کیف پول سولانا'],
   publishSchedule: { enabled: true, publishDays: ['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنج‌شنبه','جمعه'], publishTime: '10:00', publishMode: 'published', autoPublishAsDraft: false, timezone: 'Asia/Tehran', intervalHours: 6 },
   mediaConfig: { includeCoverImage: true, imageStyle: 'solana_theme', includeVideo: false, defaultVideoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-screens-and-code-42898-large.mp4' },
   writingStyle: { tone: 'آموزشی و روان', targetWordCount: 1200, includeFaqSection: true, includeCallToAction: true }
@@ -186,8 +179,8 @@ export const DEFAULT_CHATBOT_SETTINGS: ChatbotSettings = {
   - بازیابی کارمزد اجاره حساب‌های خالی سولانا (SOL Rent Claim) جهت بازگرداندن سولانای قفل شده.
   - کیف پول غیرامانی (Non-Custodial): کلیدهای خصوصی تنها روی دستگاه کاربر نگهداری می‌شوند.
   - ضرب NFT، انتقال سریع و کارمزد نزدیک به صفر.
-۳. در صورت پرسش درباره لینک دانلود، کاربر را به کانال تلگرام رسمی @solmintchannel یا وبسایت solmint.ir راهنمایی کنید.
+۳. لینک دانلود اپلیکیشن اندروید ارائه نکنید. برای پرسش‌های مرتبط با پذیرش و دریافت پرداخت رمزارزی، صفحه معرفی Solmint Pay را معرفی کنید.
 ۴. از ایموجی‌های مناسب و فرمت‌بندی خوانا (بولت‌پوینت) استفاده کنید.`,
-  suggestedQuestions: ['چگونه در سولمینت توکن بسازم؟','بازیابی کارمزد اجاره (Rent Claim) چیست؟','آیا سولمینت کلید خصوصی من را ذخیره می‌کند؟','لینک دانلود مستقیم اپلیکیشن سولمینت'],
+  suggestedQuestions: ['چگونه در سولمینت توکن بسازم؟','بازیابی کارمزد اجاره (Rent Claim) چیست؟','آیا سولمینت کلید خصوصی من را ذخیره می‌کند؟','درگاه پرداخت رمزارزی Solmint Pay چیست؟'],
   placeholderText: 'سوال خود را بپرسید...', model: 'deepseek-chat', maxHistoryTurns: 8
 };
