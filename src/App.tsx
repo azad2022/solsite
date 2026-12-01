@@ -294,7 +294,7 @@ export default function App() {
   }
 
   return <div className="min-h-screen bg-[#08080f] text-slate-100 flex flex-col font-['Vazirmatn',sans-serif] antialiased relative selection:bg-[#9945FF] selection:text-white">
-    <Suspense fallback={null}><ParticleCanvas /></Suspense>
+    {currentPath !== '/' && <Suspense fallback={null}><ParticleCanvas /></Suspense>}
     <Header solanaStatus={solanaStatus} refreshStatus={refreshSolanaStatus} currentPath={currentPath} onNavigate={handleNavigate} openAdminModal={openAdminModal} currentUser={currentUser} onLogout={handleLogout} />
     <main className="flex-1 relative z-10"><Suspense fallback={<SuspenseFallback />}>
       {currentPath === '/' && <HomeExperience articles={articles} setArticles={setArticles} onGoToBlog={() => handleNavigate('/blog')} onNavigate={handleNavigate} onExploreFeatures={scrollToFeatures} />}
