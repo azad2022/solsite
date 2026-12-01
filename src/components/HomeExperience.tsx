@@ -169,6 +169,9 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
               معرفی Solmint Pay <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
+          <button type="button" onClick={onExploreFeatures} className="mt-4 inline-flex min-h-9 items-center gap-2 text-xs font-bold text-slate-400 transition hover:text-[#14F195] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14F195]">
+            مرور نقشه راه اکوسیستم <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-white/[0.09] pt-5">
             <span className="text-[11px] font-bold text-slate-400">دارایی‌های پیکربندی‌شده</span>
             {['SOL', 'USDC', 'USDT'].map(symbol => (
