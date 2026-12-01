@@ -15,8 +15,8 @@ test('Better Auth session is an authenticated UI signal independent of applicati
 });
 
 test('Header keeps admin login separate from an active Better Auth session', () => {
-  assert.match(headerSource, /authClient\\.useSession\\(\\)/);
-  assert.match(headerSource, /const isAuthenticated = Boolean\\(authSession\\.data\\?\\.user\\)/);
+  assert.ok(headerSource.includes('authClient.useSession()'));
+  assert.ok(headerSource.includes('const isAuthenticated = Boolean(authSession.data?.user)'));
   assert.ok(headerSource.includes('{currentUser ? ('));
   assert.ok(headerSource.includes(': isAuthenticated ? ('));
   assert.ok(headerSource.includes(': !isAuthenticated ? ('));
