@@ -50,18 +50,20 @@ const MarketItem: React.FC<{ item: MemeTickerItem }> = ({ item }) => {
   const logo = LOCAL_LOGOS[symbol];
   if (!logo) return null;
   const change = item.change24h;
-  const up = typeof change === 'number' && change >= 0;
+  const changeClass = typeof change !== 'number' || !Number.isFinite(change)
+    ? 'text-slate-500'
+    : change >= 0 ? 'text-[#14F195]' : 'text-rose-400';
   const content = (
     <>
-      <img src={logo} alt="" aria-hidden="true" width={22} height={22} loading="lazy" decoding="async" className="h-[22px] w-[22px] shrink-0 rounded-full bg-white object-contain" />
-      <span className="text-[12px] font-black tracking-wide text-white">{symbol}</span>
-      <span className="font-mono text-[11px] font-semibold text-slate-300">{formatUsd(item.priceUsd)}</span>
-      <span className={`font-mono text-[11px] font-bold ${up ? 'text-[#14F195]' : 'text-rose-400'}`}>
-        {change != null && Number.isFinite(change) ? `${up ? '+' : ''}${change.toFixed(2)}%` : '—'}
+      <img src={logo} alt="" aria-hidden="true" width={22} height={22} decoding="async" className="h-[22px] w-[22px] shrink-0 rounded-full bg-white object-contain" />
+      <span className="text-[11px] font-black tracking-wide text-white sm:text-xs">{symbol}</span>
+      <span className="font-mono text-[10px] font-semibold text-slate-300 sm:text-[11px]">{formatUsd(item.priceUsd)}</span>
+      <span className={`font-mono text-[10px] font-bold sm:text-[11px] ${changeClass}`}>
+        {typeof change === 'number' && Number.isFinite(change) ? `${change >= 0 ? '+' : ''}${change.toFixed(2)}%` : '—'}
       </span>
     </>
   );
-  if (symbol === 'SOL') return <a href="/solana-price" aria-label="قیمت لحظه‌ای سولانا SOL" className="flex h-10 shrink-0 items-center gap-2 border-l border-white/[0.06] px-3 no-underline" dir="ltr">{content}</a>;
+  if (symbol === 'SOL') return <a href="/solana-price" aria-label="قیمت لحظه‌ای سولانا SOL" className="flex h-10 shrink-0 items-center gap-2 border-l border-white/[0.06] px-3 no-underline transition hover:bg-white/[0.035]" dir="ltr">{content}</a>;
   return <div className="flex h-10 shrink-0 items-center gap-2 border-l border-white/[0.06] px-3" dir="ltr">{content}</div>;
 };
 
@@ -76,7 +78,9 @@ export const HeaderMarketTicker: React.FC = () => {
         if (cancelled) return;
         setFeed(fresh);
         writeCache(fresh);
-      } catch {}
+      } catch {
+        // Keep the last known feed (or symbol placeholders) when the endpoint is unavailable.
+      }
     };
     void load();
     const timer = window.setInterval(load, Math.max(30000, (feed.refreshSeconds || 30) * 1000));
@@ -87,28 +91,26 @@ export const HeaderMarketTicker: React.FC = () => {
   if (!feed.enabled || !items.length) return null;
   const visible = items.filter(item => Boolean(LOCAL_LOGOS[item.symbol.toUpperCase()]));
   if (!visible.length) return null;
-  const track = [...visible, ...visible];
   const duration = Math.max(110, feed.speedSeconds || 120);
 
   return (
-    <section className="absolute left-[68px] right-[52px] top-1 h-14 overflow-hidden lg:absolute lg:left-0 lg:right-0 lg:top-[74px] lg:h-9 lg:w-full lg:border-t lg:border-white/[0.07]" aria-label="قیمت لحظه‌ای ارزهای دیجیتال">
-      <h2 className="sr-only">قیمت لحظه‌ای ارزهای دیجیتال</h2>
-      <div className="relative h-full overflow-hidden" dir="ltr">
-        <div className="solmint-header-market-rail flex h-full w-max items-center" style={{ animation: `solmintHeaderMarketRail ${duration}s linear infinite` }}>
-          {track.map((item, index) => <MarketItem key={`${item.id}-${index}`} item={item} />)}
-        </div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-9 bg-gradient-to-r from-[#05050a] to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-9 bg-gradient-to-l from-[#05050a] to-transparent" />
+    <section className="flex h-11 min-w-0 items-center gap-3" aria-label="قیمت لحظه‌ای ارزهای دیجیتال">
+      <div className="flex shrink-0 items-center gap-2 text-[10px] font-extrabold text-slate-300 sm:text-[11px]" dir="rtl">
+        <span className="solmint-ticker-live-dot h-1.5 w-1.5 rounded-full bg-[#14F195]" aria-hidden="true" />
+        <span>بازار زنده</span>
       </div>
-      <style>{`
-        @keyframes solmintHeaderMarketRail {
-          from { transform: translate3d(0, 0, 0); }
-          to { transform: translate3d(-50%, 0, 0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .solmint-header-market-rail { animation: none !important; transform: none !important; }
-        }
-      `}</style>
+      <div className="relative min-w-0 flex-1 overflow-hidden" dir="ltr">
+        <div className="solmint-header-market-rail flex h-full w-max items-center" style={{ animation: `solmintHeaderMarketRail ${duration}s linear infinite` }}>
+          <div className="flex h-full w-max items-center">
+            {visible.map(item => <MarketItem key={item.id} item={item} />)}
+          </div>
+          <div className="flex h-full w-max items-center" aria-hidden="true">
+            {visible.map(item => <MarketItem key={`duplicate-${item.id}`} item={item} />)}
+          </div>
+        </div>
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-5 bg-gradient-to-r from-[#08080f] to-transparent sm:w-8" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-5 bg-gradient-to-l from-[#08080f] to-transparent sm:w-8" />
+      </div>
     </section>
   );
 };
