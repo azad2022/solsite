@@ -41,3 +41,21 @@ test('homepage SPA shell must revalidate so deployment asset fingerprints cannot
   assert.match(match[1], /must-revalidate/);
   assert.doesNotMatch(match[1], /s-maxage|stale-while-revalidate/);
 });
+
+test('homepage static HTML explains the active payment product and keeps roadmap tools secondary', () => {
+  const rootMatch = indexHtml.match(/<div id="root">([\\s\\S]*?)<\\/div>/i);
+  assert.ok(rootMatch, 'root container is missing');
+  const rootHtml = rootMatch[1];
+  assert.match(rootHtml, /لینک پرداخت/);
+  assert.match(rootHtml, /فاکتور/);
+  assert.match(rootHtml, /مستندات API/);
+  assert.match(rootHtml, /در نقشه راه توسعه قرار دارند/);
+  assert.match(rootHtml, /href="\\/pay"/);
+  assert.doesNotMatch(rootHtml, /href="\\/solana-meme-coin"|href="\\/solana-token"|href="\\/solana-nft"/);
+});
+
+test('homepage Hero describes the actual payment gateway instead of generic crypto creation', () => {
+  assert.match(heroSource, /درگاه پرداخت ارز دیجیتال/);
+  assert.match(heroSource, /ورود به پنل پذیرندگان/);
+  assert.match(heroSource, /Solmint Pay/);
+});
