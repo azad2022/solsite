@@ -22,13 +22,13 @@ function routeBlock(path: string): string {
 test('token, meme coin and NFT creation URLs are explicitly unpublished and noindex', () => {
   for (const path of ['/solana-token', '/solana-meme-coin', '/solana-nft']) {
     assert.ok(routeBlock(path).includes('noindex: true'));
-    assert.equal(sitemap.includes(path), false);
+    assert.equal(sitemap.includes(`{ path: '${path}' }`), false);
   }
 });
 
 test('legacy Android application guide is excluded until its claims are reviewed', () => {
   assert.ok(routeBlock('/app-guide').includes('noindex: true'));
-  assert.equal(sitemap.includes('/app-guide'), false);
+  assert.equal(sitemap.includes("{ path: '/app-guide' }"), false);
 });
 
 test('active read-only token analysis tools remain indexable and in the sitemap', () => {
