@@ -15,10 +15,10 @@ import {
   Webhook,
 } from 'lucide-react';
 import type { Article } from '../types';
-import { AppFeaturesSection } from './AppFeaturesSection';
-import { FaqSection } from './FaqSection';
-import { LatestArticlesSection } from './LatestArticlesSection';
-import { SecuritySection } from './SecuritySection';
+const AppFeaturesSection = React.lazy(() => import('./AppFeaturesSection').then(module => ({ default: module.AppFeaturesSection })));
+const FaqSection = React.lazy(() => import('./FaqSection').then(module => ({ default: module.FaqSection })));
+const LatestArticlesSection = React.lazy(() => import('./LatestArticlesSection').then(module => ({ default: module.LatestArticlesSection })));
+const SecuritySection = React.lazy(() => import('./SecuritySection').then(module => ({ default: module.SecuritySection })));
 
 interface HomeExperienceProps {
   articles: Article[];
@@ -288,15 +288,19 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
       </div>
     </section>
 
-    <AppFeaturesSection />
-    <SecuritySection />
+    <React.Suspense fallback={null}>
+      <AppFeaturesSection />
+      <SecuritySection />
+    </React.Suspense>
     <div className="solmint-home-final-cta" dir="rtl">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center lg:px-8">
         <div><span className="solmint-home-kicker">قدم بعدی</span><h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">آماده‌اید جریان پرداخت خود را ساده‌تر مدیریت کنید؟</h2><p className="mt-2 text-sm leading-7 text-slate-400">برای مشاهده امکانات فعال، وارد پنل پذیرندگان شوید.</p></div>
         <a href="/pay" className="solmint-home-primary-cta shrink-0">ورود به Solmint Pay <ArrowLeft className="h-4 w-4" /></a>
       </div>
     </div>
-    <FaqSection />
-    <LatestArticlesSection articles={articles} setArticles={setArticles} onGoToBlog={onGoToBlog} onNavigate={onNavigate} />
+    <React.Suspense fallback={null}>
+      <FaqSection />
+      <LatestArticlesSection articles={articles} setArticles={setArticles} onGoToBlog={onGoToBlog} onNavigate={onNavigate} />
+    </React.Suspense>
   </div>
 );
