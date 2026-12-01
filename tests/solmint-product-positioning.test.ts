@@ -6,6 +6,7 @@ const read = (path: string) => readFileSync(new URL('../' + path, import.meta.ur
 const seo = read('src/utils/seoManager.ts');
 const sitemap = read('functions/sitemap-pages.xml.ts');
 const app = read('src/App.tsx');
+const home = read('src/components/HomeExperience.tsx');
 const roadmap = read('src/components/AppFeaturesSection.tsx');
 const faq = read('src/components/FaqSection.tsx');
 const header = read('src/components/Header.tsx');
@@ -38,13 +39,18 @@ test('active read-only token analysis tools remain indexable and in the sitemap'
   }
 });
 
-test('homepage focuses on the payment product and mounts the market ticker only in the shared header', () => {
-  assert.ok(app.includes("import { SolmintPayLandingPage as SolmintPayLanding, SolmintPayHomeSection as SolmintPayHome } from './components/SolmintPayLandingPage'"));
-  assert.equal(app.includes('const SolmintPayHome = lazy'), false);
-  assert.equal(app.includes('const SolmintPayLanding = lazy'), false);
-  assert.ok(app.includes('<HeroSection onExploreFeatures={scrollToFeatures} />'));
-  assert.ok(app.includes('<SolmintPayHome'));
-  assert.ok(app.includes('<AppFeaturesSection />'));
+test('homepage uses the dedicated Solmint Pay experience and mounts the market ticker only in the shared header', () => {
+  assert.ok(app.includes("import { HomeExperience } from './components/HomeExperience';"));
+  assert.ok(app.includes('<HomeExperience articles={articles}'));
+  assert.ok(app.includes("import { SolmintPayLandingPage as SolmintPayLanding } from './components/SolmintPayLandingPage';"));
+  assert.equal(app.includes('<HeroSection'), false);
+  assert.equal(app.includes('<SolmintPayHome'), false);
+  assert.ok(home.includes('درگاه پرداخت رمزارزی روی شبکه سولانا'));
+  assert.ok(home.includes('لینک پرداخت'));
+  assert.ok(home.includes('فاکتور'));
+  assert.ok(home.includes('API و وب‌هوک'));
+  assert.ok(home.includes('Solmint Pay'));
+  assert.ok(home.includes("import('./AppFeaturesSection')"));
   assert.ok(header.includes("import { HeaderMarketTicker } from './HeaderMarketTicker';"));
   assert.ok(header.includes('<HeaderMarketTicker />'));
   assert.equal(app.includes('<MemeTicker />'), false);
