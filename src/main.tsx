@@ -20,6 +20,7 @@ function preloadInitialRoute() {
   if (typeof window === 'undefined') return;
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   if (path === '/auth/reset-password') return;
+  if (path === '/solmint-pay') { void import('./components/SolmintPayLandingPage'); return; }
   if (path.startsWith('/article/')) { void import('./components/BlogHub'); return; }
   if (path === '/blog' || /^\/blog\/(category|tag)\//.test(path)) { void import('./components/BlogHub'); if (path !== '/blog') void import('./components/ArticleTaxonomyPage'); return; }
   if (path === '/solana-price') { void import('./components/SolanaPricePage'); void import('./components/SolanaPriceSeoEnhancer'); void import('./components/SolanaMarketInsights'); return; }
