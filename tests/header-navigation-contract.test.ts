@@ -5,11 +5,12 @@ import { resolve } from 'node:path';
 
 const header = readFileSync(resolve(process.cwd(), 'src/components/Header.tsx'), 'utf8');
 
-test('primary navigation makes payment product and developer entry points explicit', () => {
-  for (const label of ['درگاه پرداخت', 'مستندات API', 'کیف پول سولانا', 'وبلاگ']) {
+test('primary navigation makes Home, payment product and developer entry points explicit', () => {
+  for (const label of ['خانه', 'درگاه پرداخت', 'مستندات API', 'کیف پول سولانا', 'وبلاگ']) {
     assert.ok(header.includes(label), 'Missing primary destination: ' + label);
   }
   assert.equal((header.match(/data-header-primary-nav/g) || []).length, 1);
+  assert.equal((header.match(/data-nav-key="home"/g) || []).length, 2, 'Home destination must exist on desktop and mobile.');
   assert.equal((header.match(/data-nav-key="pay"/g) || []).length, 2, 'Pay marketing link must exist on desktop and mobile.');
   assert.equal((header.match(/data-nav-key="merchant-login"/g) || []).length, 2, 'Merchant login must exist on desktop and mobile.');
   assert.ok(header.includes('href="/pay"'), 'Merchant dashboard must be a direct link to /pay.');
