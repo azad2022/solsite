@@ -71,7 +71,7 @@ const goToPayPage = (event: React.MouseEvent<HTMLAnchorElement>, onNavigate: (pa
 };
 
 const HeroVisual: React.FC = () => (
-  <div className="solmint-3d-scene relative mx-auto w-full max-w-[650px]" aria-label="تصویر مفهومی رابط پرداخت Solmint Pay">
+  <div className="solmint-3d-scene relative mx-auto w-full max-w-[650px]" role="img" aria-label="تصویر مفهومی رابط پرداخت Solmint Pay">
     <div className="solmint-3d-scene__grid" aria-hidden="true" />
     <div className="solmint-3d-scene__aura" aria-hidden="true" />
     <div className="solmint-3d-orbit solmint-3d-orbit--outer" aria-hidden="true"><span /></div>
@@ -180,7 +180,7 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
             <a href="/api-docs/" className="mr-auto inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 transition hover:text-[#14F195]">مستندات API <ArrowUpLeft className="h-3.5 w-3.5" /></a>
           </div>
         </div>
-        <div className="relative order-first lg:order-last">
+        <div className="relative">
           <HeroVisual />
         </div>
       </div>
