@@ -7,9 +7,6 @@ type PageItem = {
 const CORE_PAGES: PageItem[] = [
   { path: '' },
   { path: '/solana-wallet' },
-  { path: '/solana-token' },
-  { path: '/solana-meme-coin' },
-  { path: '/solana-nft' },
   { path: '/solana-price' },
   { path: '/wallet-analyzer' },
   { path: '/tools/solana-token-tools' },
@@ -17,7 +14,6 @@ const CORE_PAGES: PageItem[] = [
   { path: '/tools/token-2022-inspector' },
   { path: '/blog' },
   { path: '/solmint-pay' },
-  { path: '/app-guide' },
   { path: '/security' },
   { path: '/faq' }
 ];
