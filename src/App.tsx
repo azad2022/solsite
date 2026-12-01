@@ -16,10 +16,8 @@ import { matchPayRoute } from './pay/route-match';
 
 const ParticleCanvas = lazy(() => import('./components/ParticleCanvas').then(m => ({ default: m.ParticleCanvas })));
 const AppShowcase = lazy(() => import('./components/AppShowcase').then(m => ({ default: m.AppShowcase })));
-const MemeTicker = lazy(() => import('./components/MemeTicker').then(m => ({ default: m.MemeTicker })));
 const AppFeaturesSection = lazy(() => import('./components/AppFeaturesSection').then(m => ({ default: m.AppFeaturesSection })));
 const SecuritySection = lazy(() => import('./components/SecuritySection').then(m => ({ default: m.SecuritySection })));
-const RoadmapSection = lazy(() => import('./components/RoadmapSection').then(m => ({ default: m.RoadmapSection })));
 const FaqSection = lazy(() => import('./components/FaqSection').then(m => ({ default: m.FaqSection })));
 const LatestArticlesSection = lazy(() => import('./components/LatestArticlesSection').then(m => ({ default: m.LatestArticlesSection })));
 
@@ -308,10 +306,8 @@ export default function App() {
         <HeroSection onExploreFeatures={scrollToFeatures} />
         <SolmintPayHome onNavigate={handleNavigate} />
         <Suspense fallback={null}>
-          <MemeTicker />
           <AppFeaturesSection />
           <SecuritySection />
-          <RoadmapSection />
           <FaqSection />
           <LatestArticlesSection articles={articles} setArticles={setArticles} onGoToBlog={() => handleNavigate('/blog')} onNavigate={handleNavigate} />
         </Suspense>
