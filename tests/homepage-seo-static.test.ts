@@ -7,9 +7,10 @@ const heroSource = fs.readFileSync(new URL('../src/components/HeroSection.tsx', 
 const headersFile = fs.readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
 
 test('homepage exposes exactly one crawlable H1 in initial HTML', () => {
-  const rootMatch = indexHtml.match(/<div id="root">([\s\S]*?)<\/div>/i);
-  assert.ok(rootMatch, 'root container is missing');
-  const rootHtml = rootMatch[1];
+  const rootStart = indexHtml.indexOf('<div id="root">');
+  const rootEnd = indexHtml.indexOf('<script type="module"');
+  assert.ok(rootStart >= 0 && rootEnd > rootStart, 'root container is missing');
+  const rootHtml = indexHtml.slice(rootStart, rootEnd);
   const h1Matches = rootHtml.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
   assert.match(rootHtml, /<h1[^>]*>درگاه پرداخت ارز دیجیتال Solmint Pay<\/h1>/);
@@ -33,7 +34,6 @@ test('rendered Hero keeps a single matching H1', () => {
   assert.ok(heroSource.includes('Solmint Pay'));
 });
 
-
 test('homepage SPA shell must revalidate so deployment asset fingerprints cannot go stale', () => {
   const match = headersFile.match(/\/\n\s+Cache-Control:\s*([^\n]+)/);
   assert.ok(match, 'homepage Cache-Control rule is missing');
@@ -43,19 +43,21 @@ test('homepage SPA shell must revalidate so deployment asset fingerprints cannot
 });
 
 test('homepage static HTML explains the active payment product and keeps roadmap tools secondary', () => {
-  const rootMatch = indexHtml.match(/<div id="root">([\\s\\S]*?)<\\/div>/i);
-  assert.ok(rootMatch, 'root container is missing');
-  const rootHtml = rootMatch[1];
-  assert.match(rootHtml, /لینک پرداخت/);
-  assert.match(rootHtml, /فاکتور/);
-  assert.match(rootHtml, /مستندات API/);
-  assert.match(rootHtml, /در نقشه راه توسعه قرار دارند/);
-  assert.match(rootHtml, /href="\\/pay"/);
-  assert.doesNotMatch(rootHtml, /href="\\/solana-meme-coin"|href="\\/solana-token"|href="\\/solana-nft"/);
+  const rootStart = indexHtml.indexOf('<div id="root">');
+  const rootEnd = indexHtml.indexOf('<script type="module"');
+  const rootHtml = indexHtml.slice(rootStart, rootEnd);
+  assert.ok(rootHtml.includes('لینک پرداخت'));
+  assert.ok(rootHtml.includes('فاکتور'));
+  assert.ok(rootHtml.includes('مستندات API'));
+  assert.ok(rootHtml.includes('در نقشه راه توسعه قرار دارند'));
+  assert.ok(rootHtml.includes('href="/pay"'));
+  assert.equal(rootHtml.includes('href="/solana-meme-coin"'), false);
+  assert.equal(rootHtml.includes('href="/solana-token"'), false);
+  assert.equal(rootHtml.includes('href="/solana-nft"'), false);
 });
 
 test('homepage Hero describes the actual payment gateway instead of generic crypto creation', () => {
-  assert.match(heroSource, /درگاه پرداخت ارز دیجیتال/);
-  assert.match(heroSource, /ورود به پنل پذیرندگان/);
-  assert.match(heroSource, /Solmint Pay/);
+  assert.ok(heroSource.includes('درگاه پرداخت ارز دیجیتال'));
+  assert.ok(heroSource.includes('ورود به پنل پذیرندگان'));
+  assert.ok(heroSource.includes('Solmint Pay'));
 });
