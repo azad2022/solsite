@@ -49,6 +49,6 @@ test('homepage focuses on the payment product and does not render the ticker or 
 test('unreleased token and NFT tools are described as roadmap items, not active product features', () => {
   assert.match(roadmap, /در نقشه راه/);
   assert.match(roadmap, /هنوز منتشر نشده است/);
-  assert.match(faq, /قابلیت قابل استفاده محصول در نظر گرفته نمی‌شود/);
+  assert.match(faq, /نقشه راه توسعه اکوسیستم سولمینت هستند/);
   assert.doesNotMatch(header, /ساخت توکن|ساخت میم کوین|ساخت NFT/);
 });
