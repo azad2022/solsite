@@ -31,7 +31,9 @@ permissions:
 
 jobs:
   browser-ui:
-    runs-on: ubuntu-latest
+    # Playwright 1.55.0 cannot install Chromium on the ubuntu-26.04 runner image.
+    # Pin a known-compatible LTS image so production browser E2E actually executes.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       SOLMINT_PAY_PRODUCTION_ORIGIN: https://solmint.ir
