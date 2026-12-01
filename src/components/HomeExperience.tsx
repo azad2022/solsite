@@ -155,8 +155,8 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
             <Sparkles className="h-3.5 w-3.5 text-[#14F195]" aria-hidden="true" />
           </div>
           <h1 id="solmint-home-title" className="solmint-home-title mt-7">
-            دریافت رمزارز برای کسب‌وکار،
-            <span>با یک جریان پرداخت روشن</span>
+            سولمینت؛ مسیر روشن
+            <span>پرداخت رمزارزی روی سولانا</span>
           </h1>
           <p className="mt-6 max-w-xl text-sm leading-8 text-slate-300 sm:text-base sm:leading-9">
             با <strong className="font-extrabold text-white">Solmint Pay</strong> لینک پرداخت یا فاکتور بسازید، جزئیات را با مشتری به اشتراک بگذارید و وضعیت درخواست را از پنل پذیرندگان پیگیری کنید. برای اتصال نرم‌افزاری نیز مستندات API و وب‌هوک در دسترس است.
