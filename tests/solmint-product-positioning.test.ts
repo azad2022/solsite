@@ -39,6 +39,9 @@ test('active read-only token analysis tools remain indexable and in the sitemap'
 });
 
 test('homepage focuses on the payment product and does not render the ticker or duplicate roadmap', () => {
+  assert.ok(app.includes("import { SolmintPayLandingPage as SolmintPayLanding, SolmintPayHomeSection as SolmintPayHome } from './components/SolmintPayLandingPage'"));
+  assert.equal(app.includes('const SolmintPayHome = lazy'), false);
+  assert.equal(app.includes('const SolmintPayLanding = lazy'), false);
   assert.ok(app.includes('<HeroSection onExploreFeatures={scrollToFeatures} />'));
   assert.ok(app.includes('<SolmintPayHome'));
   assert.ok(app.includes('<AppFeaturesSection />'));

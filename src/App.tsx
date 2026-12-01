@@ -5,6 +5,7 @@ import { INITIAL_ARTICLES, INITIAL_MEDIA_ITEMS, INITIAL_TESTIMONIALS } from './d
 import { safeGetLocalStorage } from './utils/security';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { SolmintPayLandingPage as SolmintPayLanding, SolmintPayHomeSection as SolmintPayHome } from './components/SolmintPayLandingPage';
 import { Footer } from './components/Footer';
 import { fetchArticlesFromActiveDatabase } from './utils/databaseService';
 import { fetchCmsSettingsFromApi } from './utils/cmsApiClient';
@@ -42,8 +43,6 @@ const SolanaMarketInsights = lazy(() => import('./components/SolanaMarketInsight
 const AppShowcaseAdminPanel = lazy(() => import('./components/AppShowcaseAdminPanel').then(m => ({ default: m.AppShowcaseAdminPanel })));
 const MemeTickerAdminPanel = lazy(() => import('./components/MemeTickerAdminPanel').then(m => ({ default: m.MemeTickerAdminPanel })));
 const PayApp = lazy(() => import('./pay/PayApp').then(m => ({ default: m.PayApp })));
-const SolmintPayLanding = lazy(() => import('./components/SolmintPayLandingPage').then(m => ({ default: m.SolmintPayLandingPage })));
-const SolmintPayHome = lazy(() => import('./components/SolmintPayLandingPage').then(m => ({ default: m.SolmintPayHomeSection })));
 
 const normalizePath = (path: string) => { const withoutQuery = (path || '/').split('?')[0].split('#')[0]; const normalized = withoutQuery.replace(/\/+$/, ''); return normalized || '/'; };
 const SuspenseFallback = () => <div className="flex items-center justify-center min-h-[300px] text-slate-400 text-sm"><div className="w-8 h-8 border-2 border-[#14F195] border-t-transparent rounded-full animate-spin" /></div>;
