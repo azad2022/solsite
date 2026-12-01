@@ -1,7 +1,7 @@
 type PageContext = { next: () => Promise<Response> };
 
-const TITLE = 'درگاه پرداخت ارز دیجیتال سولمینت پی | Solmint Pay';
-const DESCRIPTION = 'معرفی درگاه پرداخت رمزارزی Solmint Pay برای کسب‌وکارها؛ مدیریت لینک پرداخت، فاکتور، صفحه پرداخت میزبانی‌شده، تراکنش‌ها و اتصال API روی شبکه سولانا.';
+const TITLE = 'درگاه پرداخت رمزارزی Solmint Pay برای کسب‌وکارها | سولمینت';
+const DESCRIPTION = 'درگاه پرداخت رمزارزی Solmint Pay برای کسب‌وکارها؛ ساخت لینک پرداخت و فاکتور، پیگیری تراکنش‌ها و اتصال نرم‌افزاری از طریق API و وب‌هوک روی شبکه سولانا.';
 const CANONICAL = 'https://solmint.ir/solmint-pay';
 const SEO_SCHEMA = JSON.stringify({
   '@context': 'https://schema.org',
