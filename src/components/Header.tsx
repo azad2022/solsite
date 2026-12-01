@@ -51,6 +51,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate, openAdm
           </a>
 
           <nav data-header-primary-nav aria-label="منوی اصلی" className="hidden items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.025] p-1 lg:flex">
+            <a data-nav-key="home" href="/" onClick={event => { if (!event.ctrlKey && !event.metaKey && event.button === 0) { event.preventDefault(); handleNav('/'); } }} className={navClass(currentPath === '/')}>خانه</a>
             <a data-nav-key="pay" href="/solmint-pay" onClick={event => { if (!event.ctrlKey && !event.metaKey && event.button === 0) { event.preventDefault(); handleNav('/solmint-pay'); } }} className={navClass(currentPath === '/solmint-pay')}>درگاه پرداخت</a>
             <a data-nav-key="api" href="/api-docs/" className={navClass(currentPath.startsWith('/api-docs'))}>مستندات API</a>
             <a data-nav-key="wallet" href="/solana-wallet" onClick={event => { if (!event.ctrlKey && !event.metaKey && event.button === 0) { event.preventDefault(); handleNav('/solana-wallet'); } }} className={navClass(currentPath === '/solana-wallet')}>کیف پول سولانا</a>
@@ -85,6 +86,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate, openAdm
         {mobileMenuOpen && (
           <div className="border-t border-white/[0.07] py-4 lg:hidden">
             <nav aria-label="منوی موبایل" className="grid gap-2">
+              <button data-nav-key="home" onClick={() => handleNav('/')} className={mobileNavClass(currentPath === '/')}>خانه</button>
               <button data-nav-key="pay" onClick={() => handleNav('/solmint-pay')} className={mobileNavClass(currentPath === '/solmint-pay')}>معرفی درگاه پرداخت</button>
               <a data-nav-key="api" href="/api-docs/" className={mobileNavClass(currentPath.startsWith('/api-docs'))}>مستندات API</a>
               <button data-nav-key="wallet" onClick={() => handleNav('/solana-wallet')} className={mobileNavClass(currentPath === '/solana-wallet')}>کیف پول سولانا</button>
