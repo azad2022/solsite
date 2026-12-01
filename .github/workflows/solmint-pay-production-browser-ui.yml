@@ -8,6 +8,7 @@ on:
       - 'e2e/pay-referral-production.e2e.mjs'
       - 'src/pay/**'
       - 'src/main.tsx'
+      - 'src/components/Header.tsx'
       - 'src/App.tsx'
       - 'src/utils/seoManager.ts'
       - 'functions/api/pay/**'
