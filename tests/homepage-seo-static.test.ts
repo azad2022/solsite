@@ -13,7 +13,7 @@ test('homepage exposes exactly one crawlable H1 in initial HTML', () => {
   const rootHtml = indexHtml.slice(rootStart, rootEnd);
   const h1Matches = rootHtml.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
-  assert.match(rootHtml, /<h1[^>]*>درگاه پرداخت ارز دیجیتال Solmint Pay<\/h1>/);
+  assert.match(rootHtml, /<h1[^>]*>سولمینت؛ مسیر روشن پرداخت رمزارزی روی سولانا<\/h1>/);
 });
 
 test('homepage initial SEO metadata is internally consistent', () => {
