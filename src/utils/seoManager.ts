@@ -36,12 +36,12 @@ export const ROUTES_SEO_MAP: Record<string, RouteSeoInfo> = {
   },
   '/solana-wallet': {
     path: '/solana-wallet',
-    title: 'کیف پول سولانا (Solana Wallet) | غیرامانی، امن و فارسی - سولمینت',
-    description: 'معرفی کیف پول غیرامانی سولانا در اپلیکیشن سولمینت. کلیدهای خصوصی در کنترل کامل کاربر روی حافظه امن دستگاه، مدیریت SOL، USDC و توکن‌های SPL.',
+    title: 'کیف پول سولانا در اکوسیستم سولمینت | Solana Wallet',
+    description: 'کیف پول سولانا به‌عنوان محصول مکمل اکوسیستم سولمینت معرفی می‌شود. برای اطلاعات جاری درباره محصول اصلی، معرفی درگاه پرداخت Solmint Pay را ببینید.',
     canonical: `${SITE_DOMAIN}/solana-wallet`,
     ogType: 'article',
     ogImage: `${SITE_DOMAIN}/images/solana-wallet-og.jpg`,
-    h1: 'کیف پول غیرامانی و امن سولانا در اپلیکیشن سولمینت',
+    h1: 'کیف پول سولانا در اکوسیستم سولمینت',
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'کیف پول سولانا', url: `${SITE_DOMAIN}/solana-wallet` }]
   },
   '/solana-price': {
@@ -151,7 +151,7 @@ export const ROUTES_SEO_MAP: Record<string, RouteSeoInfo> = {
   '/blog': {
     path: '/blog',
     title: 'وبلاگ و آکادمی آموزشی سولمینت | آموزش وب۳، سولانا و کریپتو',
-    description: 'مقالات تخصصی و آموزش‌های جامع سولانا، ساخت توکن، مدیریت کیف پول غیرامانی، امنیت کریپتو و اخبار تحلیلی شبکه سولانا در آکادمی solmint.ir.',
+    description: 'آموزش‌ها، تحلیل‌ها و مطالب تخصصی درباره شبکه سولانا، کیف پول و دارایی‌های دیجیتال؛ همراه با مطالب مرتبط با پرداخت رمزارزی و اکوسیستم سولمینت.',
     canonical: `${SITE_DOMAIN}/blog`,
     ogType: 'website',
     ogImage: `${SITE_DOMAIN}/images/blog-og.jpg`,
@@ -412,13 +412,13 @@ function injectJsonLdSchema(info: RouteSeoInfo, articleData?: ArticleSeoData) {
       alternateName: 'سولمینت',
       url: SITE_DOMAIN,
       logo: `${SITE_DOMAIN}/images/logo.png`,
-      description: 'پلتفرم و مرجع آموزشی اپلیکیشن غیرامانی سولانا و ساخت توکن SPL'
+      description: 'درگاه پرداخت رمزارزی Solmint Pay برای کسب‌وکارها روی شبکه سولانا؛ در کنار کیف پول و ابزارهای بررسی توکن به‌عنوان محصولات مکمل اکوسیستم سولمینت.'
     },
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       '@id': `${SITE_DOMAIN}#website`,
-      name: 'سولمینت',
+      name: 'سولمینت | درگاه پرداخت Solmint Pay',
       alternateName: 'SolMint Ecosystem',
       url: SITE_DOMAIN,
       inLanguage: 'fa-IR',
