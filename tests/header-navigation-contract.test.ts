@@ -29,7 +29,10 @@ test('secondary Solana destinations remain available without competing with Pay'
   assert.ok(header.includes('href="/blog"'));
 });
 
-test('administrative CMS access remains separate from the merchant dashboard', () => {
-  assert.ok(header.includes('ورود مدیریت سایت'));
+test('guest account entry is explicitly labeled for sign-in and registration', () => {
+  assert.equal((header.match(/aria-label="ورود \/ ثبت‌نام"/g) || []).length, 1, 'Desktop Header must expose one accessible sign-in/register entry.');
+  assert.ok(header.includes('title="ورود / ثبت‌نام"'));
   assert.ok(header.includes('openAdminModal'));
+  assert.ok(header.includes('ورود پذیرندگان'));
+  assert.ok(header.includes('href="/pay"'), 'Merchant dashboard entry must remain a separate destination.');
 });

@@ -14,17 +14,18 @@ test('Better Auth session is an authenticated UI signal independent of applicati
   assert.match(authClientSource, /maxAttempts = 5/);
 });
 
-test('Header keeps admin login separate from an active Better Auth session', () => {
+test('Header exposes guest account sign-in separately from an active Better Auth session', () => {
   assert.ok(headerSource.includes('authClient.useSession()'));
   assert.ok(headerSource.includes('const isAuthenticated = Boolean(authSession.data?.user)'));
   assert.ok(headerSource.includes('{currentUser ? ('));
   assert.ok(headerSource.includes(': isAuthenticated ? ('));
   assert.ok(headerSource.includes(': !isAuthenticated ? ('));
-  assert.ok(headerSource.includes('title="ورود مدیریت سایت"'));
+  assert.ok(headerSource.includes('title="ورود / ثبت‌نام"'));
+  assert.ok(headerSource.includes('aria-label="ورود / ثبت‌نام"'));
   assert.ok(headerSource.includes('title="خروج از حساب"'));
 
-  const adminLoginTitles = [...headerSource.matchAll(/title="ورود مدیریت سایت"/g)].length;
-  assert.equal(adminLoginTitles, 2, 'desktop and mobile admin login must remain available only in the guest UI branches');
+  const guestAuthEntryTitles = headerSource.split('title="ورود / ثبت‌نام"').length - 1;
+  assert.equal(guestAuthEntryTitles, 2, 'desktop and mobile account entry must remain available only in the guest UI branches');
 });
 
 

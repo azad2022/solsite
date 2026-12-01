@@ -72,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate, openAdm
             ) : isAuthenticated ? (
               <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs text-slate-300"><User className="h-4 w-4 text-slate-400" aria-hidden="true" /><span className="max-w-28 truncate font-bold">{displayName}</span><button onClick={() => void onLogout()} title="خروج از حساب" aria-label="خروج از حساب" className="rounded-lg p-1.5 text-slate-400 hover:text-rose-400"><LogOut className="h-3.5 w-3.5" aria-hidden="true" /></button></div>
             ) : (
-              <button onClick={openAdminModal} title="ورود مدیریت سایت" aria-label="ورود مدیریت سایت" className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-2.5 text-slate-400 transition hover:text-white"><User className="h-4 w-4" aria-hidden="true" /></button>
+              <button onClick={openAdminModal} title="ورود / ثبت‌نام" aria-label="ورود / ثبت‌نام" className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-2.5 text-slate-400 transition hover:text-white"><User className="h-4 w-4" aria-hidden="true" /></button>
             )}
           </div>
 
@@ -96,7 +96,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate, openAdm
               {currentUser ? (
                 <div className="mt-2 flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3"><button onClick={openAdminModal} className="flex items-center gap-2 text-xs font-bold text-slate-200"><ShieldCheck className="h-4 w-4 text-slate-400" /><span>{currentUser.fullName}</span></button><button onClick={() => void onLogout()} title="خروج از حساب" aria-label="خروج از حساب" className="p-1 text-slate-400 hover:text-rose-400"><LogOut className="h-4 w-4" /></button></div>
               ) : !isAuthenticated ? (
-                <button onClick={() => { setMobileMenuOpen(false); openAdminModal(); }} title="ورود مدیریت سایت" className="mt-1 rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-3 text-xs font-bold text-slate-400">ورود مدیریت سایت</button>
+                <button onClick={() => { setMobileMenuOpen(false); openAdminModal(); }} title="ورود / ثبت‌نام" className="mt-1 rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-3 text-xs font-bold text-slate-400">ورود / ثبت‌نام</button>
               ) : <div className="mt-2 flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-xs text-slate-300"><span>{displayName}</span><button onClick={() => void onLogout()} title="خروج از حساب" aria-label="خروج از حساب" className="p-1 text-slate-400 hover:text-rose-400"><LogOut className="h-4 w-4" /></button></div>}
               {currentUser && canManageShowcase && <button onClick={() => handleNav('/showcase-admin')} className="rounded-xl border border-white/[0.08] bg-white/[0.025] px-4 py-3 text-right text-xs font-bold text-slate-400"><Smartphone className="mr-2 inline h-4 w-4" />مدیریت نمایش اپلیکیشن</button>}
             </nav>
