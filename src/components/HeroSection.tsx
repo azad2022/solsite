@@ -22,7 +22,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onExploreFeatures }) =
 
         <div className="space-y-4">
           <h1 id="hero-title" className="max-w-2xl text-4xl font-black leading-[1.45] tracking-tight text-white sm:text-5xl lg:text-[3.55rem]">
-            دریافت پرداخت رمزارزی،
+            درگاه پرداخت ارز دیجیتال
             <span className="block text-[#14F195]">با Solmint Pay ساده‌تر و شفاف‌تر</span>
           </h1>
           <p className="max-w-2xl text-sm leading-8 text-slate-300 sm:text-base sm:leading-9">
