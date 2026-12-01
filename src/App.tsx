@@ -4,8 +4,8 @@ import { SolanaStatus, Article, MediaItem, Testimonial, UserAccount, DeepSeekAiS
 import { INITIAL_ARTICLES, INITIAL_MEDIA_ITEMS, INITIAL_TESTIMONIALS } from './data/initialBlogData';
 import { safeGetLocalStorage } from './utils/security';
 import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { SolmintPayLandingPage as SolmintPayLanding, SolmintPayHomeSection as SolmintPayHome } from './components/SolmintPayLandingPage';
+import { HomeExperience } from './components/HomeExperience';
+import { SolmintPayLandingPage as SolmintPayLanding } from './components/SolmintPayLandingPage';
 import { Footer } from './components/Footer';
 import { fetchArticlesFromActiveDatabase } from './utils/databaseService';
 import { fetchCmsSettingsFromApi } from './utils/cmsApiClient';
@@ -17,10 +17,6 @@ import { matchPayRoute } from './pay/route-match';
 
 const ParticleCanvas = lazy(() => import('./components/ParticleCanvas').then(m => ({ default: m.ParticleCanvas })));
 const AppShowcase = lazy(() => import('./components/AppShowcase').then(m => ({ default: m.AppShowcase })));
-const AppFeaturesSection = lazy(() => import('./components/AppFeaturesSection').then(m => ({ default: m.AppFeaturesSection })));
-const SecuritySection = lazy(() => import('./components/SecuritySection').then(m => ({ default: m.SecuritySection })));
-const FaqSection = lazy(() => import('./components/FaqSection').then(m => ({ default: m.FaqSection })));
-const LatestArticlesSection = lazy(() => import('./components/LatestArticlesSection').then(m => ({ default: m.LatestArticlesSection })));
 
 const BlogHub = lazy(() => import('./components/BlogHub').then(m => ({ default: m.BlogHub })));
 const AdminCmsModal = lazy(() => import('./components/AdminCmsModal').then(m => ({ default: m.AdminCmsModal })));
@@ -301,16 +297,7 @@ export default function App() {
     <Suspense fallback={null}><ParticleCanvas /></Suspense>
     <Header solanaStatus={solanaStatus} refreshStatus={refreshSolanaStatus} currentPath={currentPath} onNavigate={handleNavigate} openAdminModal={openAdminModal} currentUser={currentUser} onLogout={handleLogout} />
     <main className="flex-1 relative z-10"><Suspense fallback={<SuspenseFallback />}>
-      {currentPath === '/' && <>
-        <HeroSection onExploreFeatures={scrollToFeatures} />
-        <SolmintPayHome onNavigate={handleNavigate} />
-        <Suspense fallback={null}>
-          <AppFeaturesSection />
-          <SecuritySection />
-          <FaqSection />
-          <LatestArticlesSection articles={articles} setArticles={setArticles} onGoToBlog={() => handleNavigate('/blog')} onNavigate={handleNavigate} />
-        </Suspense>
-      </>}
+      {currentPath === '/' && <HomeExperience articles={articles} setArticles={setArticles} onGoToBlog={() => handleNavigate('/blog')} onNavigate={handleNavigate} onExploreFeatures={scrollToFeatures} />}
       {currentPath === '/solmint-pay' && <SolmintPayLanding onNavigate={handleNavigate} />}
       {currentPath === '/solana-price' && <><SolanaPriceSeoEnhancer><SolanaPricePage onNavigate={handleNavigate} /></SolanaPriceSeoEnhancer><SolanaMarketInsights /></>}
       {currentPath === '/solana-wallet' && <SolanaWalletPage onNavigate={handleNavigate} />}
