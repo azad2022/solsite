@@ -56,42 +56,46 @@ export const ROUTES_SEO_MAP: Record<string, RouteSeoInfo> = {
   },
   '/solana-token': {
     path: '/solana-token',
-    title: 'ساخت توکن سولانا (SPL Token) | راهنما و ابزار اپلیکیشن - سولمینت',
-    description: 'راهنمای کامل ساخت توکن سولانا روی استاندارد SPL بدون نیاز به دانش کدنویسی. نحوه ایجاد، ثبت متادیتا و مدیریت توکن در اپلیکیشن اندروید سولمینت.',
+    title: 'ساخت توکن سولانا؛ در نقشه راه سولمینت | Solmint',
+    description: 'استودیو ساخت توکن SPL سولمینت در نقشه راه توسعه قرار دارد و هنوز به‌عنوان ابزار قابل استفاده منتشر نشده است. وضعیت انتشار و جزئیات قابلیت‌ها پس از آماده‌سازی نسخه واقعی اعلام می‌شود.',
     canonical: `${SITE_DOMAIN}/solana-token`,
     ogType: 'article',
     ogImage: `${SITE_DOMAIN}/images/solana-token-og.jpg`,
-    h1: 'آموزش و قابلیت ساخت توکن سولانا (SPL Token)',
+    h1: 'استودیو ساخت توکن سولانا در نقشه راه سولمینت',
+    noindex: true,
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'ساخت توکن سولانا', url: `${SITE_DOMAIN}/solana-token` }]
   },
   '/solana-meme-coin': {
     path: '/solana-meme-coin',
-    title: 'ساخت میم کوین سولانا | ساخت ارز دیجیتال میم بدون کد - سولمینت',
-    description: 'چگونه در شبکه سولانا میم کوین بسازیم؟ بررسی قابلیت‌های لانچ‌پد و ساخت میم کوین در اپلیکیشن اندروید سولمینت با کمترین کارمزد شبکه‌ای.',
+    title: 'ساخت میم‌کوین سولانا؛ در نقشه راه سولمینت | Solmint',
+    description: 'ابزار ساخت میم‌کوین سولانا در نقشه راه آینده اکوسیستم سولمینت قرار دارد و هنوز به‌عنوان محصول قابل استفاده منتشر نشده است. جزئیات فقط پس از آماده‌سازی و آزمایش نسخه واقعی اعلام خواهد شد.',
     canonical: `${SITE_DOMAIN}/solana-meme-coin`,
     ogType: 'article',
     ogImage: `${SITE_DOMAIN}/images/meme-coin-og.jpg`,
-    h1: 'راهنمای ساخت میم کوین در شبکه سولانا',
+    h1: 'ابزار ساخت میم‌کوین سولانا در نقشه راه سولمینت',
+    noindex: true,
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'ساخت میم کوین', url: `${SITE_DOMAIN}/solana-meme-coin` }]
   },
   '/solana-nft': {
     path: '/solana-nft',
-    title: 'ساخت و مدیریت NFT سولانا | پلتفرم ان‌اف‌تی - سولمینت',
-    description: 'مدیریت و ضرب (Mint) کلکسیون‌های NFT در شبکه سولانا از طریق اپلیکیشن موبایل سولمینت. نگهداری امن ان‌اف‌تی‌ها با پشتیبانی از استاندارد Metaplex.',
+    title: 'ساخت NFT سولانا؛ در نقشه راه سولمینت | Solmint',
+    description: 'استودیو ساخت و مدیریت NFT سولمینت در نقشه راه توسعه قرار دارد و هنوز به‌عنوان ابزار قابل استفاده منتشر نشده است. جزئیات قابلیت‌ها پس از آماده‌سازی و آزمایش نسخه واقعی منتشر می‌شود.',
     canonical: `${SITE_DOMAIN}/solana-nft`,
     ogType: 'article',
     ogImage: `${SITE_DOMAIN}/images/solana-nft-og.jpg`,
-    h1: 'مدیریت و ضرب NFT در شبکه قدرتمند سولانا',
+    h1: 'استودیو ساخت NFT سولانا در نقشه راه سولمینت',
+    noindex: true,
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'NFT سولانا', url: `${SITE_DOMAIN}/solana-nft` }]
   },
   '/app-guide': {
     path: '/app-guide',
-    title: 'راهنمای کامل اپلیکیشن سولمینت | آموزش کیف پول، Swap، توکن، NFT و نقدینگی',
-    description: 'راهنمای جامع استفاده از اپلیکیشن اندروید سولمینت؛ آموزش مرحله‌به‌مرحله کیف پول سولانا، ساخت توکن، Meme Coin، NFT، Swap، Burn، بازیابی Rent، انتقال گروهی و Raydium CPMM.',
+    title: 'راهنمای اپلیکیشن سولمینت | نسخه در حال بازنگری',
+    description: 'راهنمای قدیمی اپلیکیشن سولمینت در حال بازنگری است. برای اطلاعات جاری درباره درگاه پرداخت، به معرفی Solmint Pay و مستندات رسمی مراجعه کنید.',
     canonical: `${SITE_DOMAIN}/app-guide`,
     ogType: 'article',
     ogImage: `${SITE_DOMAIN}/images/solmint-banner.jpg`,
-    h1: 'آموزش کامل اپلیکیشن سولمینت',
+    h1: 'راهنمای اپلیکیشن سولمینت در حال بازنگری',
+    noindex: true,
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'راهنمای کامل اپلیکیشن', url: `${SITE_DOMAIN}/app-guide` }]
   },
   '/wallet-analyzer': {
@@ -156,12 +160,12 @@ export const ROUTES_SEO_MAP: Record<string, RouteSeoInfo> = {
   },
   '/faq': {
     path: '/faq',
-    title: 'سوالات متداول سولمینت | پاسخ به پرسش‌های کلیدی اپلیکیشن',
-    description: 'پاسخ به سوالات متداول درباره کیف پول، امنیت، ساخت توکن، Meme Coin، NFT، Swap، Burn، انتقال دارایی، نقدینگی، تراکنش‌ها و استفاده از اپلیکیشن اندروید سولمینت.',
+    title: 'سوالات متداول درگاه پرداخت Solmint Pay | سولمینت',
+    description: 'پاسخ به پرسش‌های متداول درباره درگاه پرداخت Solmint Pay، پنل پذیرندگان، دارایی‌های پیکربندی‌شده، API و وب‌هوک و جایگاه ابزارهای آینده سولمینت.',
     canonical: `${SITE_DOMAIN}/faq`,
     ogType: 'website',
     ogImage: `${SITE_DOMAIN}/images/faq-og.jpg`,
-    h1: 'سوالات متداول و راهنمای کامل سولمینت',
+    h1: 'سوالات متداول درباره Solmint Pay',
     breadcrumbs: [{ name: 'خانه', url: `${SITE_DOMAIN}/` }, { name: 'سوالات متداول', url: `${SITE_DOMAIN}/faq` }]
   }
 };
