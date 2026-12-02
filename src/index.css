@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    min-height: 100%;
+    overflow-x: clip;
+  }
   body {
+    min-height: 100%;
     background-color: #05050a;
     color: #f1f5f9;
     font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
-    overflow-x: hidden;
   }
 }
 
@@ -14,18 +18,10 @@
    contrast to a WCAG-friendly neutral without changing layout or typography. */
 .text-slate-500 { color: #94a3b8 !important; }
 
-/* Defer off-screen rendering without letting below-the-fold sections collapse.
-   This reduces work during the initial viewport and prevents the footer/main
-   from jumping when lazy chunks finish loading. */
-main.flex-1.relative.z-10 > * {
-  content-visibility: auto;
-  contain-intrinsic-size: 600px;
-}
-
-/* Keep the footer in normal layout flow. It contains a marquee and external
-   badge assets; deferring the entire footer with content-visibility can replace
-   its real height with the intrinsic placeholder and then expand when it is
-   revealed, producing a measurable CLS. */
+/* Keep the document as one stable vertical scroll surface.
+   Off-screen sections are already code-split with React.lazy; do not apply
+   content-visibility to the page root because its placeholder height can jump
+   as a long homepage enters and leaves the viewport. */
 
 /* Custom Ultra-Clean Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -1283,10 +1279,10 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 
 /* Centered market ticker. It is intentionally outside the global header. */
 .solmint-market-wrap {
+  position: relative;
   width: min(100% - 2rem, 76rem);
-  margin-top: -1.5rem;
-  margin-bottom: 1.2rem;
-  padding-bottom: 1rem;
+  margin: -2.35rem auto 1.6rem;
+  padding: 0;
 }
 .solmint-market-panel {
   position: relative;
@@ -1363,8 +1359,8 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
-.solmint-market-panel:hover .solmint-market-track,
-.solmint-market-panel:focus-within .solmint-market-track {
+.solmint-market-wrap:hover .solmint-market-track,
+.solmint-market-wrap:focus-within .solmint-market-track {
   animation-play-state: paused;
 }
 .solmint-market-set {
@@ -1454,11 +1450,11 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 }
 .solmint-market-fade--start {
   left: 0;
-  background: linear-gradient(90deg, #0b141e, transparent);
+  background: linear-gradient(90deg, #080e15, transparent);
 }
 .solmint-market-fade--end {
   right: 0;
-  background: linear-gradient(270deg, #080f18, transparent);
+  background: linear-gradient(270deg, #080e15, transparent);
 }
 @keyframes solmintMarketMarquee {
   from { transform: translateX(0); }
@@ -1826,4 +1822,13 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     width: 3.8rem;
     height: 4.35rem;
   }
+}
+
+/* The homepage navigation shares the same deep petrol surface as its 3D payment card. */
+.solmint-site-header--home {
+  border-bottom-color: rgba(167,243,208,.07);
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(20,241,149,.16), transparent 38%),
+    radial-gradient(ellipse at 5% 90%, rgba(153,69,255,.12), transparent 48%),
+    linear-gradient(145deg, rgba(19,35,51,.99), rgba(7,14,24,.99) 70%);
 }
