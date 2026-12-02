@@ -344,7 +344,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 
 /* 3D scene: all depth is CSS geometry and transforms, not a heavy WebGL canvas. */
 .solmint-3d-scene {
-  height: clamp(410px, 42vw, 565px);
+  height: clamp(390px, 37vw, 520px);
   isolation: isolate;
   perspective: 1250px;
   perspective-origin: 50% 46%;
@@ -844,7 +844,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   to { opacity: 1; scale: 1.08; }
 }
 @media (max-width: 1023px) {
-  .solmint-3d-scene { height: 470px; max-width: 610px; }
+  .solmint-3d-scene { height: 420px; max-width: 610px; }
   .solmint-home-section-heading { align-items: start; flex-direction: column; gap: .75rem; }
 }
 @media (max-width: 767px) {
@@ -923,7 +923,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 
 /* 3D scene proportions and layered physical depth. */
 .solmint-3d-scene {
-  height: clamp(470px, 42vw, 590px);
+  height: clamp(390px, 37vw, 520px);
   max-width: 710px;
   perspective: 1450px;
   perspective-origin: 50% 46%;
@@ -984,11 +984,23 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   border-color: rgba(20,241,149,.2);
   background: linear-gradient(135deg, rgba(20,241,149,.13), rgba(153,69,255,.11));
 }
-.solmint-3d-payment-card__top,
+.solmint-3d-payment-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: 1.1rem 1.3rem;
+}
 .solmint-3d-payment-card__logo {
+  display: grid;
   width: 2.8rem;
   height: 2.8rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(20,241,149,.2);
   border-radius: 1rem;
+  background: rgba(20,241,149,.1);
+  color: #4df5ab;
   box-shadow: 0 8px 26px -16px rgba(20,241,149,.85);
 }
 .solmint-3d-payment-card__body {
@@ -1221,7 +1233,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 
 /* Mobile: keep the complete 3D object inside the viewport and preserve visual order. */
 @media (max-width: 1023px) {
-  .solmint-3d-scene { height: 455px; max-width: 610px; }
+  .solmint-3d-scene { height: 420px; max-width: 610px; }
   .solmint-market-wrap { margin-top: -1.45rem; }
 }
 @media (max-width: 767px) {
@@ -1231,7 +1243,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     padding-bottom: .35rem;
   }
   .solmint-3d-scene {
-    height: 460px;
+    height: 410px;
     max-width: 540px;
     margin-top: 1rem;
     margin-bottom: .45rem;
@@ -1270,7 +1282,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   .solmint-footer__brand-copy { max-width: none; }
 }
 @media (max-width: 390px) {
-  .solmint-3d-scene { height: 440px; }
+  .solmint-3d-scene { height: 390px; }
   .solmint-3d-payment-card { width: 74%; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1286,12 +1298,11 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 }
 
 
-/* Focused mobile fix: keep the marked Solmint Pay card details and floating assets
-   inside a predictable safe area, without changing the desktop composition. */
+/* Compact mobile 3D composition: retain clear separation without excessive hero height. */
 @media (max-width: 767px) {
   .solmint-3d-scene {
     width: calc(100% - 1.25rem);
-    height: clamp(470px, 122vw, 500px);
+    height: clamp(390px, 100vw, 430px);
     max-width: 500px;
     margin-inline: auto;
   }
@@ -1310,14 +1321,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     padding: .85rem 1rem;
   }
 
-  .solmint-3d-payment-card__top > div:first-child {
-    flex: 1 1 9.5rem;
-    min-width: 0;
-  }
 
-  .solmint-3d-payment-card__top > div:first-child > div {
-    min-width: 0;
-  }
 
   .solmint-3d-payment-card__logo {
     width: 2.45rem;
@@ -1325,16 +1329,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     flex: 0 0 auto;
   }
 
-  .solmint-3d-payment-card__top > div:first-child p:first-child {
-    white-space: nowrap;
-    font-size: .82rem;
-    letter-spacing: -.025em;
-  }
 
-  .solmint-3d-payment-card__top > div:first-child p:nth-child(2) {
-    white-space: nowrap;
-    font-size: .62rem;
-  }
 
 
 
@@ -1346,7 +1341,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 @media (max-width: 420px) {
   .solmint-3d-scene {
     width: calc(100% - .75rem);
-    height: 490px;
+    height: 390px;
   }
 
   .solmint-3d-payment-card {
@@ -1358,9 +1353,6 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     padding: .8rem .85rem;
   }
 
-  .solmint-3d-payment-card__top > div:first-child {
-    flex-basis: 8.8rem;
-  }
 
 
 
@@ -1369,18 +1361,11 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 
 
 /* Final collision spacing based on the 390px Cloudflare Preview render. */
-@media (max-width: 767px) {
 
 
-}
-
-@media (max-width: 420px) {
 
 
-}
 
-@media (max-width: 767px) {
-}
 
 /* The homepage navigation shares the same deep petrol surface as its 3D payment card. */
 .solmint-site-header--home {
