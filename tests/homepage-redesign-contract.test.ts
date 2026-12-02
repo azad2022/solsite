@@ -47,7 +47,7 @@ test('home hero removes repeated payment copy and prioritizes the 3D card', () =
 });
 
 test('homepage motion is CSS-based, responsive and disabled for reduced-motion users', () => {
-  for (const token of ['sm:flex-row', 'lg:grid-cols', 'min-w-0', 'overflow-hidden']) {
+  for (const token of ['sm:px-6', 'lg:grid-cols', 'min-w-0', 'overflow-hidden']) {
     assert.ok(hero.includes(token), 'Missing responsive layout constraint: ' + token);
   }
   assert.ok(styles.includes('@keyframes solmintPaymentCardFloat'));
