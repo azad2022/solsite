@@ -57,3 +57,14 @@ test('homepage motion is CSS-based, responsive and disabled for reduced-motion u
   assert.ok(styles.includes('.solmint-3d-coin'));
   assert.ok(styles.includes('.solmint-footer__badges'));
 });
+
+test('mobile 3D payment scene keeps the marked card header and floating assets inside a safe area', () => {
+  assert.ok(styles.includes('.solmint-3d-payment-card__top > div:first-child p:first-child'));
+  assert.ok(styles.includes('white-space: nowrap;'));
+  assert.ok(styles.includes('.solmint-3d-coin--usdc'));
+  assert.ok(styles.includes('right: 5%;'));
+  assert.ok(styles.includes('.solmint-3d-float--api'));
+  assert.ok(styles.includes('max-width: 58%;'));
+  assert.ok(styles.includes('@media (max-width: 420px)'));
+  assert.ok(styles.includes('width: 86%;'));
+});
