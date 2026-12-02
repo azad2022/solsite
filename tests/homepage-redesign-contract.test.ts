@@ -57,29 +57,3 @@ test('homepage motion is CSS-based, responsive and disabled for reduced-motion u
   assert.ok(styles.includes('@keyframes solmintMarketMarquee'));
   assert.ok(styles.includes('.solmint-3d-coin'));
   assert.ok(styles.includes('.solmint-footer__badges'));
-});
-});
-
-test('home hero leads with a clear payment proposition and customer-facing payment UI', () => {
-  assert.equal((hero.match(/<h1\b/g) || []).length, 1);
-  assert.ok(hero.includes('درگاه پرداخت رمزارزی'));
-  assert.ok(hero.includes('برای کسب‌وکار شما'));
-  assert.ok(hero.includes('Solmint Pay'));
-  assert.ok(hero.includes('برای مشتری ارسال کنید'));
-  assert.doesNotMatch(hero, /نمای مفهومی|مبلغ نمونه|نه تراکنش واقعی/);
-});
-
-test('homepage motion is CSS-based, responsive and disabled for reduced-motion users', () => {
-  for (const token of ['sm:grid-cols', 'lg:grid-cols', 'min-w-0', 'overflow-hidden']) {
-    assert.ok(hero.includes(token), 'Missing responsive layout constraint: ' + token);
-  }
-  assert.ok(styles.includes('@keyframes solmintPaymentCardFloat'));
-  assert.ok(styles.includes('@keyframes solmintSceneAura'));
-  assert.ok(styles.includes('@media (prefers-reduced-motion: reduce)'));
-  assert.ok(styles.includes('.solmint-3d-payment-card'));
-  assert.ok(styles.includes('perspective: 1250px'));
-  assert.ok(styles.includes('.solmint-market-track.is-moving'));
-  assert.ok(styles.includes('@keyframes solmintMarketMarquee'));
-  assert.ok(styles.includes('.solmint-3d-coin'));
-  assert.ok(styles.includes('.solmint-footer__badges'));
-});
