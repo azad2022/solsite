@@ -13,7 +13,7 @@ test('homepage exposes exactly one crawlable H1 in initial HTML', () => {
   const rootHtml = indexHtml.slice(rootStart, rootEnd);
   const h1Matches = rootHtml.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
-  assert.match(rootHtml, /<h1[^>]*>سولمینت؛ مسیر روشن پرداخت رمزارزی روی سولانا<\/h1>/);
+  assert.match(rootHtml, /<h1[^>]*>درگاه پرداخت رمزارزی برای کسب‌وکار شما<\/h1>/);
 });
 
 test('homepage initial SEO metadata is internally consistent', () => {
@@ -31,7 +31,8 @@ test('rendered Hero keeps a single matching H1', () => {
   const h1Matches = heroSource.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
   assert.ok(heroSource.includes('درگاه پرداخت رمزارزی'));
-  assert.ok(heroSource.includes('سولمینت؛ مسیر روشن'));
+  assert.ok(heroSource.includes('درگاه دریافت رمزارز'));
+  assert.ok(heroSource.includes('برای کسب‌وکار شما'));
   assert.ok(heroSource.includes('Solmint Pay'));
 });
 
@@ -59,7 +60,7 @@ test('homepage static HTML explains the active payment product and keeps roadmap
 
 test('homepage Hero describes the actual payment gateway instead of generic crypto creation', () => {
   assert.ok(heroSource.includes('درگاه پرداخت رمزارزی'));
-  assert.ok(heroSource.includes('سولمینت؛ مسیر روشن'));
+  assert.ok(heroSource.includes('برای کسب‌وکار شما'));
   assert.ok(heroSource.includes('ورود به پنل پذیرندگان'));
   assert.ok(heroSource.includes('Solmint Pay'));
 });
