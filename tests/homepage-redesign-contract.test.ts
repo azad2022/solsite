@@ -28,7 +28,8 @@ test('market ticker uses the public Supabase feed, authentic coin logos and neve
   assert.ok(ticker.includes('aria-label="قیمت لحظه‌ای رمزارزها"'));
   assert.ok(ticker.includes('solmint-market-item__logo'));
   assert.ok(ticker.includes("if (!Number.isFinite(value) || value <= 0) return '—';"));
-  assert.ok(ticker.includes("hasLivePrice ? 'قیمت‌های به‌روز بازار' : 'در انتظار دادهٔ قیمت'"));
+  assert.doesNotMatch(ticker, /solmint-market-panel|MARKET OVERVIEW|نبض بازار رمزارزها|قیمت‌های به‌روز بازار/);
+  assert.ok(ticker.includes('solmint-market-viewport'));
   assert.ok(ticker.includes("const FALLBACK_SYMBOLS = ['BTC', 'ETH', 'SOL'"));
   assert.ok(ticker.includes('priceUsd: null'));
   assert.ok(ticker.includes('function formatUsd(value: number | null)'));
@@ -58,13 +59,19 @@ test('homepage motion is CSS-based, responsive and disabled for reduced-motion u
   assert.ok(styles.includes('.solmint-footer__badges'));
 });
 
-test('mobile 3D payment scene keeps the marked card header and floating assets inside a safe area', () => {
-  assert.ok(styles.includes('.solmint-3d-payment-card__top > div:first-child p:first-child'));
-  assert.ok(styles.includes('white-space: nowrap;'));
-  assert.ok(styles.includes('.solmint-3d-coin--usdc'));
-  assert.ok(styles.includes('right: 5%;'));
-  assert.ok(styles.includes('.solmint-3d-float--api'));
-  assert.ok(styles.includes('max-width: 58%;'));
-  assert.ok(styles.includes('@media (max-width: 420px)'));
-  assert.ok(styles.includes('width: 86%;'));
+test('homepage keeps a minimal payment visual with spherical assets and no duplicated hero strips', () => {
+  assert.ok(hero.includes('solmint-3d-payment-card__core'));
+  assert.ok(hero.includes('solmint-3d-coin--'));
+  assert.doesNotMatch(hero, /solmint-home-eyebrow|solmint-home-asset|solmint-home-signal|solmint-3d-float|solmint-3d-scene__caption|solmint-3d-payment-asset/);
+  assert.ok(styles.includes('.solmint-3d-coin::before'));
+  assert.ok(styles.includes('border-radius: 50%;'));
+  assert.ok(styles.includes('.solmint-site-header--home'));
+  assert.doesNotMatch(styles, /\.solmint-3d-float/);
+});
+
+test('document scrolling stays native and does not use a fixed-height content-visibility placeholder', () => {
+  assert.ok(styles.includes('overflow-x: clip;'));
+  assert.doesNotMatch(styles, /content-visibility:\\s*auto/);
+  assert.doesNotMatch(styles, /main\\.flex-1\\.relative\\.z-10\\s*>\\s*\\*/);
+  assert.ok(styles.includes('.solmint-market-viewport'));
 });
