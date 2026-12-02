@@ -32,7 +32,7 @@ test('market ticker uses the public Supabase feed, authentic coin logos and neve
   assert.ok(ticker.includes("const FALLBACK_SYMBOLS = ['BTC', 'ETH', 'SOL'"));
   assert.ok(ticker.includes('priceUsd: null'));
   assert.ok(ticker.includes('function formatUsd(value: number | null)'));
-  assert.ok(ticker.includes("return '
+  assert.ok(ticker.includes("return '$' + value.toLocaleString('en-US'"));
 });
 
 test('home hero leads with a clear payment proposition and customer-facing payment UI', () => {
