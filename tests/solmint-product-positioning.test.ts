@@ -45,10 +45,11 @@ test('homepage uses the dedicated Solmint Pay experience and centers the live ma
   assert.ok(app.includes("import { SolmintPayLandingPage as SolmintPayLanding } from './components/SolmintPayLandingPage';"));
   assert.equal(app.includes('<HeroSection'), false);
   assert.equal(app.includes('<SolmintPayHome'), false);
-  assert.ok(home.includes('درگاه پرداخت رمزارزی'));
-  assert.ok(home.includes('برای کسب‌وکار شما'));
+  assert.ok(home.includes('<h1 id="solmint-home-title" className="sr-only">سولمینت</h1>'));
+  assert.ok(home.includes('solmint-3d-payment-card'));
   assert.ok(home.includes("import { MarketTicker } from './MarketTicker';"));
   assert.ok(home.includes('<MarketTicker />'));
+  assert.ok(home.indexOf('<HeroVisual />') < home.indexOf('<MarketTicker />'));
   assert.ok(home.includes('لینک پرداخت'));
   assert.ok(home.includes('فاکتور'));
   assert.ok(home.includes('API و وب‌هوک'));

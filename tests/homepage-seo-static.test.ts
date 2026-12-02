@@ -13,7 +13,7 @@ test('homepage exposes exactly one crawlable H1 in initial HTML', () => {
   const rootHtml = indexHtml.slice(rootStart, rootEnd);
   const h1Matches = rootHtml.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
-  assert.match(rootHtml, /<h1[^>]*>درگاه پرداخت رمزارزی برای کسب‌وکار شما<\/h1>/);
+  assert.match(rootHtml, /<h1[^>]*>سولمینت<\/h1>/);
 });
 
 test('homepage initial SEO metadata is internally consistent', () => {
@@ -27,13 +27,13 @@ test('homepage initial SEO metadata is internally consistent', () => {
   assert.doesNotMatch(indexHtml, /solmint-hydrating/);
 });
 
-test('rendered Hero keeps a single matching H1', () => {
+test('rendered homepage keeps one concise semantic heading without repeating the payment proposition', () => {
   const h1Matches = heroSource.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
-  assert.ok(heroSource.includes('درگاه پرداخت رمزارزی'));
-  assert.doesNotMatch(heroSource, /درگاه دریافت رمزارز|پرداخت روی سولانا/);
-  assert.ok(heroSource.includes('برای کسب‌وکار شما'));
+  assert.ok(heroSource.includes('<h1 id="solmint-home-title" className="sr-only">سولمینت</h1>'));
+  assert.doesNotMatch(heroSource.slice(heroSource.indexOf('solmint-home-hero'), heroSource.indexOf('solmint-capabilities')), /درگاه پرداخت رمزارزی|برای کسب‌وکار شما|برای مشتری ارسال کنید/);
   assert.ok(heroSource.includes('Solmint Pay'));
+  assert.ok(heroSource.includes('<MarketTicker />'));
 });
 
 test('homepage SPA shell must revalidate so deployment asset fingerprints cannot go stale', () => {
@@ -44,23 +44,25 @@ test('homepage SPA shell must revalidate so deployment asset fingerprints cannot
   assert.doesNotMatch(match[1], /s-maxage|stale-while-revalidate/);
 });
 
-test('homepage static HTML explains the active payment product and keeps roadmap tools secondary', () => {
+test('homepage static fallback is compact and leaves detailed product content to the loaded page', () => {
   const rootStart = indexHtml.indexOf('<div id="root">');
   const rootEnd = indexHtml.indexOf('<script type="module"');
   const rootHtml = indexHtml.slice(rootStart, rootEnd);
-  assert.ok(rootHtml.includes('لینک پرداخت'));
-  assert.ok(rootHtml.includes('فاکتور'));
-  assert.ok(rootHtml.includes('مستندات API'));
-  assert.ok(rootHtml.includes('در نقشه راه توسعه قرار دارند'));
+  assert.ok(rootHtml.includes('Solmint Pay'));
   assert.ok(rootHtml.includes('href="/pay"'));
+  assert.doesNotMatch(rootHtml, /ابزارهای اصلی برای ساخت و پیگیری پرداخت|پرداخت روی شبکه سولانا|اکوسیستم سولمینت در کنار محصول اصلی|دارایی‌های پیکربندی‌شده فعلی/);
   assert.equal(rootHtml.includes('href="/solana-meme-coin"'), false);
   assert.equal(rootHtml.includes('href="/solana-token"'), false);
   assert.equal(rootHtml.includes('href="/solana-nft"'), false);
 });
 
-test('homepage Hero describes the actual payment gateway instead of generic crypto creation', () => {
-  assert.ok(heroSource.includes('درگاه پرداخت رمزارزی'));
-  assert.ok(heroSource.includes('برای کسب‌وکار شما'));
-  assert.ok(heroSource.includes('ورود به پنل پذیرندگان'));
-  assert.ok(heroSource.includes('Solmint Pay'));
+test('homepage hero is led by the 3D payment card and places the ticker immediately after it', () => {
+  const heroStart = heroSource.indexOf('solmint-home-hero');
+  const capabilityStart = heroSource.indexOf('solmint-capabilities');
+  const firstScene = heroSource.indexOf('<HeroVisual />', heroStart);
+  const firstTicker = heroSource.indexOf('<MarketTicker />', heroStart);
+  assert.ok(heroSource.includes('className="sr-only">سولمینت</h1>'));
+  assert.ok(heroStart >= 0 && capabilityStart > heroStart);
+  assert.ok(firstScene > heroStart && firstTicker > firstScene && firstTicker < capabilityStart);
+  assert.doesNotMatch(heroSource.slice(heroStart, capabilityStart), /درگاه پرداخت رمزارزی برای کسب‌وکار شما|قیمت‌های به‌روز بازار|MARKET OVERVIEW|نبض بازار رمزارزها/);
 });

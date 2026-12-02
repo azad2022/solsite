@@ -35,17 +35,19 @@ test('market ticker uses the public Supabase feed, authentic coin logos and neve
   assert.ok(ticker.includes('function formatUsd(value: number | null)'));
 });
 
-test('home hero leads with a clear payment proposition and customer-facing payment UI', () => {
+test('home hero removes repeated payment copy and prioritizes the 3D card', () => {
   assert.equal(hero.split('<h1').length - 1, 1);
-  assert.ok(hero.includes('درگاه پرداخت رمزارزی'));
-  assert.ok(hero.includes('برای کسب‌وکار شما'));
+  assert.ok(hero.includes('<h1 id="solmint-home-title" className="sr-only">سولمینت</h1>'));
   assert.ok(hero.includes('Solmint Pay'));
-  assert.ok(hero.includes('برای مشتری ارسال کنید'));
+  assert.ok(hero.includes('solmint-3d-payment-card__core'));
+  const start = hero.indexOf('solmint-home-hero');
+  const end = hero.indexOf('solmint-capabilities');
+  assert.doesNotMatch(hero.slice(start, end), /درگاه پرداخت رمزارزی برای کسب‌وکار شما|برای مشتری ارسال کنید/);
   assert.doesNotMatch(hero, /نمای مفهومی|مبلغ نمونه|نه تراکنش واقعی/);
 });
 
 test('homepage motion is CSS-based, responsive and disabled for reduced-motion users', () => {
-  for (const token of ['sm:flex-row', 'lg:grid-cols', 'min-w-0', 'overflow-hidden']) {
+  for (const token of ['sm:px-6', 'lg:grid-cols', 'min-w-0', 'overflow-hidden']) {
     assert.ok(hero.includes(token), 'Missing responsive layout constraint: ' + token);
   }
   assert.ok(styles.includes('@keyframes solmintPaymentCardFloat'));
@@ -71,14 +73,17 @@ test('homepage keeps a minimal payment visual with spherical assets and no dupli
 
 test('document scrolling stays native and does not use a fixed-height content-visibility placeholder', () => {
   assert.ok(styles.includes('overflow-x: clip;'));
+  assert.match(styles, /\.solmint-home-experience\s*\{[^}]*overflow-y:\s*visible;/s);
+  assert.match(styles, /body\s*\{[^}]*overflow-y:\s*visible;/s);
   assert.doesNotMatch(styles, /content-visibility:\s*auto/);
   assert.doesNotMatch(styles, /main\.flex-1\.relative\.z-10\s*>\s*\*/);
   assert.ok(styles.includes('.solmint-market-viewport'));
 });
 
 test('live market rail follows the 3D scene on mobile and spans the desktop hero grid', () => {
-  assert.ok(hero.includes('solmint-home-market-row order-2 min-w-0 w-full lg:order-3 lg:col-span-2'));
-  assert.ok(hero.includes('relative order-1 lg:order-2'));
-  assert.ok(hero.includes('text-right order-3 lg:order-1'));
+  assert.ok(hero.includes('<HeroVisual />'));
+  assert.ok(hero.includes('<MarketTicker />'));
+  assert.ok(hero.indexOf('<HeroVisual />') < hero.indexOf('<MarketTicker />'));
   assert.ok(styles.includes('.solmint-home-market-row'));
+  assert.ok(styles.includes('background: transparent;'));
 });
