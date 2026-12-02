@@ -1819,3 +1819,11 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     bottom: 10%;
   }
 }
+
+@media (max-width: 767px) {
+  .solmint-3d-coin--usdc {
+    right: 0;
+    width: 3.8rem;
+    height: 4.35rem;
+  }
+}
