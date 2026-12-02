@@ -34,7 +34,7 @@ function normalizeFeed(feed: MemeTickerFeed): MemeTickerFeed {
   for (const raw of feed.items) {
     const symbol = String(raw.symbol || '').trim().toUpperCase();
     const price = raw.priceUsd;
-    if (!raw.enabled || !LOCAL_LOGOS[symbol] || typeof price !== 'number' || !Number.isFinite(price) || price <= 0) continue;
+    if (!raw.enabled || !LOCAL_LOGOS[symbol]) continue;
     unique.set(symbol, { ...raw, symbol, logoUrl: LOCAL_LOGOS[symbol] });
   }
 
@@ -81,7 +81,7 @@ function formatUsd(value: number) {
 const MarketItem: React.FC<{ item: MemeTickerItem }> = ({ item }) => {
   const symbol = item.symbol.toUpperCase();
   const logo = LOCAL_LOGOS[symbol];
-  if (!logo || typeof item.priceUsd !== 'number' || !Number.isFinite(item.priceUsd) || item.priceUsd <= 0) return null;
+  if (!logo) return null;
 
   const change = item.change24h;
   const hasChange = typeof change === 'number' && Number.isFinite(change);
@@ -145,6 +145,7 @@ export const MarketTicker: React.FC = () => {
 
   if (!feed.enabled || !items.length) return null;
   const duration = Math.max(70, feed.speedSeconds || 90);
+  const hasLivePrice = items.some(item => typeof item.priceUsd === 'number' && Number.isFinite(item.priceUsd) && item.priceUsd > 0);
 
   return (
     <section className="solmint-market-wrap relative z-20 mx-auto" aria-label="قیمت لحظه‌ای رمزارزها" dir="rtl">
@@ -157,7 +158,7 @@ export const MarketTicker: React.FC = () => {
               <h2>نبض بازار رمزارزها</h2>
             </div>
           </div>
-          <span className="solmint-market-panel__status"><i aria-hidden="true" />قیمت‌های به‌روز بازار</span>
+          <span className="solmint-market-panel__status"><i aria-hidden="true" />{hasLivePrice ? 'قیمت‌های به‌روز بازار' : 'در انتظار دادهٔ قیمت'}</span>
         </div>
 
         <div className="solmint-market-viewport" dir="ltr">
