@@ -58,7 +58,6 @@ test('homepage motion is CSS-based, responsive and disabled for reduced-motion u
   assert.ok(styles.includes('.solmint-3d-coin'));
   assert.ok(styles.includes('.solmint-footer__badges'));
 });
-") === false, 'Ticker must never fabricate a price string.');
 });
 
 test('home hero leads with a clear payment proposition and customer-facing payment UI', () => {
