@@ -60,7 +60,9 @@ test('homepage motion is CSS-based, responsive and disabled for reduced-motion u
 });
 
 test('homepage keeps a minimal payment visual with spherical assets and no duplicated hero strips', () => {
-  assert.ok(hero.includes('solmint-3d-payment-card__core'));
+  assert.ok(hero.includes('solmint-3d-payment-card__chip'));
+  assert.ok(hero.includes('solmint-3d-payment-card__contactless'));
+  assert.ok(hero.includes('SOLANA NETWORK'));
   assert.ok(hero.includes('solmint-3d-coin--'));
   assert.doesNotMatch(hero, /solmint-home-eyebrow|solmint-home-asset|solmint-home-signal|solmint-3d-float|solmint-3d-scene__caption|solmint-3d-payment-asset/);
   assert.ok(styles.includes('.solmint-3d-coin::before'));

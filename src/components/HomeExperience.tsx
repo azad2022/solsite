@@ -87,16 +87,34 @@ const HeroVisual: React.FC = () => (
       </div>
     ))}
 
-    <div className="solmint-3d-payment-card" dir="rtl">
+    <div className="solmint-3d-payment-card" dir="ltr">
+      <div className="solmint-3d-payment-card__holo" aria-hidden="true" />
       <div className="solmint-3d-payment-card__top">
-        <span className="solmint-3d-payment-card__logo"><CreditCard className="h-5 w-5" aria-hidden="true" /></span>
-        <p className="text-sm font-black tracking-wide text-white" dir="ltr">Solmint Pay</p>
+        <div className="solmint-3d-payment-card__brand">
+          <span className="solmint-3d-payment-card__brand-mark" aria-hidden="true"><i /><i /><i /></span>
+          <span className="solmint-3d-payment-card__brand-copy">
+            <strong>Solmint Pay</strong>
+            <small>CRYPTO PAYMENT NETWORK</small>
+          </span>
+        </div>
+        <span className="solmint-3d-payment-card__type">DIGITAL PAYMENT</span>
       </div>
-      <div className="solmint-3d-payment-card__body">
-        <div className="solmint-3d-payment-card__core" aria-hidden="true">
-          <span />
-          <span />
-          <span />
+      <div className="solmint-3d-payment-card__chip-row">
+        <span className="solmint-3d-payment-card__chip" aria-hidden="true"><i /><i /><i /><i /></span>
+        <svg className="solmint-3d-payment-card__contactless" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M8 11.5c3.1 2.6 3.1 6.4 0 9M14 7c6.1 5 6.1 13 0 18M20 3c9 7.4 9 18.6 0 26" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+        </svg>
+      </div>
+      <div className="solmint-3d-payment-card__number" aria-hidden="true">
+        <span>••••</span><span>••••</span><span>••••</span><span>••••</span>
+      </div>
+      <div className="solmint-3d-payment-card__bottom">
+        <div className="solmint-3d-payment-card__network">
+          <small>PAYMENT RAIL</small>
+          <strong>SOLANA NETWORK</strong>
+        </div>
+        <div className="solmint-3d-payment-card__assets" aria-label="دارایی‌های پشتیبانی‌شده">
+          <span>SOL</span><span>USDC</span><span>USDT</span>
         </div>
       </div>
     </div>
