@@ -3,12 +3,25 @@ import { Activity, ArrowUpLeft } from 'lucide-react';
 import { fetchMemeTickerFeed, type MemeTickerFeed, type MemeTickerItem } from '../utils/memeTickerService';
 
 const CACHE_KEY = 'solmint_market_ticker_feed_v1';
-const EMPTY_FEED: MemeTickerFeed = {
+const FALLBACK_SYMBOLS = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP', 'DOGE', 'ADA', 'AVAX', 'LINK', 'DOT', 'LTC', 'USDC', 'USDT'];
+const FALLBACK_FEED: MemeTickerFeed = {
   enabled: true,
-  provider: 'public-market-feed',
+  provider: 'pending-live-market-data',
   refreshSeconds: 30,
   speedSeconds: 90,
-  items: [],
+  items: FALLBACK_SYMBOLS.map((symbol, order) => ({
+    id: 'fallback-' + symbol,
+    source: 'binance',
+    pair: symbol + 'USDT',
+    mint: '',
+    symbol,
+    name: symbol,
+    logoUrl: LOCAL_LOGOS[symbol] || '',
+    enabled: true,
+    order,
+    priceUsd: null,
+    change24h: null,
+  })),
 };
 
 const LOCAL_LOGOS: Record<string, string> = {
@@ -37,10 +50,11 @@ function normalizeFeed(feed: MemeTickerFeed): MemeTickerFeed {
     unique.set(symbol, { ...raw, symbol, logoUrl: LOCAL_LOGOS[symbol] });
   }
 
+  const liveItems = [...unique.values()].sort((a, b) => a.order - b.order);
   return {
     ...feed,
     enabled: true,
-    items: [...unique.values()].sort((a, b) => a.order - b.order),
+    items: liveItems.length ? liveItems : FALLBACK_FEED.items,
   };
 }
 
@@ -114,7 +128,7 @@ const MarketItem: React.FC<{ item: MemeTickerItem }> = ({ item }) => {
 
 export const MarketTicker: React.FC = () => {
   const [feed, setFeed] = useState<MemeTickerFeed>(() => (
-    typeof window === 'undefined' ? EMPTY_FEED : readCache() || EMPTY_FEED
+    typeof window === 'undefined' ? FALLBACK_FEED : readCache() || FALLBACK_FEED
   ));
 
   useEffect(() => {
