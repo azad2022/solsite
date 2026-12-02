@@ -72,7 +72,7 @@ const goToPayPage = (event: React.MouseEvent<HTMLAnchorElement>, onNavigate: (pa
 };
 
 const paymentAssets = [
-  { symbol: 'SOL', logo: '/assets/crypto/solana-color-v2.svg' },
+  { symbol: 'SOL', logo: '/assets/crypto/solana-color-v3.svg' },
   { symbol: 'USDC', logo: '/assets/crypto/usdc.svg' },
   { symbol: 'USDT', logo: '/assets/crypto/usdt.svg' },
 ];
