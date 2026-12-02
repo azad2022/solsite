@@ -130,9 +130,6 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
 }) => (
   <div className="solmint-home-experience" dir="rtl">
     <section className="solmint-home-hero relative isolate overflow-hidden" aria-labelledby="solmint-home-title">
-      <div className="solmint-home-hero__mesh" aria-hidden="true" />
-      <div className="solmint-home-hero__glow solmint-home-hero__glow--green" aria-hidden="true" />
-      <div className="solmint-home-hero__glow solmint-home-hero__glow--violet" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-5 pt-7 sm:px-6 sm:pb-8 sm:pt-10 lg:grid-cols-[1fr_1.04fr] lg:gap-10 lg:px-8 lg:pb-5 lg:pt-10">
         <div className="relative z-10 max-w-2xl text-right order-3 lg:order-1">
           <h1 id="solmint-home-title" className="solmint-home-title mt-2">

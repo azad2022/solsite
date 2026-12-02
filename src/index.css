@@ -240,46 +240,17 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 .solmint-home-experience {
   position: relative;
   overflow: clip;
-  background: #070b11;
+  background: transparent;
   color: #f8fafc;
 }
 .solmint-home-hero {
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 68% 42%, rgba(20, 241, 149, .075), transparent 34%),
-    radial-gradient(ellipse at 12% 78%, rgba(153, 69, 255, .09), transparent 32%),
-    linear-gradient(180deg, #080d14 0%, #080b12 78%, #070b11 100%);
+  background: transparent;
 }
-.solmint-home-hero__mesh {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: .31;
-  background-image:
-    linear-gradient(rgba(148, 163, 184, .075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, .075) 1px, transparent 1px);
-  background-size: 58px 58px;
-  mask-image: radial-gradient(ellipse at 57% 42%, #000 8%, transparent 76%);
-}
-.solmint-home-hero__glow {
-  position: absolute;
-  z-index: -1;
-  width: 30rem;
-  height: 30rem;
-  border-radius: 9999px;
-  filter: blur(100px);
-  pointer-events: none;
-}
-.solmint-home-hero__glow--green {
-  top: 4rem;
-  left: -12rem;
-  background: rgba(20, 241, 149, .10);
-}
-.solmint-home-hero__glow--violet {
-  right: -14rem;
-  bottom: -8rem;
-  background: rgba(153, 69, 255, .14);
-}
+
+
+
+
 .solmint-home-eyebrow,
 .solmint-home-kicker {
   display: inline-flex;
