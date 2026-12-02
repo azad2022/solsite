@@ -1662,3 +1662,130 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     transition: none !important;
   }
 }
+
+
+/* Focused mobile fix: keep the marked Solmint Pay card details and floating assets
+   inside a predictable safe area, without changing the desktop composition. */
+@media (max-width: 767px) {
+  .solmint-3d-scene {
+    width: calc(100% - 1.25rem);
+    height: clamp(470px, 122vw, 500px);
+    max-width: 500px;
+    margin-inline: auto;
+  }
+
+  .solmint-3d-payment-card {
+    width: min(84%, 390px);
+    transform: translate(-50%, -50%) rotateX(7deg) rotateY(-7deg) rotateZ(-1.25deg) translateZ(58px);
+  }
+
+  .solmint-3d-payment-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .55rem .7rem;
+    padding: .85rem 1rem;
+  }
+
+  .solmint-3d-payment-card__top > div:first-child {
+    flex: 1 1 9.5rem;
+    min-width: 0;
+  }
+
+  .solmint-3d-payment-card__top > div:first-child > div {
+    min-width: 0;
+  }
+
+  .solmint-3d-payment-card__logo {
+    width: 2.45rem;
+    height: 2.45rem;
+    flex: 0 0 auto;
+  }
+
+  .solmint-3d-payment-card__top > div:first-child p:first-child {
+    white-space: nowrap;
+    font-size: .82rem;
+    letter-spacing: -.025em;
+  }
+
+  .solmint-3d-payment-card__top > div:first-child p:nth-child(2) {
+    white-space: nowrap;
+    font-size: .62rem;
+  }
+
+  .solmint-3d-payment-card__badge {
+    flex: 0 0 auto;
+    max-width: 100%;
+    padding: .36rem .68rem;
+    white-space: nowrap;
+    font-size: .57rem;
+  }
+
+  .solmint-3d-coin--sol {
+    top: 7%;
+    left: 5%;
+  }
+
+  .solmint-3d-coin--usdc {
+    top: 15%;
+    right: 5%;
+  }
+
+  .solmint-3d-coin--usdt {
+    right: 5%;
+    bottom: 6%;
+  }
+
+  .solmint-3d-float--api {
+    top: 0;
+    right: 3%;
+    max-width: 58%;
+  }
+
+  .solmint-3d-float--network {
+    bottom: 0;
+    left: 3%;
+    max-width: 58%;
+  }
+}
+
+@media (max-width: 420px) {
+  .solmint-3d-scene {
+    width: calc(100% - .75rem);
+    height: 490px;
+  }
+
+  .solmint-3d-payment-card {
+    width: 86%;
+  }
+
+  .solmint-3d-payment-card__top {
+    gap: .5rem;
+    padding: .8rem .85rem;
+  }
+
+  .solmint-3d-payment-card__top > div:first-child {
+    flex-basis: 8.8rem;
+  }
+
+  .solmint-3d-payment-card__badge {
+    font-size: .54rem;
+    padding-inline: .55rem;
+  }
+
+  .solmint-3d-coin--usdc {
+    top: 16%;
+    right: 4%;
+  }
+
+  .solmint-3d-float--api {
+    right: 2%;
+    max-width: 61%;
+  }
+
+  .solmint-3d-float--network {
+    left: 2%;
+    max-width: 61%;
+  }
+}
