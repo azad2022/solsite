@@ -40,8 +40,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate, openAdm
 
   return (
     <header className={`solmint-site-header relative z-40 w-full border-b border-white/[0.06] ${currentPath === '/' ? 'solmint-site-header--home' : 'bg-[#08080f]/95'}`} dir="rtl">
-      <div className="mx-auto max-w-7xl px-3 py-2 sm:px-5 lg:px-8">
-        <div className="flex min-h-[68px] items-center justify-between gap-3">
+      <div className="mx-auto max-w-7xl px-3 py-1.5 sm:px-5 lg:px-8">
+        <div className="flex min-h-[60px] items-center justify-between gap-3">
           <a href="/" onClick={event => { if (!event.ctrlKey && !event.metaKey && event.button === 0) { event.preventDefault(); handleNav('/'); } }} aria-label="صفحه اصلی سولمینت" className="group flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14F195]">
             <span className="relative flex h-11 w-11 shrink-0 items-center justify-center">
               <img src="/assets/solmint-mascot-solana-coin.webp?v=2" alt="لوگوی سولمینت" width="60" height="60" decoding="async" className="absolute left-1/2 top-1/2 h-[60px] w-[60px] -translate-x-1/2 -translate-y-[54%] object-contain transition-transform group-hover:scale-105" />
