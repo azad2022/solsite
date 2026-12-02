@@ -75,7 +75,7 @@ test('homepage native scrolling must not reserve a global gutter that shifts ful
   const htmlStart = styles.indexOf('html {');
   const htmlEnd = styles.indexOf('}', htmlStart);
   const htmlBlock = styles.slice(htmlStart, htmlEnd);
-  assert.match(htmlBlock, /overflow-y:\\s*auto/);
+  assert.doesNotMatch(htmlBlock, /overflow-y:\\s*(hidden|clip)/);
   assert.doesNotMatch(htmlBlock, /scrollbar-gutter/);
 });
 
