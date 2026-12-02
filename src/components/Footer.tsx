@@ -142,7 +142,7 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
             <div className="mt-5 grid max-w-[330px] grid-cols-3 gap-2" aria-label="دارایی‌های پرداخت روی سولانا">
               {[
-                { symbol: 'SOL', logo: '/assets/crypto/solana-color-v2.svg' },
+                { symbol: 'SOL', logo: '/assets/crypto/solana-color-v3.svg' },
                 { symbol: 'USDC', logo: '/assets/crypto/usdc.svg' },
                 { symbol: 'USDT', logo: '/assets/crypto/usdt.svg' },
               ].map(asset => (
