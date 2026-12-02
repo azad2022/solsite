@@ -45,7 +45,7 @@ test('home hero leads with a clear payment proposition and customer-facing payme
 });
 
 test('homepage motion is CSS-based, responsive and disabled for reduced-motion users', () => {
-  for (const token of ['sm:grid-cols', 'lg:grid-cols', 'min-w-0', 'overflow-hidden']) {
+  for (const token of ['sm:flex-row', 'lg:grid-cols', 'min-w-0', 'overflow-hidden']) {
     assert.ok(hero.includes(token), 'Missing responsive layout constraint: ' + token);
   }
   assert.ok(styles.includes('@keyframes solmintPaymentCardFloat'));
