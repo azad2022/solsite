@@ -71,7 +71,7 @@ test('homepage keeps a minimal payment visual with spherical assets and no dupli
 
 test('document scrolling stays native and does not use a fixed-height content-visibility placeholder', () => {
   assert.ok(styles.includes('overflow-x: clip;'));
-  assert.doesNotMatch(styles, /content-visibility:\\s*auto/);
-  assert.doesNotMatch(styles, /main\\.flex-1\\.relative\\.z-10\\s*>\\s*\\*/);
+  assert.doesNotMatch(styles, /content-visibility:\s*auto/);
+  assert.doesNotMatch(styles, /main\.flex-1\.relative\.z-10\s*>\s*\*/);
   assert.ok(styles.includes('.solmint-market-viewport'));
 });
