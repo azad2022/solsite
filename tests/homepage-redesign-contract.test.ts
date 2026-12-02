@@ -12,7 +12,7 @@ const styles = read('src/index.css');
 
 test('live market ticker is centered in the homepage and removed from the global header', () => {
   assert.ok(hero.includes("import { MarketTicker } from './MarketTicker';"));
-  assert.equal((hero.match(/<MarketTicker\\s*\\/>/g) || []).length, 1);
+  assert.equal(hero.split('<MarketTicker />').length - 1, 1);
   assert.equal(header.includes('MarketTicker'), false, 'The global header must stay focused on navigation.');
   assert.equal(app.includes('<MarketTicker />'), false, 'The ticker must be mounted only inside the homepage.');
   assert.equal(app.includes('<MemeTicker />'), false, 'Legacy no-op ticker must not be mounted.');
@@ -35,7 +35,7 @@ test('market ticker uses the public Supabase feed, authentic coin logos and neve
 });
 
 test('home hero leads with a clear payment proposition and customer-facing payment UI', () => {
-  assert.equal((hero.match(/<h1\\b/g) || []).length, 1);
+  assert.equal(hero.split('<h1').length - 1, 1);
   assert.ok(hero.includes('درگاه پرداخت رمزارزی'));
   assert.ok(hero.includes('برای کسب‌وکار شما'));
   assert.ok(hero.includes('Solmint Pay'));
