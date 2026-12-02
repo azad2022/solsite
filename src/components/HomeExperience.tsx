@@ -8,7 +8,6 @@ import {
   CreditCard,
   FileText,
   Link2,
-  ShieldCheck,
   Webhook,
 } from 'lucide-react';
 import type { Article } from '../types';
