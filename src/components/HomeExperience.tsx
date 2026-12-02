@@ -116,7 +116,7 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
       <div className="solmint-home-hero__glow solmint-home-hero__glow--green" aria-hidden="true" />
       <div className="solmint-home-hero__glow solmint-home-hero__glow--violet" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-5 pt-7 sm:px-6 sm:pb-8 sm:pt-10 lg:grid-cols-[1fr_1.04fr] lg:gap-10 lg:px-8 lg:pb-5 lg:pt-10">
-        <div className="relative z-10 max-w-2xl text-right order-2 lg:order-1">
+        <div className="relative z-10 max-w-2xl text-right order-3 lg:order-1">
           <h1 id="solmint-home-title" className="solmint-home-title mt-2">
             درگاه پرداخت رمزارزی
             <span>برای کسب‌وکار شما</span>
@@ -139,10 +139,11 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
         <div className="relative order-1 lg:order-2">
           <HeroVisual />
         </div>
+        <div className="solmint-home-market-row order-2 min-w-0 w-full lg:order-3 lg:col-span-2">
+          <MarketTicker />
+        </div>
       </div>
     </section>
-
-    <MarketTicker />
 
     <section id="solmint-capabilities" className="solmint-home-section relative" aria-labelledby="solmint-capabilities-title">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
