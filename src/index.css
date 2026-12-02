@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    min-height: 100%;
+    overflow-x: clip;
+  }
   body {
+    min-height: 100%;
     background-color: #05050a;
     color: #f1f5f9;
     font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
-    overflow-x: hidden;
   }
 }
 
@@ -14,18 +18,10 @@
    contrast to a WCAG-friendly neutral without changing layout or typography. */
 .text-slate-500 { color: #94a3b8 !important; }
 
-/* Defer off-screen rendering without letting below-the-fold sections collapse.
-   This reduces work during the initial viewport and prevents the footer/main
-   from jumping when lazy chunks finish loading. */
-main.flex-1.relative.z-10 > * {
-  content-visibility: auto;
-  contain-intrinsic-size: 600px;
-}
-
-/* Keep the footer in normal layout flow. It contains a marquee and external
-   badge assets; deferring the entire footer with content-visibility can replace
-   its real height with the intrinsic placeholder and then expand when it is
-   revealed, producing a measurable CLS. */
+/* Keep the document as one stable vertical scroll surface.
+   Off-screen sections are already code-split with React.lazy; do not apply
+   content-visibility to the page root because its placeholder height can jump
+   as a long homepage enters and leaves the viewport. */
 
 /* Custom Ultra-Clean Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -294,21 +290,6 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   font-weight: 850;
   letter-spacing: .01em;
 }
-.solmint-home-eyebrow {
-  min-height: 2.45rem;
-  padding: .55rem .9rem;
-  border: 1px solid rgba(20, 241, 149, .19);
-  border-radius: 999px;
-  background: rgba(20, 241, 149, .055);
-  box-shadow: inset 0 1px rgba(255,255,255,.035);
-}
-.solmint-home-eyebrow__dot {
-  width: .45rem;
-  height: .45rem;
-  border-radius: 50%;
-  background: #14f195;
-  box-shadow: 0 0 0 5px rgba(20,241,149,.09), 0 0 20px rgba(20,241,149,.48);
-}
 .solmint-home-title {
   max-width: 46rem;
   color: #f8fafc;
@@ -360,60 +341,10 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   border-color: rgba(20,241,149,.38);
   background: rgba(20,241,149,.055);
 }
-.solmint-home-asset {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .4rem .65rem;
-  border: 1px solid rgba(255,255,255,.095);
-  border-radius: .65rem;
-  background: rgba(255,255,255,.035);
-  color: #e2e8f0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: .65rem;
-  font-weight: 850;
-}
-.solmint-home-signal {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: .8rem;
-  padding: .9rem 1rem;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 1rem;
-  background: linear-gradient(145deg, rgba(20,30,44,.75), rgba(11,17,27,.56));
-  box-shadow: inset 0 1px rgba(255,255,255,.035);
-}
-.solmint-home-signal__icon {
-  display: grid;
-  width: 2.4rem;
-  height: 2.4rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(20,241,149,.17);
-  border-radius: .75rem;
-  background: rgba(20,241,149,.065);
-  color: #14f195;
-}
-.solmint-home-signal b,
-.solmint-home-signal small {
-  display: block;
-}
-.solmint-home-signal b {
-  color: #f8fafc;
-  font-size: .7rem;
-  font-weight: 900;
-}
-.solmint-home-signal small {
-  margin-top: .2rem;
-  color: #94a3b8;
-  font-size: .58rem;
-  line-height: 1.7;
-}
 
 /* 3D scene: all depth is CSS geometry and transforms, not a heavy WebGL canvas. */
 .solmint-3d-scene {
-  height: clamp(410px, 42vw, 565px);
+  height: clamp(390px, 37vw, 520px);
   isolation: isolate;
   perspective: 1250px;
   perspective-origin: 50% 46%;
@@ -573,8 +504,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   background: linear-gradient(90deg, transparent, rgba(20,241,149,.9), transparent);
   content: "";
 }
-.solmint-3d-payment-card__top,
-.solmint-3d-payment-card__bottom {
+.solmint-3d-payment-card__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -594,80 +524,8 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   background: rgba(20,241,149,.1);
   color: #4df5ab;
 }
-.solmint-3d-payment-card__badge {
-  padding: .4rem .65rem;
-  border: 1px solid rgba(153,69,255,.22);
-  border-radius: 999px;
-  background: rgba(153,69,255,.08);
-  color: #d7baff;
-  font-size: .58rem;
-  font-weight: 800;
-}
 .solmint-3d-payment-card__body {
   padding: 1.2rem;
-}
-.solmint-3d-payment-card__bottom {
-  border-top: 1px solid rgba(255,255,255,.07);
-  background: rgba(0,0,0,.16);
-}
-.solmint-3d-float {
-  position: absolute;
-  z-index: 7;
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  padding: .7rem .85rem;
-  border: 1px solid rgba(255,255,255,.14);
-  border-radius: 1rem;
-  background: rgba(11,20,31,.94);
-  box-shadow: 0 18px 42px rgba(0,0,0,.36), inset 0 1px rgba(255,255,255,.08);
-  transform-style: preserve-3d;
-  backdrop-filter: blur(12px);
-}
-.solmint-3d-float__icon {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border-radius: .65rem;
-  background: rgba(20,241,149,.09);
-  color: #61f5b5;
-}
-.solmint-3d-float b,
-.solmint-3d-float small {
-  display: block;
-  white-space: nowrap;
-}
-.solmint-3d-float b {
-  color: #f8fafc;
-  font-size: .62rem;
-}
-.solmint-3d-float small {
-  margin-top: .15rem;
-  color: #94a3b8;
-  font-size: .55rem;
-}
-.solmint-3d-float--api {
-  top: 16%;
-  right: -1%;
-  animation: solmintTokenFloat 7.5s ease-in-out -1s infinite;
-  transform: translateZ(150px);
-}
-.solmint-3d-float--network {
-  bottom: 13%;
-  left: -1%;
-  border-color: rgba(20,241,149,.2);
-  animation: solmintTokenFloat 8s ease-in-out -3s infinite;
-  transform: translateZ(155px);
-}
-.solmint-3d-scene__caption {
-  position: absolute;
-  right: 4%;
-  bottom: 2%;
-  color: rgba(148,163,184,.45);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: .55rem;
-  letter-spacing: .18em;
 }
 
 /* Alternating section rhythm, larger typography and fewer generic card grids. */
@@ -986,7 +844,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   to { opacity: 1; scale: 1.08; }
 }
 @media (max-width: 1023px) {
-  .solmint-3d-scene { height: 470px; max-width: 610px; }
+  .solmint-3d-scene { height: 420px; max-width: 610px; }
   .solmint-home-section-heading { align-items: start; flex-direction: column; gap: .75rem; }
 }
 @media (max-width: 767px) {
@@ -994,20 +852,14 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   .solmint-3d-scene { height: 390px; max-width: 520px; }
   .solmint-3d-payment-card { width: 78%; border-radius: 1.2rem; }
   .solmint-3d-payment-card__top,
-  .solmint-3d-payment-card__bottom { padding: .8rem .85rem; }
   .solmint-3d-payment-card__body { padding: .9rem; }
+  .solmint-3d-payment-card__core { height: 6rem; }
   .solmint-3d-payment-card__body .text-4xl { font-size: 2rem; }
   .solmint-3d-token { min-width: 3.55rem; min-height: 3.55rem; border-radius: 1rem; }
   .solmint-3d-token__mark { width: 1.6rem; height: 1.6rem; font-size: 1.1rem; }
   .solmint-3d-token--sol { top: 9%; left: 3%; }
   .solmint-3d-token--usdc { top: 15%; right: 1%; }
   .solmint-3d-token--usdt { right: 5%; bottom: 8%; }
-  .solmint-3d-float--api { top: 4%; right: 0; }
-  .solmint-3d-float--network { bottom: 4%; left: 0; }
-  .solmint-home-signal { padding: .75rem .65rem; gap: .55rem; }
-  .solmint-home-signal__icon { width: 2rem; height: 2rem; }
-  .solmint-home-signal b { font-size: .62rem; }
-  .solmint-home-signal small { font-size: .52rem; }
   .solmint-home-steps { grid-template-columns: 1fr; gap: .65rem; }
   .solmint-home-step { display: flex; min-height: 0; align-items: flex-start; gap: 1rem; padding: 1rem; }
   .solmint-home-step h3 { margin-top: .1rem; }
@@ -1017,19 +869,13 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 }
 @media (max-width: 390px) {
   .solmint-3d-scene { height: 355px; }
-  .solmint-3d-float { padding: .5rem .55rem; }
-  .solmint-3d-float__icon { width: 1.7rem; height: 1.7rem; }
-  .solmint-3d-float b { font-size: .55rem; }
-  .solmint-3d-float small { font-size: .49rem; }
-  .solmint-home-signal { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   .solmint-3d-scene__aura,
   .solmint-3d-orbit--outer,
   .solmint-3d-orbit--inner,
-  .solmint-3d-token,
   .solmint-3d-payment-card,
-  .solmint-3d-float {
+  .solmint-3d-coin {
     animation: none !important;
   }
   .solmint-home-primary-cta,
@@ -1067,13 +913,6 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
-.solmint-home-eyebrow {
-  min-height: 2.65rem;
-  padding-inline: 1rem;
-  border-color: rgba(20,241,149,.27);
-  background: linear-gradient(110deg, rgba(20,241,149,.09), rgba(20,241,149,.025));
-  box-shadow: 0 10px 32px -24px rgba(20,241,149,.65), inset 0 1px rgba(255,255,255,.06);
-}
 .solmint-home-primary-cta,
 .solmint-home-secondary-cta {
   min-height: 3.35rem;
@@ -1081,24 +920,10 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   border-radius: 1rem;
   font-size: .82rem;
 }
-.solmint-home-signal {
-  min-height: 4.5rem;
-  padding: .85rem 1.1rem;
-  border-color: rgba(148,163,184,.13);
-  border-radius: 1.1rem;
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(20,241,149,.045), transparent 65%),
-    linear-gradient(145deg, rgba(17,29,43,.86), rgba(8,14,23,.76));
-  transition: transform .28s ease, border-color .28s ease, background .28s ease;
-}
-.solmint-home-signal:hover {
-  transform: translateY(-3px);
-  border-color: rgba(20,241,149,.23);
-}
 
 /* 3D scene proportions and layered physical depth. */
 .solmint-3d-scene {
-  height: clamp(470px, 42vw, 590px);
+  height: clamp(390px, 37vw, 520px);
   max-width: 710px;
   perspective: 1450px;
   perspective-origin: 50% 46%;
@@ -1143,54 +968,6 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   height: 49%;
   transform: translate(-50%,-50%) rotateX(70deg) rotateZ(43deg) translateZ(42px);
 }
-.solmint-3d-coin {
-  position: absolute;
-  z-index: 6;
-  display: flex;
-  width: 5.2rem;
-  height: 5.8rem;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .28rem;
-  border: 1px solid rgba(255,255,255,.19);
-  border-radius: 1.35rem;
-  background: linear-gradient(145deg, rgba(27,42,58,.97), rgba(7,14,23,.98));
-  box-shadow: 0 24px 48px rgba(0,0,0,.4), inset 0 1px rgba(255,255,255,.17), inset 0 -12px 25px rgba(0,0,0,.18);
-  transform-style: preserve-3d;
-  backdrop-filter: blur(8px);
-}
-.solmint-3d-coin img {
-  width: 2.45rem;
-  height: 2.45rem;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 12px rgba(0,0,0,.28));
-}
-.solmint-3d-coin span {
-  color: #e8f0f7;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: .62rem;
-  font-weight: 900;
-  letter-spacing: .04em;
-}
-.solmint-3d-coin--sol {
-  top: 9%;
-  left: 9%;
-  transform: translateZ(145px) rotateY(-16deg) rotateX(7deg);
-  animation: solmintTokenFloat 7.3s ease-in-out infinite;
-}
-.solmint-3d-coin--usdc {
-  top: 16%;
-  right: 4%;
-  transform: translateZ(155px) rotateY(15deg) rotateX(-7deg);
-  animation: solmintTokenFloat 8.7s ease-in-out -2.2s infinite;
-}
-.solmint-3d-coin--usdt {
-  right: 8%;
-  bottom: 8%;
-  transform: translateZ(140px) rotateY(12deg) rotateX(8deg);
-  animation: solmintTokenFloat 7.7s ease-in-out -4s infinite;
-}
 .solmint-3d-payment-card {
   width: min(79%, 470px);
   border-color: rgba(167,243,208,.32);
@@ -1207,144 +984,35 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   border-color: rgba(20,241,149,.2);
   background: linear-gradient(135deg, rgba(20,241,149,.13), rgba(153,69,255,.11));
 }
-.solmint-3d-payment-card__top,
-.solmint-3d-payment-card__bottom {
+.solmint-3d-payment-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
   padding: 1.1rem 1.3rem;
 }
 .solmint-3d-payment-card__logo {
+  display: grid;
   width: 2.8rem;
   height: 2.8rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(20,241,149,.2);
   border-radius: 1rem;
+  background: rgba(20,241,149,.1);
+  color: #4df5ab;
   box-shadow: 0 8px 26px -16px rgba(20,241,149,.85);
-}
-.solmint-3d-payment-card__badge {
-  border-color: rgba(20,241,149,.24);
-  background: rgba(20,241,149,.075);
-  color: #a5f5d0;
-  font-size: .62rem;
 }
 .solmint-3d-payment-card__body {
   padding: 1.35rem;
 }
-.solmint-3d-payment-assets {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: .6rem;
-}
-.solmint-3d-payment-asset {
-  display: flex;
-  min-width: 0;
-  min-height: 4.5rem;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  border: 1px solid rgba(255,255,255,.105);
-  border-radius: 1rem;
-  background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(0,0,0,.12));
-  box-shadow: inset 0 1px rgba(255,255,255,.05);
-}
-.solmint-3d-payment-asset img {
-  width: 1.8rem;
-  height: 1.8rem;
-  flex: 0 0 auto;
-  object-fit: contain;
-}
-.solmint-3d-payment-asset b {
-  color: #f1f5f9;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: .68rem;
-  font-weight: 900;
-}
-.solmint-3d-payment-card__bottom {
-  border-top-color: rgba(255,255,255,.09);
-}
-.solmint-3d-float {
-  padding: .8rem 1rem;
-  border-color: rgba(255,255,255,.18);
-  background: linear-gradient(145deg, rgba(13,25,38,.96), rgba(6,13,22,.95));
-  box-shadow: 0 22px 50px rgba(0,0,0,.44), inset 0 1px rgba(255,255,255,.09);
-}
-.solmint-3d-float--api {
-  top: 13%;
-  right: -1%;
-  transform: translateZ(190px);
-}
-.solmint-3d-float--network {
-  bottom: 10%;
-  left: -1%;
-  transform: translateZ(185px);
-}
-.solmint-3d-scene__caption {
-  right: 3%;
-  bottom: 0;
-  color: rgba(164,184,202,.55);
-  letter-spacing: .22em;
-}
 
 /* Centered market ticker. It is intentionally outside the global header. */
 .solmint-market-wrap {
-  width: min(100% - 2rem, 76rem);
-  margin-top: -1.5rem;
-  margin-bottom: 1.2rem;
-  padding-bottom: 1rem;
-}
-.solmint-market-panel {
   position: relative;
-  overflow: hidden;
-  padding: 1.1rem 1.15rem 1.25rem;
-  border: 1px solid rgba(148,163,184,.15);
-  border-radius: 1.6rem;
-  background:
-    radial-gradient(ellipse at 86% 0%, rgba(20,241,149,.08), transparent 42%),
-    linear-gradient(145deg, rgba(16,26,39,.98), rgba(7,12,20,.985));
-  box-shadow: 0 30px 70px -48px rgba(0,0,0,.95), 0 16px 38px -32px rgba(20,241,149,.38), inset 0 1px rgba(255,255,255,.065);
-}
-.solmint-market-panel__heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: .2rem .25rem 1rem;
-}
-.solmint-market-live {
-  display: grid;
-  width: 2.45rem;
-  height: 2.45rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(20,241,149,.22);
-  border-radius: .85rem;
-  background: rgba(20,241,149,.085);
-  color: #5af5b3;
-  box-shadow: 0 0 24px -14px rgba(20,241,149,.8);
-}
-.solmint-market-panel__eyebrow {
-  color: #6b8190;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: .53rem;
-  font-weight: 900;
-  letter-spacing: .2em;
-}
-.solmint-market-panel__heading h2 {
-  margin-top: .12rem;
-  color: #f8fafc;
-  font-size: .88rem;
-  font-weight: 950;
-}
-.solmint-market-panel__status {
-  display: inline-flex;
-  align-items: center;
-  gap: .5rem;
-  color: #8ea1b2;
-  font-size: .62rem;
-  font-weight: 750;
-}
-.solmint-market-panel__status i {
-  width: .42rem;
-  height: .42rem;
-  border-radius: 50%;
-  background: #14f195;
-  box-shadow: 0 0 0 4px rgba(20,241,149,.08), 0 0 15px rgba(20,241,149,.55);
+  width: min(100% - 2rem, 76rem);
+  margin: -2.35rem auto 1.6rem;
+  padding: 0;
 }
 .solmint-market-viewport {
   position: relative;
@@ -1363,8 +1031,8 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
-.solmint-market-panel:hover .solmint-market-track,
-.solmint-market-panel:focus-within .solmint-market-track {
+.solmint-market-wrap:hover .solmint-market-track,
+.solmint-market-wrap:focus-within .solmint-market-track {
   animation-play-state: paused;
 }
 .solmint-market-set {
@@ -1454,11 +1122,11 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 }
 .solmint-market-fade--start {
   left: 0;
-  background: linear-gradient(90deg, #0b141e, transparent);
+  background: linear-gradient(90deg, #080e15, transparent);
 }
 .solmint-market-fade--end {
   right: 0;
-  background: linear-gradient(270deg, #080f18, transparent);
+  background: linear-gradient(270deg, #080e15, transparent);
 }
 @keyframes solmintMarketMarquee {
   from { transform: translateX(0); }
@@ -1565,17 +1233,17 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 
 /* Mobile: keep the complete 3D object inside the viewport and preserve visual order. */
 @media (max-width: 1023px) {
-  .solmint-3d-scene { height: 455px; max-width: 610px; }
-  .solmint-market-wrap { margin-top: -1rem; }
+  .solmint-3d-scene { height: 420px; max-width: 610px; }
+  .solmint-market-wrap { margin-top: -1.45rem; }
 }
 @media (max-width: 767px) {
   .solmint-home-hero > .relative.mx-auto {
     gap: .1rem;
-    padding-top: 1rem;
-    padding-bottom: 1.25rem;
+    padding-top: .5rem;
+    padding-bottom: .35rem;
   }
   .solmint-3d-scene {
-    height: 460px;
+    height: 410px;
     max-width: 540px;
     margin-top: 1rem;
     margin-bottom: .45rem;
@@ -1586,33 +1254,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     transform: translate(-50%,-50%) rotateX(9deg) rotateY(-11deg) rotateZ(-2deg) translateZ(70px);
   }
   .solmint-3d-payment-card__top,
-  .solmint-3d-payment-card__bottom { padding: .8rem .9rem; }
   .solmint-3d-payment-card__body { padding: .9rem; }
-  .solmint-3d-payment-assets { gap: .35rem; }
-  .solmint-3d-payment-asset {
-    min-height: 3.75rem;
-    flex-direction: column;
-    gap: .2rem;
-    border-radius: .8rem;
-  }
-  .solmint-3d-payment-asset img { width: 1.55rem; height: 1.55rem; }
-  .solmint-3d-payment-asset b { font-size: .58rem; }
-  .solmint-3d-coin {
-    width: 4rem;
-    height: 4.55rem;
-    border-radius: 1rem;
-  }
-  .solmint-3d-coin img { width: 1.9rem; height: 1.9rem; }
-  .solmint-3d-coin span { font-size: .53rem; }
-  .solmint-3d-coin--sol { top: 5%; left: 2%; }
-  .solmint-3d-coin--usdc { top: 8%; right: 0; }
-  .solmint-3d-coin--usdt { right: 3%; bottom: 5%; }
-  .solmint-3d-float--api { top: 0; right: 0; }
-  .solmint-3d-float--network { bottom: 1%; left: 0; }
-  .solmint-3d-float { padding: .55rem .65rem; }
-  .solmint-3d-float__icon { width: 1.7rem; height: 1.7rem; }
-  .solmint-3d-float b { font-size: .55rem; }
-  .solmint-3d-float small { font-size: .49rem; }
   .solmint-home-title {
     margin-top: 1.25rem;
     font-size: clamp(2.25rem, 9.5vw, 3.25rem);
@@ -1620,14 +1262,9 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   }
   .solmint-market-wrap {
     width: min(100% - 1.25rem, 76rem);
-    margin-top: -.25rem;
-    padding-bottom: .6rem;
+    margin-top: -.9rem;
+    margin-bottom: 1.15rem;
   }
-  .solmint-market-panel {
-    padding: .9rem .75rem 1rem;
-    border-radius: 1.2rem;
-  }
-  .solmint-market-panel__heading { padding-inline: .2rem; }
   .solmint-market-item {
     min-width: 9.35rem;
     min-height: 4.1rem;
@@ -1645,10 +1282,8 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   .solmint-footer__brand-copy { max-width: none; }
 }
 @media (max-width: 390px) {
-  .solmint-3d-scene { height: 440px; }
+  .solmint-3d-scene { height: 390px; }
   .solmint-3d-payment-card { width: 74%; }
-  .solmint-3d-float--api { right: -.25rem; }
-  .solmint-3d-float--network { left: -.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .solmint-market-track,
@@ -1656,7 +1291,6 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   .solmint-3d-platform {
     animation: none !important;
   }
-  .solmint-home-signal,
   .solmint-home-step,
   .solmint-market-item {
     transition: none !important;
@@ -1664,12 +1298,11 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 }
 
 
-/* Focused mobile fix: keep the marked Solmint Pay card details and floating assets
-   inside a predictable safe area, without changing the desktop composition. */
+/* Compact mobile 3D composition: retain clear separation without excessive hero height. */
 @media (max-width: 767px) {
   .solmint-3d-scene {
     width: calc(100% - 1.25rem);
-    height: clamp(470px, 122vw, 500px);
+    height: clamp(390px, 100vw, 430px);
     max-width: 500px;
     margin-inline: auto;
   }
@@ -1688,14 +1321,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     padding: .85rem 1rem;
   }
 
-  .solmint-3d-payment-card__top > div:first-child {
-    flex: 1 1 9.5rem;
-    min-width: 0;
-  }
 
-  .solmint-3d-payment-card__top > div:first-child > div {
-    min-width: 0;
-  }
 
   .solmint-3d-payment-card__logo {
     width: 2.45rem;
@@ -1703,57 +1329,19 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     flex: 0 0 auto;
   }
 
-  .solmint-3d-payment-card__top > div:first-child p:first-child {
-    white-space: nowrap;
-    font-size: .82rem;
-    letter-spacing: -.025em;
-  }
 
-  .solmint-3d-payment-card__top > div:first-child p:nth-child(2) {
-    white-space: nowrap;
-    font-size: .62rem;
-  }
 
-  .solmint-3d-payment-card__badge {
-    flex: 0 0 auto;
-    max-width: 100%;
-    padding: .36rem .68rem;
-    white-space: nowrap;
-    font-size: .57rem;
-  }
 
-  .solmint-3d-coin--sol {
-    top: 7%;
-    left: 5%;
-  }
 
-  .solmint-3d-coin--usdc {
-    top: 15%;
-    right: 5%;
-  }
 
-  .solmint-3d-coin--usdt {
-    right: 5%;
-    bottom: 6%;
-  }
 
-  .solmint-3d-float--api {
-    top: 0;
-    right: 3%;
-    max-width: 58%;
-  }
 
-  .solmint-3d-float--network {
-    bottom: 0;
-    left: 3%;
-    max-width: 58%;
-  }
 }
 
 @media (max-width: 420px) {
   .solmint-3d-scene {
     width: calc(100% - .75rem);
-    height: 490px;
+    height: 390px;
   }
 
   .solmint-3d-payment-card {
@@ -1765,65 +1353,201 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     padding: .8rem .85rem;
   }
 
-  .solmint-3d-payment-card__top > div:first-child {
-    flex-basis: 8.8rem;
-  }
 
-  .solmint-3d-payment-card__badge {
-    font-size: .54rem;
-    padding-inline: .55rem;
-  }
 
-  .solmint-3d-coin--usdc {
-    top: 16%;
-    right: 4%;
-  }
 
-  .solmint-3d-float--api {
-    right: 2%;
-    max-width: 61%;
-  }
 
-  .solmint-3d-float--network {
-    left: 2%;
-    max-width: 61%;
-  }
 }
 
 
 /* Final collision spacing based on the 390px Cloudflare Preview render. */
-@media (max-width: 767px) {
-  .solmint-3d-coin--sol {
-    top: 3%;
-  }
 
-  .solmint-3d-float--api {
-    top: 5%;
-  }
 
-  .solmint-3d-float--network {
-    bottom: 10%;
-  }
+
+
+
+
+/* The homepage navigation shares the same deep petrol surface as its 3D payment card. */
+.solmint-site-header--home {
+  border-bottom-color: rgba(167,243,208,.07);
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(20,241,149,.16), transparent 38%),
+    radial-gradient(ellipse at 5% 90%, rgba(153,69,255,.12), transparent 48%),
+    linear-gradient(145deg, rgba(19,35,51,.99), rgba(7,14,24,.99) 70%);
 }
 
+/* SOL, USDC and USDT are rendered as independent floating 3D spheres. */
+.solmint-3d-coin {
+  --coin-accent: 20,241,149;
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  width: 5.65rem;
+  height: 5.65rem;
+  aspect-ratio: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .12rem;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 27% 20%, rgba(255,255,255,.42) 0%, rgba(255,255,255,.15) 9%, transparent 28%),
+    radial-gradient(circle at 70% 78%, rgba(var(--coin-accent),.3), transparent 49%),
+    linear-gradient(145deg, #2c4257 0%, #14283d 48%, #060e1a 100%);
+  box-shadow:
+    0 25px 48px rgba(0,0,0,.42),
+    inset 5px 5px 14px rgba(255,255,255,.1),
+    inset -8px -12px 21px rgba(0,0,0,.62);
+  transform-style: preserve-3d;
+  isolation: isolate;
+  animation: solmintTokenFloat 7.3s ease-in-out infinite;
+}
+.solmint-3d-coin::before {
+  position: absolute;
+  inset: 3px;
+  z-index: 0;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.12), transparent 40%);
+  content: "";
+  pointer-events: none;
+}
+.solmint-3d-coin::after {
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -12px 17px rgba(0,0,0,.25), inset 0 2px 6px rgba(255,255,255,.13);
+  content: "";
+  pointer-events: none;
+}
+.solmint-3d-coin img {
+  position: relative;
+  z-index: 1;
+  width: 2.45rem;
+  height: 2.45rem;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.36));
+}
+.solmint-3d-coin span {
+  position: relative;
+  z-index: 1;
+  padding: .08rem .36rem;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px;
+  background: rgba(3,9,17,.42);
+  color: #f1f5f9;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .55rem;
+  font-weight: 950;
+  letter-spacing: .045em;
+  text-shadow: 0 1px 5px rgba(0,0,0,.6);
+}
+.solmint-3d-coin--sol {
+  --coin-accent: 153,69,255;
+  top: 8%;
+  left: 8%;
+  transform: translateZ(145px) rotateY(-16deg) rotateX(7deg);
+  animation-delay: 0s;
+}
+.solmint-3d-coin--usdc {
+  --coin-accent: 39,117,202;
+  top: 16%;
+  right: 4%;
+  transform: translateZ(155px) rotateY(15deg) rotateX(-7deg);
+  animation-delay: -2.2s;
+}
+.solmint-3d-coin--usdt {
+  --coin-accent: 38,161,123;
+  right: 8%;
+  bottom: 8%;
+  transform: translateZ(140px) rotateY(12deg) rotateX(8deg);
+  animation-delay: -4s;
+}
+.solmint-3d-payment-card__core {
+  position: relative;
+  display: grid;
+  height: 8.25rem;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: center;
+  gap: .7rem;
+  overflow: hidden;
+  padding: 1.2rem;
+  border: 1px solid rgba(167,243,208,.14);
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(20,241,149,.14), transparent 65%),
+    linear-gradient(145deg, rgba(20,241,149,.045), rgba(153,69,255,.055));
+  box-shadow: inset 0 1px rgba(255,255,255,.06);
+}
+.solmint-3d-payment-card__core::before {
+  position: absolute;
+  inset: -35% 12%;
+  border: 1px solid rgba(20,241,149,.13);
+  border-radius: 50%;
+  content: "";
+  transform: rotateX(64deg);
+}
+.solmint-3d-payment-card__core span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: .38rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(153,69,255,.9), rgba(20,241,149,.95));
+  box-shadow: 0 0 20px rgba(20,241,149,.2);
+}
+.solmint-3d-payment-card__core span:nth-child(2) {
+  height: .55rem;
+  background: linear-gradient(90deg, rgba(20,241,149,.45), rgba(20,241,149,.95));
+}
+.solmint-3d-payment-card__core span:nth-child(3) {
+  background: linear-gradient(90deg, rgba(20,241,149,.95), rgba(153,69,255,.5));
+}
+
+@media (max-width: 767px) {
+  .solmint-3d-coin {
+    width: 4.15rem;
+    height: 4.15rem;
+  }
+  .solmint-3d-coin img {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  .solmint-3d-coin span {
+    font-size: .5rem;
+  }
+  .solmint-3d-coin--sol { top: 5%; left: 4%; }
+  .solmint-3d-coin--usdc { top: 16%; right: 3%; }
+  .solmint-3d-coin--usdt { right: 5%; bottom: 7%; }
+}
 @media (max-width: 420px) {
-  .solmint-3d-coin--sol {
-    top: 3%;
+  .solmint-3d-coin {
+    width: 3.85rem;
+    height: 3.85rem;
   }
-
-  .solmint-3d-float--api {
-    top: 5%;
-  }
-
-  .solmint-3d-float--network {
-    bottom: 10%;
+  .solmint-3d-coin img {
+    width: 1.65rem;
+    height: 1.65rem;
   }
 }
 
-@media (max-width: 767px) {
-  .solmint-3d-coin--usdc {
-    right: 0;
-    width: 3.8rem;
-    height: 4.35rem;
+
+/* The live market rail is the next visual after the 3D card on mobile,
+   and spans the content width beneath the two-column desktop hero. */
+.solmint-home-market-row {
+  min-width: 0;
+  width: 100%;
+}
+.solmint-home-market-row .solmint-market-wrap {
+  width: 100%;
+  margin: -1.35rem 0 1.15rem;
+}
+@media (min-width: 1024px) {
+  .solmint-home-market-row .solmint-market-wrap {
+    margin-top: -1.8rem;
+    margin-bottom: .5rem;
   }
 }

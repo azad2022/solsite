@@ -31,7 +31,7 @@ test('rendered Hero keeps a single matching H1', () => {
   const h1Matches = heroSource.match(/<h1\b/gi) ?? [];
   assert.equal(h1Matches.length, 1);
   assert.ok(heroSource.includes('درگاه پرداخت رمزارزی'));
-  assert.ok(heroSource.includes('درگاه دریافت رمزارز'));
+  assert.doesNotMatch(heroSource, /درگاه دریافت رمزارز|پرداخت روی سولانا/);
   assert.ok(heroSource.includes('برای کسب‌وکار شما'));
   assert.ok(heroSource.includes('Solmint Pay'));
 });

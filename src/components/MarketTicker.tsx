@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Activity, ArrowUpLeft } from 'lucide-react';
+import { ArrowUpLeft } from 'lucide-react';
 import { fetchMemeTickerFeed, type MemeTickerFeed, type MemeTickerItem } from '../utils/memeTickerService';
 
 const CACHE_KEY = 'solmint_market_ticker_feed_v1';
@@ -158,39 +158,25 @@ export const MarketTicker: React.FC = () => {
 
   if (!feed.enabled || !items.length) return null;
   const duration = Math.max(70, feed.speedSeconds || 90);
-  const hasLivePrice = items.some(item => typeof item.priceUsd === 'number' && Number.isFinite(item.priceUsd) && item.priceUsd > 0);
 
   return (
     <section className="solmint-market-wrap relative z-20 mx-auto" aria-label="قیمت لحظه‌ای رمزارزها" dir="rtl">
-      <div className="solmint-market-panel">
-        <div className="solmint-market-panel__heading">
-          <div className="flex items-center gap-3">
-            <span className="solmint-market-live" aria-hidden="true"><Activity className="h-4 w-4" /></span>
-            <div>
-              <p className="solmint-market-panel__eyebrow">MARKET OVERVIEW</p>
-              <h2>نبض بازار رمزارزها</h2>
-            </div>
+      <div className="solmint-market-viewport" dir="ltr">
+        <div
+          className={'solmint-market-track ' + (items.length > 2 ? 'is-moving' : '')}
+          style={{ animationDuration: duration + 's' }}
+        >
+          <div className="solmint-market-set">
+            {items.map(item => <MarketItem key={item.id} item={item} />)}
           </div>
-          <span className="solmint-market-panel__status"><i aria-hidden="true" />{hasLivePrice ? 'قیمت‌های به‌روز بازار' : 'در انتظار دادهٔ قیمت'}</span>
-        </div>
-
-        <div className="solmint-market-viewport" dir="ltr">
-          <div
-            className={'solmint-market-track ' + (items.length > 2 ? 'is-moving' : '')}
-            style={{ animationDuration: duration + 's' }}
-          >
-            <div className="solmint-market-set">
-              {items.map(item => <MarketItem key={item.id} item={item} />)}
+          {items.length > 2 && (
+            <div className="solmint-market-set" aria-hidden="true">
+              {items.map(item => <MarketItem key={'copy-' + item.id} item={item} />)}
             </div>
-            {items.length > 2 && (
-              <div className="solmint-market-set" aria-hidden="true">
-                {items.map(item => <MarketItem key={'copy-' + item.id} item={item} />)}
-              </div>
-            )}
-          </div>
-          <span className="solmint-market-fade solmint-market-fade--start" aria-hidden="true" />
-          <span className="solmint-market-fade solmint-market-fade--end" aria-hidden="true" />
+          )}
         </div>
+        <span className="solmint-market-fade solmint-market-fade--start" aria-hidden="true" />
+        <span className="solmint-market-fade solmint-market-fade--end" aria-hidden="true" />
       </div>
     </section>
   );
