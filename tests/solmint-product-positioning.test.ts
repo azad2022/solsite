@@ -39,20 +39,22 @@ test('active read-only token analysis tools remain indexable and in the sitemap'
   }
 });
 
-test('homepage uses the dedicated Solmint Pay experience and mounts the market ticker only in the shared header', () => {
+test('homepage uses the dedicated Solmint Pay experience and centers the live market ticker', () => {
   assert.ok(app.includes("import { HomeExperience } from './components/HomeExperience';"));
   assert.ok(app.includes('<HomeExperience articles={articles}'));
   assert.ok(app.includes("import { SolmintPayLandingPage as SolmintPayLanding } from './components/SolmintPayLandingPage';"));
   assert.equal(app.includes('<HeroSection'), false);
   assert.equal(app.includes('<SolmintPayHome'), false);
-  assert.ok(home.includes('درگاه پرداخت رمزارزی روی شبکه سولانا'));
+  assert.ok(home.includes('درگاه پرداخت رمزارزی'));
+  assert.ok(home.includes('برای کسب‌وکار شما'));
+  assert.ok(home.includes("import { MarketTicker } from './MarketTicker';"));
+  assert.ok(home.includes('<MarketTicker />'));
   assert.ok(home.includes('لینک پرداخت'));
   assert.ok(home.includes('فاکتور'));
   assert.ok(home.includes('API و وب‌هوک'));
   assert.ok(home.includes('Solmint Pay'));
   assert.ok(home.includes("import('./AppFeaturesSection')"));
-  assert.ok(header.includes("import { HeaderMarketTicker } from './HeaderMarketTicker';"));
-  assert.ok(header.includes('<HeaderMarketTicker />'));
+  assert.doesNotMatch(header, /MarketTicker/);
   assert.equal(app.includes('<MemeTicker />'), false);
   assert.equal(app.includes('<RoadmapSection />'), false);
 });

@@ -2,39 +2,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const repoRoot = process.cwd();
-const targets = [
-  path.join(repoRoot, 'src/components/Header.tsx'),
-  path.join(repoRoot, 'src/components/HeaderMarketTicker.tsx'),
-];
+const headerPath = path.join(repoRoot, 'src/components/Header.tsx');
+const tickerPath = path.join(repoRoot, 'src/components/MarketTicker.tsx');
 
-function updateFile(filePath) {
+function updateHeader(filePath) {
   const original = fs.readFileSync(filePath, 'utf8');
-  let next = original;
-
-  next = next.replace(
+  const next = original.replace(
     /<img src="\/assets\/solmint-mascot-solana-coin\.webp\?v=2" alt="" aria-hidden="true"/,
     '<img src="/assets/solmint-mascot-solana-coin.webp?v=2" alt="لوگوی سولمینت"'
   );
 
-  next = next.replace(
-    /<img src=\{logo\} alt="" aria-hidden="true" width=\{22\} height=\{22\}/,
-    '<img src={logo} alt={`${symbol} logo`} width={22} height={22}'
-  );
-
-  if (next !== original) {
-    fs.writeFileSync(filePath, next);
-    return true;
-  }
-  return false;
+  if (next !== original) fs.writeFileSync(filePath, next, 'utf8');
+  return next;
 }
 
-let changed = 0;
-for (const file of targets) {
-  if (updateFile(file)) changed += 1;
-}
-
-const header = fs.readFileSync(targets[0], 'utf8');
-const ticker = fs.readFileSync(targets[1], 'utf8');
+const header = updateHeader(headerPath);
+const ticker = fs.readFileSync(tickerPath, 'utf8');
 
 if (!header.includes('alt="لوگوی سولمینت"')) {
   throw new Error('Header mascot alt attribute was not applied.');
@@ -42,11 +25,15 @@ if (!header.includes('alt="لوگوی سولمینت"')) {
 if (header.includes('solmint-mascot-solana-coin.webp?v=2" alt=""')) {
   throw new Error('Header mascot still has an empty alt attribute.');
 }
-if (!ticker.includes('alt={`${symbol} logo`}')) {
-  throw new Error('Ticker logo alt attribute was not applied.');
+
+// Coin marks are decorative because each ticker card exposes the same currency
+// through its adjacent text symbol. Keep the SVG hidden from assistive technology
+// rather than announcing a redundant "logo" after the currency name.
+if (!ticker.includes('<img src={logo} alt="" aria-hidden="true"')) {
+  throw new Error('Market ticker coin icons must remain decorative beside their text symbols.');
 }
-if (ticker.includes('alt="" aria-hidden="true" width={22}')) {
-  throw new Error('Ticker logos still use empty alt with aria-hidden.');
+if (!ticker.includes('className="solmint-market-item__logo"')) {
+  throw new Error('Market ticker coin icon styling was not found.');
 }
 
-console.log(`✓ Image alt hardening verified (${changed} source file${changed === 1 ? '' : 's'} updated).`);
+console.log('✓ Image alt hardening verified (brand logo named; ticker icons correctly decorative).');

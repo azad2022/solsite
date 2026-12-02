@@ -122,14 +122,14 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#050910] pb-7 pt-14 text-slate-300 sm:pt-16" dir="rtl">
+    <footer className="solmint-footer relative overflow-hidden border-t border-white/[0.08] bg-[#050910] pb-7 pt-14 text-slate-300 sm:pt-16" dir="rtl">
       <div className="pointer-events-none absolute -left-36 top-0 h-80 w-80 rounded-full bg-[#9945FF]/[0.07] blur-[100px]" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-36 bottom-0 h-80 w-80 rounded-full bg-[#14F195]/[0.055] blur-[100px]" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
         {TOOL_KEYWORDS[normalizedPath] && <ToolRelatedArticles articles={articles} pathname={normalizedPath} />}
 
-        <div className="grid gap-10 border-b border-white/[0.08] pb-10 lg:grid-cols-[1.25fr_2fr] lg:gap-16">
-          <div className="max-w-sm">
+        <div className="solmint-footer__main grid gap-10 border-b border-white/[0.08] pb-10 lg:grid-cols-[1.1fr_2fr] lg:gap-16">
+          <div className="solmint-footer__brand max-w-sm">
             <a href="/" onClick={handleSpaLink('/')} className="inline-flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14F195]" aria-label="صفحه اصلی سولمینت">
               <img src="/assets/solmint-mascot-solana-coin.webp?v=2" alt="" width="56" height="56" loading="lazy" decoding="async" className="h-12 w-12 object-contain" />
               <span>
@@ -137,19 +137,27 @@ export const Footer: React.FC<FooterProps> = ({
                 <span className="mt-0.5 block font-mono text-[9px] font-bold uppercase tracking-[.22em] text-[#14F195]" dir="ltr">SOLMINT ECOSYSTEM</span>
               </span>
             </a>
-            <p className="mt-5 text-xs leading-8 text-slate-400">
-              ابزارهای سولانا با تمرکز امروز بر Solmint Pay؛ برای ساخت لینک پرداخت، صدور فاکتور و اتصال فنی جریان پرداخت به کسب‌وکار.
+            <p className="solmint-footer__brand-copy mt-5 text-xs leading-8 text-slate-400">
+              سولمینت، اکوسیستمی از ابزارهای سولانا با تمرکز بر Solmint Pay است؛ راهکار دریافت رمزارز برای کسب‌وکارها از طریق لینک پرداخت، فاکتور و اتصال نرم‌افزاری.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              {['SOL', 'USDC', 'USDT'].map(symbol => <span key={symbol} className="rounded-lg border border-white/[0.09] bg-white/[0.035] px-2.5 py-1.5 font-mono text-[10px] font-extrabold text-slate-300" dir="ltr">{symbol}</span>)}
-              <span className="text-[10px] text-slate-500">روی شبکه سولانا</span>
+            <div className="mt-5 grid max-w-[330px] grid-cols-3 gap-2" aria-label="دارایی‌های پرداخت روی سولانا">
+              {[
+                { symbol: 'SOL', logo: '/assets/crypto/sol.svg' },
+                { symbol: 'USDC', logo: '/assets/crypto/usdc.svg' },
+                { symbol: 'USDT', logo: '/assets/crypto/usdt.svg' },
+              ].map(asset => (
+                <span key={asset.symbol} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/[0.09] bg-white/[0.035] px-2 py-2 font-mono text-[10px] font-extrabold text-slate-200" dir="ltr">
+                  <img src={asset.logo} alt="" width="18" height="18" loading="lazy" decoding="async" />
+                  {asset.symbol}
+                </span>
+              ))}
             </div>
-            <a href="/solmint-pay" onClick={handleSpaLink('/solmint-pay')} className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#14F195]/20 bg-[#14F195]/[0.07] px-4 py-2.5 text-[11px] font-extrabold text-[#9af7ce] transition hover:border-[#14F195]/40 hover:bg-[#14F195]/[0.12]">
+            <a href="/solmint-pay" onClick={handleSpaLink('/solmint-pay')} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#14F195]/25 bg-[#14F195]/[0.075] px-4 py-2.5 text-[11px] font-extrabold text-[#9af7ce] shadow-[0_12px_30px_-22px_rgba(20,241,149,.9)] transition hover:border-[#14F195]/45 hover:bg-[#14F195]/[0.14]">
               آشنایی با Solmint Pay <ArrowUpLeft className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          <nav aria-label="پیوندهای فوتر" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+          <nav aria-label="پیوندهای فوتر" className="solmint-footer__nav grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
             <div className="space-y-3">
               <h2 className="flex items-center gap-2 text-[12px] font-black text-white"><Wallet className="h-4 w-4 text-[#14F195]" />محصولات</h2>
               <ul className="space-y-1.5">
@@ -187,15 +195,15 @@ export const Footer: React.FC<FooterProps> = ({
           </nav>
         </div>
 
-        <section className="grid items-center gap-5 rounded-3xl border border-white/[0.075] bg-white/[0.018] p-4 sm:p-5 lg:grid-cols-[.7fr_1.3fr]" aria-label="نشان‌ها و منابع بیرونی">
+        <section className="solmint-footer__badges grid items-center gap-5 rounded-3xl border border-white/[0.075] bg-white/[0.018] p-4 sm:p-5 lg:grid-cols-[.7fr_1.3fr]" aria-label="نشان‌ها و منابع بیرونی">
           <div>
-            <p className="text-xs font-black text-white">نمایه‌ها و نشان‌های عمومی</p>
-            <p className="mt-2 text-[11px] leading-6 text-slate-500">پیوند به سرویس‌ها و منابع بیرونی مرتبط با وب‌سایت سولمینت.</p>
+            <p className="text-xs font-black text-white">حضور و منابع عمومی سولمینت</p>
+            <p className="mt-2 text-[11px] leading-6 text-slate-500">صفحه‌های عمومی و سرویس‌های بیرونی مرتبط با برند سولمینت.</p>
           </div>
           <div className="min-w-0"><TrustBadges /></div>
         </section>
 
-        <div className="flex flex-col gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="solmint-footer__end flex flex-col gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-center text-[10px] leading-6 text-slate-500 sm:text-right">تمامی حقوق برای برند و پلتفرم سولمینت (solmint.ir) محفوظ است.</p>
           <div className="flex items-center justify-center gap-2 text-[10px] text-slate-400 sm:justify-end" dir="ltr">
             <span className="font-mono font-extrabold tracking-wide text-white">SOLMINT PAY</span>

@@ -17,10 +17,9 @@ test('primary navigation makes Home, payment product and developer entry points 
   assert.ok(header.includes('href="/api-docs/"'), 'API docs must be directly reachable.');
 });
 
-test('future creation tools stay out of primary navigation and the live market ticker is mounted once', () => {
+test('future creation tools and the market ticker stay out of primary navigation', () => {
   assert.doesNotMatch(header, /ساخت توکن|ساخت میم کوین|ساخت NFT/);
-  assert.ok(header.includes("import { HeaderMarketTicker } from './HeaderMarketTicker';"));
-  assert.equal((header.match(/<HeaderMarketTicker\s*\/>/g) || []).length, 1, 'Market ticker must be mounted exactly once in the shared header.');
+  assert.doesNotMatch(header, /HeaderMarketTicker|MarketTicker/);
 });
 
 test('secondary Solana destinations remain available without competing with Pay', () => {
