@@ -1533,3 +1533,21 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     height: 1.65rem;
   }
 }
+
+
+/* The live market rail is the next visual after the 3D card on mobile,
+   and spans the content width beneath the two-column desktop hero. */
+.solmint-home-market-row {
+  min-width: 0;
+  width: 100%;
+}
+.solmint-home-market-row .solmint-market-wrap {
+  width: 100%;
+  margin: -1.35rem 0 1.15rem;
+}
+@media (min-width: 1024px) {
+  .solmint-home-market-row .solmint-market-wrap {
+    margin-top: -1.8rem;
+    margin-bottom: .5rem;
+  }
+}
