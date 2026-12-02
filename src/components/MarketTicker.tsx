@@ -33,7 +33,6 @@ function normalizeFeed(feed: MemeTickerFeed): MemeTickerFeed {
   const unique = new Map<string, MemeTickerItem>();
   for (const raw of feed.items) {
     const symbol = String(raw.symbol || '').trim().toUpperCase();
-    const price = raw.priceUsd;
     if (!raw.enabled || !LOCAL_LOGOS[symbol]) continue;
     unique.set(symbol, { ...raw, symbol, logoUrl: LOCAL_LOGOS[symbol] });
   }
@@ -70,7 +69,7 @@ function writeCache(feed: MemeTickerFeed) {
   }
 }
 
-function formatUsd(value: number) {
+function formatUsd(value: number | null) {
   if (!Number.isFinite(value) || value <= 0) return '—';
   if (value >= 1000) return '$' + value.toLocaleString('en-US', { maximumFractionDigits: 0 });
   if (value >= 1) return '$' + value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
