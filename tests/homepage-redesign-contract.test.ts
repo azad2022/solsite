@@ -18,16 +18,18 @@ test('live market ticker is centered in the homepage and removed from the global
   assert.equal(app.includes('<MemeTicker />'), false, 'Legacy no-op ticker must not be mounted.');
 });
 
-test('market ticker uses the public Supabase feed, authentic coin logos and valid prices only', () => {
+test('market ticker uses the public Supabase feed, authentic coin logos and never invents missing prices', () => {
   assert.ok(ticker.includes('fetchMemeTickerFeed()'));
   assert.ok(tickerService.includes("const FUNCTION_NAME = 'meme-price-ticker';"));
   assert.ok(ticker.includes('solmint_market_ticker_feed_v1'));
-  assert.ok(ticker.includes("typeof price !== 'number'"));
   assert.ok(ticker.includes("!LOCAL_LOGOS[symbol]"));
   assert.ok(ticker.includes("USDC: '/assets/crypto/usdc.svg'"));
   assert.ok(ticker.includes("USDT: '/assets/crypto/usdt.svg'"));
   assert.ok(ticker.includes('aria-label="قیمت لحظه‌ای رمزارزها"'));
   assert.ok(ticker.includes('solmint-market-item__logo'));
+  assert.ok(ticker.includes("if (!Number.isFinite(value) || value <= 0) return '—';"));
+  assert.ok(ticker.includes("hasLivePrice ? 'قیمت‌های به‌روز بازار' : 'در انتظار دادهٔ قیمت'"));
+  assert.ok(ticker.includes("typeof raw.priceUsd !== 'number'") === false, 'Missing price must not suppress a valid asset row.');
 });
 
 test('home hero leads with a clear payment proposition and customer-facing payment UI', () => {
