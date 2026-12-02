@@ -1367,10 +1367,10 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 
 
 
-/* The homepage navigation shares the same deep petrol surface as its 3D payment card. */
+/* Keep the homepage header on the same deep petrol surface as the homepage. */
 .solmint-site-header--home {
   border-bottom-color: rgba(167,243,208,.07);
-  background: transparent;
+  background: #070b11;
 }
 
 /* SOL, USDC and USDT are rendered as independent floating 3D spheres. */
