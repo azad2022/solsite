@@ -1790,6 +1790,10 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   70% { opacity: .9; }
   88%, 100% { transform: translateX(360%) rotate(18deg); opacity: 0; }
 }
+@keyframes solmintBankCardFloatMobile {
+  0%, 100% { transform: translate(-50%,-50%) rotateX(9deg) rotateY(-8deg) rotateZ(-2deg) translate3d(0,0,68px); }
+  50% { transform: translate(-50%,-52%) rotateX(6deg) rotateY(-4deg) rotateZ(-1deg) translate3d(0,0,78px); }
+}
 .solmint-3d-scene:hover .solmint-3d-payment-card {
   filter: brightness(1.06) saturate(1.08);
   box-shadow:
@@ -1804,6 +1808,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     padding: 1.05rem 1.12rem;
     border-radius: 1.15rem;
     transform: translate(-50%,-50%) rotateX(9deg) rotateY(-8deg) rotateZ(-2deg) translateZ(68px);
+    animation-name: solmintBankCardFloatMobile;
   }
   .solmint-3d-payment-card::after { border-radius: calc(1.15rem - 7px); }
   .solmint-3d-payment-card__brand-mark { width: 2.28rem; height: 2.28rem; padding: .5rem; border-radius: .78rem; }

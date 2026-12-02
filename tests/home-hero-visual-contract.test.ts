@@ -30,6 +30,8 @@ test('homepage hero renders a Solmint Pay bank-card composition', () => {
 test('bank-card motion has a reduced-motion fallback and stays within the 3D scene', () => {
   assert.match(css, /@keyframes\s+solmintBankCardFloat/);
   assert.match(css, /@keyframes\s+solmintBankCardSheen/);
+  assert.match(css, /animation-name:\s*solmintBankCardFloatMobile/);
+  assert.match(css, /@keyframes\s+solmintBankCardFloatMobile/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.solmint-3d-payment-card\s*\{\s*animation:\s*none\s*!important;/);
   assert.match(css, /\.solmint-3d-payment-card\s*\{[^}]*aspect-ratio:\s*1\.586\s*\/\s*1/s);
 });
