@@ -140,18 +140,6 @@ export const Footer: React.FC<FooterProps> = ({
             <p className="solmint-footer__brand-copy mt-5 text-xs leading-8 text-slate-400">
               سولمینت، اکوسیستمی از ابزارهای سولانا با تمرکز بر Solmint Pay است؛ راهکار دریافت رمزارز برای کسب‌وکارها از طریق لینک پرداخت، فاکتور و اتصال نرم‌افزاری.
             </p>
-            <div className="mt-5 grid max-w-[330px] grid-cols-3 gap-2" aria-label="دارایی‌های پرداخت روی سولانا">
-              {[
-                { symbol: 'SOL', logo: '/assets/crypto/solana-color-v3.svg' },
-                { symbol: 'USDC', logo: '/assets/crypto/usdc.svg' },
-                { symbol: 'USDT', logo: '/assets/crypto/usdt.svg' },
-              ].map(asset => (
-                <span key={asset.symbol} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/[0.09] bg-white/[0.035] px-2 py-2 font-mono text-[10px] font-extrabold text-slate-200" dir="ltr">
-                  <img src={asset.logo} alt="" width="18" height="18" loading="lazy" decoding="async" />
-                  {asset.symbol}
-                </span>
-              ))}
-            </div>
             <a href="/solmint-pay" onClick={handleSpaLink('/solmint-pay')} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#14F195]/25 bg-[#14F195]/[0.075] px-4 py-2.5 text-[11px] font-extrabold text-[#9af7ce] shadow-[0_12px_30px_-22px_rgba(20,241,149,.9)] transition hover:border-[#14F195]/45 hover:bg-[#14F195]/[0.14]">
               آشنایی با Solmint Pay <ArrowUpLeft className="h-3.5 w-3.5" />
             </a>
