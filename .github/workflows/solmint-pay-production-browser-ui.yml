@@ -10,6 +10,7 @@ on:
       - 'src/main.tsx'
       - 'src/components/Header.tsx'
       - 'src/App.tsx'
+      - 'src/index.css'
       - 'src/utils/seoManager.ts'
       - 'functions/api/pay/**'
       - 'functions/r/**'
