@@ -594,7 +594,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   background: rgba(20,241,149,.1);
   color: #4df5ab;
 }
-.solmint-3d-payment-card__sample {
+.solmint-3d-payment-card__badge {
   padding: .4rem .65rem;
   border: 1px solid rgba(153,69,255,.22);
   border-radius: 999px;
