@@ -9,12 +9,12 @@ type TrustBadge = {
 };
 
 const BADGE_TILE_CLASS =
-  'flex h-[68px] w-[164px] shrink-0 items-center justify-center rounded-2xl border border-white/[0.07] bg-white/[0.03] px-4 sm:h-[72px] sm:w-[178px]';
+  'flex min-h-[76px] min-w-0 items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.035] px-3 py-3 transition-colors hover:border-[#14F195]/25 hover:bg-white/[0.055] sm:min-h-[82px] sm:px-4';
 
 const BadgeImage: React.FC<{ src: string; alt: string; fallback: string; width: number; height: number }> = ({ src, alt, fallback, width, height }) => {
   const [failed, setFailed] = useState(false);
   if (failed) return <span className="px-2 text-center text-[10px] font-black leading-4 text-slate-300">{fallback}</span>;
-  return <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" onError={() => setFailed(true)} className="block h-auto max-h-[48px] w-full object-contain" />;
+  return <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" onError={() => setFailed(true)} className="block h-auto max-h-[48px] max-w-full object-contain" />;
 };
 
 const BADGES: TrustBadge[] = [
@@ -44,40 +44,21 @@ const BADGES: TrustBadge[] = [
   },
 ];
 
-const BadgeSet: React.FC<{ duplicate?: boolean }> = ({ duplicate = false }) => (
-  <div className="flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4" aria-hidden={duplicate ? true : undefined}>
-    {BADGES.map(badge => {
-      const tile = <div className={BADGE_TILE_CLASS}>{badge.content}</div>;
-      return duplicate ? (
-        <div key={`duplicate-${badge.id}`}>{tile}</div>
-      ) : (
-        <a key={badge.id} href={badge.href} target="_blank" rel="noopener noreferrer" aria-label={badge.label} className={BADGE_TILE_CLASS}>
+export const TrustBadges: React.FC = () => (
+  <section className="w-full" aria-label="نشان‌ها و منابع عمومی Solmint" dir="ltr">
+    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+      {BADGES.map(badge => (
+        <a
+          key={badge.id}
+          href={badge.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={badge.label}
+          className={BADGE_TILE_CLASS}
+        >
           {badge.content}
         </a>
-      );
-    })}
-  </div>
-);
-
-export const TrustBadges: React.FC = () => (
-  <section className="w-full" aria-label="نشان‌های اعتماد Solmint" dir="ltr">
-    <div className="relative overflow-hidden rounded-[24px] border border-white/[0.08] bg-[#090910] py-2.5 sm:py-3">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#090910] via-[#090910]/80 to-transparent sm:w-16" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#090910] via-[#090910]/80 to-transparent sm:w-16" aria-hidden="true" />
-      <div className="solmint-trust-marquee-track flex w-max items-center hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:!transform-none motion-reduce:!animate-none">
-        <BadgeSet />
-        <BadgeSet duplicate />
-      </div>
+      ))}
     </div>
-
-    <style>{`
-      @keyframes solmintTrustMarquee {
-        from { transform: translate3d(0, 0, 0); }
-        to { transform: translate3d(-50%, 0, 0); }
-      }
-      .solmint-trust-marquee-track { animation: solmintTrustMarquee 64s linear infinite; }
-      @media (max-width: 640px) { .solmint-trust-marquee-track { animation-duration: 54s; } }
-      @media (prefers-reduced-motion: reduce) { .solmint-trust-marquee-track { animation: none; transform: none; } }
-    `}</style>
   </section>
 );
