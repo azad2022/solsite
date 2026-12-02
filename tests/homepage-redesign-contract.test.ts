@@ -75,3 +75,10 @@ test('document scrolling stays native and does not use a fixed-height content-vi
   assert.doesNotMatch(styles, /main\.flex-1\.relative\.z-10\s*>\s*\*/);
   assert.ok(styles.includes('.solmint-market-viewport'));
 });
+
+test('live market rail follows the 3D scene on mobile and spans the desktop hero grid', () => {
+  assert.ok(hero.includes('solmint-home-market-row order-2 min-w-0 w-full lg:order-3 lg:col-span-2'));
+  assert.ok(hero.includes('relative order-1 lg:order-2'));
+  assert.ok(hero.includes('text-right order-3 lg:order-1'));
+  assert.ok(styles.includes('.solmint-home-market-row'));
+});
