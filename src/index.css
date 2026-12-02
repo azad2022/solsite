@@ -1789,3 +1789,33 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     max-width: 61%;
   }
 }
+
+
+/* Final collision spacing based on the 390px Cloudflare Preview render. */
+@media (max-width: 767px) {
+  .solmint-3d-coin--sol {
+    top: 3%;
+  }
+
+  .solmint-3d-float--api {
+    top: 5%;
+  }
+
+  .solmint-3d-float--network {
+    bottom: 10%;
+  }
+}
+
+@media (max-width: 420px) {
+  .solmint-3d-coin--sol {
+    top: 3%;
+  }
+
+  .solmint-3d-float--api {
+    top: 5%;
+  }
+
+  .solmint-3d-float--network {
+    bottom: 10%;
+  }
+}
