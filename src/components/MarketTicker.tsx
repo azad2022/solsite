@@ -25,7 +25,7 @@ const FALLBACK_FEED: MemeTickerFeed = {
 };
 
 const LOCAL_LOGOS: Record<string, string> = {
-  SOL: '/assets/crypto/sol.svg',
+  SOL: '/assets/crypto/solana-color-v2.svg',
   BTC: '/assets/crypto/btc.svg',
   ETH: '/assets/crypto/eth.svg',
   BNB: '/assets/crypto/bnb.svg',
