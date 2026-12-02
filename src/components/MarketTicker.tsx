@@ -178,5 +178,6 @@ export const MarketTicker: React.FC = () => {
         <span className="solmint-market-fade solmint-market-fade--start" aria-hidden="true" />
         <span className="solmint-market-fade solmint-market-fade--end" aria-hidden="true" />
       </div>
+    </section>
   );
 };
