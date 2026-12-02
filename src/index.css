@@ -1062,6 +1062,10 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 .solmint-home-title span {
   margin-top: .08em;
   background: linear-gradient(100deg, #eafff5 0%, #8af4c3 43%, #14f195 78%, #c1ffe4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 .solmint-home-eyebrow {
   min-height: 2.65rem;
