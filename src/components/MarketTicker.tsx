@@ -16,7 +16,7 @@ const FALLBACK_FEED: MemeTickerFeed = {
     mint: '',
     symbol,
     name: symbol,
-    logoUrl: LOCAL_LOGOS[symbol] || '',
+    logoUrl: '',
     enabled: true,
     order,
     priceUsd: null,
