@@ -1575,8 +1575,10 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     padding-bottom: 1.25rem;
   }
   .solmint-3d-scene {
-    height: 380px;
+    height: 420px;
     max-width: 540px;
+    margin-top: .65rem;
+    margin-bottom: .35rem;
   }
   .solmint-3d-payment-card {
     width: 76%;
@@ -1643,7 +1645,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   .solmint-footer__brand-copy { max-width: none; }
 }
 @media (max-width: 390px) {
-  .solmint-3d-scene { height: 350px; }
+  .solmint-3d-scene { height: 400px; }
   .solmint-3d-payment-card { width: 74%; }
   .solmint-3d-float--api { right: -.25rem; }
   .solmint-3d-float--network { left: -.25rem; }
