@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Activity,
   ArrowLeft,
   ArrowUpLeft,
   Blocks,
@@ -9,9 +8,7 @@ import {
   CreditCard,
   FileText,
   Link2,
-  RadioTower,
   ShieldCheck,
-  Sparkles,
   Webhook,
 } from 'lucide-react';
 import type { Article } from '../types';
@@ -78,13 +75,13 @@ const paymentAssets = [
 ];
 
 const HeroVisual: React.FC = () => (
-  <div className="solmint-3d-scene relative mx-auto w-full max-w-[700px]" role="img" aria-label="درگاه پرداخت Solmint Pay با پشتیبانی از دارایی‌های شبکه سولانا">
+  <div className="solmint-3d-scene relative mx-auto w-full max-w-[700px]" role="img" aria-label="کارت سه‌بعدی Solmint Pay با گوی‌های شناور SOL، USDC و USDT">
     <div className="solmint-3d-scene__grid" aria-hidden="true" />
     <div className="solmint-3d-scene__aura" aria-hidden="true" />
     <div className="solmint-3d-orbit solmint-3d-orbit--outer" aria-hidden="true"><span /></div>
     <div className="solmint-3d-orbit solmint-3d-orbit--inner" aria-hidden="true"><span /></div>
     <div className="solmint-3d-platform" aria-hidden="true" />
-    {paymentAssets.map((asset, index) => (
+    {paymentAssets.map(asset => (
       <div key={asset.symbol} className={'solmint-3d-coin solmint-3d-coin--' + asset.symbol.toLowerCase()} aria-hidden="true">
         <img src={asset.logo} alt="" width="42" height="42" />
         <span>{asset.symbol}</span>
@@ -93,65 +90,17 @@ const HeroVisual: React.FC = () => (
 
     <div className="solmint-3d-payment-card" dir="rtl">
       <div className="solmint-3d-payment-card__top">
-        <div className="flex items-center gap-3">
-          <span className="solmint-3d-payment-card__logo"><CreditCard className="h-5 w-5" aria-hidden="true" /></span>
-          <div>
-            <p className="text-sm font-black text-white">Solmint Pay</p>
-            <p className="mt-1 text-[10px] text-slate-400">درگاه دریافت رمزارز</p>
-          </div>
-        </div>
-        <span className="solmint-3d-payment-card__badge">پرداخت روی سولانا</span>
+        <span className="solmint-3d-payment-card__logo"><CreditCard className="h-5 w-5" aria-hidden="true" /></span>
+        <p className="text-sm font-black tracking-wide text-white" dir="ltr">Solmint Pay</p>
       </div>
-
       <div className="solmint-3d-payment-card__body">
-        <div className="flex items-center justify-between gap-3">
-          <span className="text-xs font-bold text-slate-400">دارایی پرداخت</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#14F195]/20 bg-[#14F195]/[0.07] px-2.5 py-1 text-[10px] font-bold text-[#9af7ce]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#14F195]" aria-hidden="true" />
-            شبکه Solana
-          </span>
-        </div>
-
-        <div className="solmint-3d-payment-assets mt-4">
-          {paymentAssets.map(asset => (
-            <div key={asset.symbol} className="solmint-3d-payment-asset" dir="ltr">
-              <img src={asset.logo} alt="" width="30" height="30" />
-              <b>{asset.symbol}</b>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-5 flex items-center justify-between rounded-xl border border-white/[0.08] bg-black/20 px-3.5 py-3">
-          <span className="text-[11px] text-slate-400">مدیریت درخواست‌ها</span>
-          <span className="flex items-center gap-2 text-xs font-extrabold text-white">
-            <ShieldCheck className="h-4 w-4 text-[#14F195]" aria-hidden="true" />
-            پنل پذیرندگان
-          </span>
-        </div>
-        <div className="mt-5 flex items-center gap-2" aria-hidden="true">
-          <span className="h-1.5 flex-1 rounded-full bg-gradient-to-l from-[#14F195] to-[#14F195]" />
-          <span className="h-1.5 flex-1 rounded-full bg-gradient-to-l from-[#14F195]/65 to-[#14F195]/65" />
-          <span className="h-1.5 flex-1 rounded-full bg-white/10" />
-        </div>
-        <div className="mt-2 flex items-center justify-between text-[9px] text-slate-500">
-          <span>ساخت لینک</span><span>پرداخت مشتری</span><span>پیگیری نتیجه</span>
+        <div className="solmint-3d-payment-card__core" aria-hidden="true">
+          <span />
+          <span />
+          <span />
         </div>
       </div>
-      <div className="solmint-3d-payment-card__bottom">
-        <span className="inline-flex items-center gap-2 text-[10px] font-bold text-slate-300"><Activity className="h-3.5 w-3.5 text-[#14F195]" />مدیریت پرداخت در یک مسیر</span>
-        <span className="font-mono text-[9px] text-slate-500" dir="ltr">SOLMINT / PAY</span>
-      </div>
     </div>
-
-    <div className="solmint-3d-float solmint-3d-float--api" aria-hidden="true">
-      <span className="solmint-3d-float__icon"><Webhook className="h-4 w-4" /></span>
-      <span><b>API & Webhooks</b><small>اتصال نرم‌افزاری</small></span>
-    </div>
-    <div className="solmint-3d-float solmint-3d-float--network" aria-hidden="true">
-      <span className="solmint-3d-float__icon"><Activity className="h-4 w-4" /></span>
-      <span><b>Solana Network</b><small>SOL · USDC · USDT</small></span>
-    </div>
-    <div className="solmint-3d-scene__caption" aria-hidden="true">SOLANA PAYMENT / SOLMINT PAY</div>
   </div>
 );
 
@@ -167,18 +116,13 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
       <div className="solmint-home-hero__mesh" aria-hidden="true" />
       <div className="solmint-home-hero__glow solmint-home-hero__glow--green" aria-hidden="true" />
       <div className="solmint-home-hero__glow solmint-home-hero__glow--violet" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1fr_1.04fr] lg:gap-10 lg:px-8 lg:pb-24 lg:pt-20">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-5 pt-7 sm:px-6 sm:pb-8 sm:pt-10 lg:grid-cols-[1fr_1.04fr] lg:gap-10 lg:px-8 lg:pb-5 lg:pt-10">
         <div className="relative z-10 max-w-2xl text-right order-2 lg:order-1">
-          <div className="solmint-home-eyebrow">
-            <span className="solmint-home-eyebrow__dot" />
-            <span>Solmint Pay · درگاه پرداخت رمزارزی روی سولانا</span>
-            <Sparkles className="h-3.5 w-3.5 text-[#14F195]" aria-hidden="true" />
-          </div>
-          <h1 id="solmint-home-title" className="solmint-home-title mt-7">
+          <h1 id="solmint-home-title" className="solmint-home-title mt-2">
             درگاه پرداخت رمزارزی
             <span>برای کسب‌وکار شما</span>
           </h1>
-          <p className="mt-6 max-w-xl text-sm leading-8 text-slate-300 sm:text-base sm:leading-9">
+          <p className="mt-4 max-w-xl text-sm leading-8 text-slate-300 sm:text-base sm:leading-9">
             با <strong className="font-extrabold text-white">Solmint Pay</strong> لینک پرداخت یا فاکتور بسازید، برای مشتری ارسال کنید و وضعیت درخواست‌ها را از پنل پذیرندگان پیگیری کنید. برای یکپارچگی نرم‌افزاری، API و وب‌هوک هم در دسترس است.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -192,23 +136,10 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
           <button type="button" onClick={onExploreFeatures} className="mt-4 inline-flex min-h-9 items-center gap-2 text-xs font-bold text-slate-400 transition hover:text-[#14F195] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14F195]">
             آشنایی با ابزارهای سولمینت <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-white/[0.09] pt-5">
-            <span className="text-[11px] font-bold text-slate-400">دارایی‌های پرداخت</span>
-            {paymentAssets.map(asset => (
-              <span key={asset.symbol} className="solmint-home-asset" dir="ltr"><img src={asset.logo} alt="" width="18" height="18" />{asset.symbol}</span>
-            ))}
-            <a href="/api-docs/" className="mr-auto inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 transition hover:text-[#14F195]">مستندات API <ArrowUpLeft className="h-3.5 w-3.5" /></a>
-          </div>
         </div>
         <div className="relative order-1 lg:order-2">
           <HeroVisual />
         </div>
-      </div>
-      <div className="relative mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 pb-8 sm:grid-cols-4 sm:px-6 lg:px-8 lg:pb-10">
-        <div className="solmint-home-signal"><span className="solmint-home-signal__icon"><Link2 className="h-4 w-4" /></span><span><b>لینک پرداخت</b><small>ساخت و اشتراک درخواست</small></span></div>
-        <div className="solmint-home-signal"><span className="solmint-home-signal__icon"><FileText className="h-4 w-4" /></span><span><b>فاکتور</b><small>جزئیات روشن پرداخت</small></span></div>
-        <div className="solmint-home-signal"><span className="solmint-home-signal__icon"><Code2 className="h-4 w-4" /></span><span><b>API</b><small>اتصال به سامانه</small></span></div>
-        <div className="solmint-home-signal"><span className="solmint-home-signal__icon"><RadioTower className="h-4 w-4" /></span><span><b>وب‌هوک</b><small>دریافت رویدادها</small></span></div>
       </div>
     </section>
 
