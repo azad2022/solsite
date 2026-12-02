@@ -1213,7 +1213,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
   border-radius: 1rem;
   box-shadow: 0 8px 26px -16px rgba(20,241,149,.85);
 }
-.solmint-3d-payment-card__sample {
+.solmint-3d-payment-card__badge {
   border-color: rgba(20,241,149,.24);
   background: rgba(20,241,149,.075);
   color: #a5f5d0;
