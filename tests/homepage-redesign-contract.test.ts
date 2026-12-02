@@ -72,7 +72,9 @@ test('homepage keeps a minimal payment visual with spherical assets and no dupli
 });
 
 test('homepage native scrolling must not reserve a global gutter that shifts full-width Pay layouts', () => {
-  const htmlBlock = styles.match(/html\\s*\\{([^}]*)\\}/)?.[1] ?? '';
+  const htmlStart = styles.indexOf('html {');
+  const htmlEnd = styles.indexOf('}', htmlStart);
+  const htmlBlock = styles.slice(htmlStart, htmlEnd);
   assert.match(htmlBlock, /overflow-y:\\s*auto/);
   assert.doesNotMatch(htmlBlock, /scrollbar-gutter/);
 });
