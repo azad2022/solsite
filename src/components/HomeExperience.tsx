@@ -100,7 +100,7 @@ const HeroVisual: React.FC = () => (
             <p className="mt-1 text-[10px] text-slate-400">درگاه دریافت رمزارز</p>
           </div>
         </div>
-        <span className="solmint-3d-payment-card__sample">پرداخت روی سولانا</span>
+        <span className="solmint-3d-payment-card__badge">پرداخت روی سولانا</span>
       </div>
 
       <div className="solmint-3d-payment-card__body">
