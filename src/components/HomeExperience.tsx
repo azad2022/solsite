@@ -22,7 +22,6 @@ interface HomeExperienceProps {
   setArticles: React.Dispatch<React.SetStateAction<Article[]>>;
   onGoToBlog: () => void;
   onNavigate: (path: string) => void;
-  onExploreFeatures: () => void;
 }
 
 const capabilities = [
@@ -60,12 +59,6 @@ const audiences = [
   { icon: Blocks, title: 'ارائه‌دهندگان خدمات', detail: 'برای ارسال درخواست پرداخت یا فاکتور در ارتباط با مشتریان' },
   { icon: Code2, title: 'تیم‌های محصول و فنی', detail: 'برای اتصال جریان پرداخت به فرایندهای نرم‌افزاری موجود' },
 ];
-
-const goToPayPage = (event: React.MouseEvent<HTMLAnchorElement>, onNavigate: (path: string) => void) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  onNavigate('/solmint-pay');
-};
 
 const paymentAssets = [
   { symbol: 'SOL', logo: '/assets/crypto/solana-color-v3.svg' },
@@ -108,7 +101,6 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
   setArticles,
   onGoToBlog,
   onNavigate,
-  onExploreFeatures,
 }) => (
   <div className="solmint-home-experience" dir="rtl">
     <section className="solmint-home-hero relative isolate" aria-labelledby="solmint-home-title">
