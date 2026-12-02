@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <span className="mt-0.5 block font-mono text-[9px] font-bold uppercase tracking-[.22em] text-[#14F195]" dir="ltr">SOLMINT ECOSYSTEM</span>
               </span>
             </a>
-            <p className="mt-5 text-xs leading-8 text-slate-400">
+            <p className="solmint-footer__brand-copy mt-5 text-xs leading-8 text-slate-400">
               سولمینت، اکوسیستمی از ابزارهای سولانا با تمرکز بر Solmint Pay است؛ راهکار دریافت رمزارز برای کسب‌وکارها از طریق لینک پرداخت، فاکتور و اتصال نرم‌افزاری.
             </p>
             <div className="mt-5 grid max-w-[330px] grid-cols-3 gap-2" aria-label="دارایی‌های پرداخت روی سولانا">
