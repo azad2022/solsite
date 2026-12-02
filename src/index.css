@@ -1558,7 +1558,6 @@ html {
   min-height: 100%;
   overflow-x: clip;
   overflow-y: auto;
-  scrollbar-gutter: stable;
 }
 
 body {

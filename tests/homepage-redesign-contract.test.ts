@@ -71,6 +71,14 @@ test('homepage keeps a minimal payment visual with spherical assets and no dupli
   assert.doesNotMatch(styles, /\.solmint-3d-float/);
 });
 
+test('homepage native scrolling must not reserve a global gutter that shifts full-width Pay layouts', () => {
+  const htmlStart = styles.indexOf('html {');
+  const htmlEnd = styles.indexOf('}', htmlStart);
+  const htmlBlock = styles.slice(htmlStart, htmlEnd);
+  assert.doesNotMatch(htmlBlock, /overflow-y:\\s*(hidden|clip)/);
+  assert.doesNotMatch(htmlBlock, /scrollbar-gutter/);
+});
+
 test('document scrolling stays native and does not use a fixed-height content-visibility placeholder', () => {
   assert.ok(styles.includes('overflow-x: clip;'));
   assert.match(styles, /\.solmint-home-experience\s*\{[^}]*overflow-y:\s*visible;/s);
