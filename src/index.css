@@ -1370,10 +1370,7 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
 /* The homepage navigation shares the same deep petrol surface as its 3D payment card. */
 .solmint-site-header--home {
   border-bottom-color: rgba(167,243,208,.07);
-  background:
-    radial-gradient(ellipse at 92% 8%, rgba(20,241,149,.16), transparent 38%),
-    radial-gradient(ellipse at 5% 90%, rgba(153,69,255,.12), transparent 48%),
-    linear-gradient(145deg, rgba(19,35,51,.99), rgba(7,14,24,.99) 70%);
+  background: transparent;
 }
 
 /* SOL, USDC and USDT are rendered as independent floating 3D spheres. */
@@ -1550,4 +1547,294 @@ a[class*="rounded-3xl"][class*="grid-cols-12"] > div:first-child:not(:has(img)) 
     margin-top: -1.8rem;
     margin-bottom: .5rem;
   }
+}
+
+
+/* Solmint Pay bank-card hero: a premium physical-card composition, not a generic glass panel. */
+.solmint-3d-payment-card {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: min(81%, 500px);
+  aspect-ratio: 1.586 / 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 1.45rem 1.65rem;
+  border: 1px solid rgba(220,255,242,.48);
+  border-radius: 1.55rem;
+  background:
+    radial-gradient(ellipse at 86% 9%, rgba(20,241,149,.23), transparent 34%),
+    radial-gradient(ellipse at 7% 94%, rgba(153,69,255,.2), transparent 42%),
+    linear-gradient(128deg, #203b4b 0%, #142d3b 42%, #091923 100%);
+  box-shadow:
+    0 48px 86px -35px rgba(0,0,0,.92),
+    0 18px 36px -24px rgba(20,241,149,.48),
+    inset 0 1px 1px rgba(255,255,255,.3),
+    inset 0 -2px 3px rgba(0,0,0,.46);
+  transform: translate(-50%,-50%) rotateX(13deg) rotateY(-13deg) rotateZ(-3deg) translateZ(100px);
+  transform-style: preserve-3d;
+  isolation: isolate;
+  animation: solmintBankCardFloat 8.5s cubic-bezier(.45,.05,.55,.95) infinite;
+  transition: box-shadow .45s ease, filter .45s ease;
+}
+.solmint-3d-payment-card::before {
+  position: absolute;
+  z-index: 2;
+  top: -45%;
+  bottom: -45%;
+  left: -55%;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(238,255,248,.24), rgba(255,255,255,.06), transparent);
+  content: "";
+  pointer-events: none;
+  transform: translateX(-140%) rotate(18deg);
+  animation: solmintBankCardSheen 8s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+.solmint-3d-payment-card::after {
+  position: absolute;
+  z-index: 3;
+  inset: 7px;
+  border: 1px solid rgba(222,255,244,.14);
+  border-radius: calc(1.55rem - 7px);
+  box-shadow: inset 0 1px rgba(255,255,255,.12), inset 0 -1px rgba(0,0,0,.18);
+  content: "";
+  pointer-events: none;
+}
+.solmint-3d-payment-card__holo {
+  position: absolute;
+  z-index: 0;
+  top: 16%;
+  right: -2%;
+  width: 43%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(216,255,242,.14);
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, rgba(20,241,149,.22), rgba(153,69,255,.18), rgba(0,194,255,.16), rgba(20,241,149,.22));
+  opacity: .58;
+  filter: blur(.3px);
+  mask-image: radial-gradient(circle, transparent 19%, #000 21%, #000 22%, transparent 23%, transparent 37%, #000 39%, #000 40%, transparent 41%, transparent 55%, #000 57%, #000 58%, transparent 59%);
+  transform: rotateX(58deg) rotateZ(-24deg);
+  pointer-events: none;
+}
+.solmint-3d-payment-card__top,
+.solmint-3d-payment-card__chip-row,
+.solmint-3d-payment-card__number,
+.solmint-3d-payment-card__bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+.solmint-3d-payment-card__top { gap: .75rem; }
+.solmint-3d-payment-card__brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .75rem;
+}
+.solmint-3d-payment-card__brand-mark {
+  display: flex;
+  width: 2.8rem;
+  height: 2.8rem;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: .22rem;
+  padding: .62rem;
+  border: 1px solid rgba(192,255,228,.32);
+  border-radius: .95rem;
+  background: linear-gradient(145deg, rgba(20,241,149,.2), rgba(255,255,255,.055));
+  box-shadow: inset 0 1px rgba(255,255,255,.2), 0 8px 26px -16px rgba(20,241,149,.85);
+}
+.solmint-3d-payment-card__brand-mark i {
+  display: block;
+  height: .19rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b9ffe0, #14f195 72%, rgba(20,241,149,.35));
+  transform: skewX(-24deg);
+}
+.solmint-3d-payment-card__brand-mark i:nth-child(1) { width: 100%; }
+.solmint-3d-payment-card__brand-mark i:nth-child(2) { width: 82%; margin-left: 18%; }
+.solmint-3d-payment-card__brand-mark i:nth-child(3) { width: 64%; margin-left: 36%; }
+.solmint-3d-payment-card__brand-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .22rem;
+}
+.solmint-3d-payment-card__brand-copy strong {
+  color: #f3fff9;
+  font-size: 1.04rem;
+  font-weight: 950;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+  text-shadow: 0 2px 12px rgba(0,0,0,.24);
+}
+.solmint-3d-payment-card__brand-copy small {
+  color: rgba(207,239,225,.7);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .48rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.solmint-3d-payment-card__type {
+  flex: 0 0 auto;
+  padding: .38rem .58rem;
+  border: 1px solid rgba(221,255,243,.2);
+  border-radius: 999px;
+  background: rgba(4,17,25,.22);
+  color: rgba(232,255,244,.8);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .47rem;
+  font-weight: 850;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+.solmint-3d-payment-card__chip-row { justify-content: flex-start; gap: 1rem; }
+.solmint-3d-payment-card__chip {
+  position: relative;
+  display: block;
+  width: 3.05rem;
+  height: 2.3rem;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255,246,210,.62);
+  border-radius: .48rem;
+  background:
+    linear-gradient(90deg, transparent 31%, rgba(112,91,46,.42) 32%, transparent 34%, transparent 65%, rgba(112,91,46,.36) 66%, transparent 68%),
+    linear-gradient(0deg, transparent 32%, rgba(112,91,46,.42) 33%, transparent 35%, transparent 65%, rgba(112,91,46,.36) 66%, transparent 68%),
+    linear-gradient(135deg, #f8e7ae 0%, #c9b57a 47%, #f5e3a8 100%);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.7), inset 0 -2px 4px rgba(91,70,30,.28), 0 5px 12px rgba(0,0,0,.18);
+}
+.solmint-3d-payment-card__chip i {
+  position: absolute;
+  width: 28%;
+  height: 30%;
+  border: 1px solid rgba(106,82,39,.48);
+  border-radius: .18rem;
+}
+.solmint-3d-payment-card__chip i:nth-child(1) { top: 5%; left: 36%; }
+.solmint-3d-payment-card__chip i:nth-child(2) { right: 3%; top: 36%; }
+.solmint-3d-payment-card__chip i:nth-child(3) { bottom: 5%; left: 36%; }
+.solmint-3d-payment-card__chip i:nth-child(4) { top: 36%; left: 3%; }
+.solmint-3d-payment-card__contactless {
+  width: 1.65rem;
+  height: 1.65rem;
+  color: rgba(220,255,239,.86);
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,.22));
+}
+.solmint-3d-payment-card__number {
+  justify-content: flex-start;
+  gap: clamp(.52rem, 2vw, 1rem);
+  color: rgba(245,255,250,.94);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.02rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  line-height: 1;
+  text-shadow: 0 2px 9px rgba(0,0,0,.25);
+}
+.solmint-3d-payment-card__bottom { gap: .7rem; }
+.solmint-3d-payment-card__network {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .2rem;
+}
+.solmint-3d-payment-card__network small {
+  color: rgba(193,229,211,.66);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .43rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.solmint-3d-payment-card__network strong {
+  color: #e4fff1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .58rem;
+  font-weight: 900;
+  letter-spacing: .11em;
+}
+.solmint-3d-payment-card__assets {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .32rem;
+}
+.solmint-3d-payment-card__assets span {
+  padding: .3rem .44rem;
+  border: 1px solid rgba(213,255,238,.18);
+  border-radius: 999px;
+  background: rgba(3,14,21,.24);
+  color: rgba(232,255,244,.86);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .43rem;
+  font-weight: 900;
+  letter-spacing: .06em;
+  box-shadow: inset 0 1px rgba(255,255,255,.06);
+}
+@keyframes solmintBankCardFloat {
+  0%, 100% { transform: translate(-50%,-50%) rotateX(13deg) rotateY(-13deg) rotateZ(-3deg) translate3d(0,0,100px); }
+  50% { transform: translate(-50%,-52%) rotateX(9deg) rotateY(-8deg) rotateZ(-1deg) translate3d(0,0,116px); }
+}
+@keyframes solmintBankCardSheen {
+  0%, 62% { transform: translateX(-140%) rotate(18deg); opacity: 0; }
+  70% { opacity: .9; }
+  88%, 100% { transform: translateX(360%) rotate(18deg); opacity: 0; }
+}
+.solmint-3d-scene:hover .solmint-3d-payment-card {
+  filter: brightness(1.06) saturate(1.08);
+  box-shadow:
+    0 58px 98px -34px rgba(0,0,0,.94),
+    0 20px 46px -22px rgba(20,241,149,.58),
+    inset 0 1px 1px rgba(255,255,255,.34),
+    inset 0 -2px 3px rgba(0,0,0,.46);
+}
+@media (max-width: 767px) {
+  .solmint-3d-payment-card {
+    width: min(88%, 410px);
+    padding: 1.05rem 1.12rem;
+    border-radius: 1.15rem;
+    transform: translate(-50%,-50%) rotateX(9deg) rotateY(-8deg) rotateZ(-2deg) translateZ(68px);
+  }
+  .solmint-3d-payment-card::after { border-radius: calc(1.15rem - 7px); }
+  .solmint-3d-payment-card__brand-mark { width: 2.28rem; height: 2.28rem; padding: .5rem; border-radius: .78rem; }
+  .solmint-3d-payment-card__brand-copy strong { font-size: .91rem; }
+  .solmint-3d-payment-card__brand-copy small { font-size: .39rem; letter-spacing: .09em; }
+  .solmint-3d-payment-card__type { padding: .32rem .42rem; font-size: .39rem; letter-spacing: .07em; }
+  .solmint-3d-payment-card__chip { width: 2.55rem; height: 1.92rem; }
+  .solmint-3d-payment-card__contactless { width: 1.42rem; height: 1.42rem; }
+  .solmint-3d-payment-card__number { gap: .5rem; font-size: .77rem; letter-spacing: .08em; }
+  .solmint-3d-payment-card__network small { font-size: .37rem; }
+  .solmint-3d-payment-card__network strong { font-size: .48rem; letter-spacing: .08em; }
+  .solmint-3d-payment-card__assets { gap: .22rem; }
+  .solmint-3d-payment-card__assets span { padding: .25rem .34rem; font-size: .37rem; }
+}
+@media (max-width: 390px) {
+  .solmint-3d-payment-card {
+    width: 88%;
+    padding: .9rem .92rem;
+  }
+  .solmint-3d-payment-card__brand { gap: .52rem; }
+  .solmint-3d-payment-card__brand-mark { width: 2rem; height: 2rem; padding: .43rem; }
+  .solmint-3d-payment-card__brand-copy strong { font-size: .83rem; }
+  .solmint-3d-payment-card__brand-copy small { font-size: .34rem; letter-spacing: .075em; }
+  .solmint-3d-payment-card__type { font-size: .34rem; padding: .28rem .34rem; }
+  .solmint-3d-payment-card__number { gap: .38rem; font-size: .69rem; letter-spacing: .06em; }
+  .solmint-3d-payment-card__network strong { font-size: .43rem; }
+  .solmint-3d-payment-card__assets span { padding: .22rem .28rem; font-size: .34rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solmint-3d-payment-card { animation: none !important; }
+  .solmint-3d-payment-card::before { animation: none !important; transform: none !important; }
+  .solmint-3d-payment-card,
+  .solmint-3d-payment-card__brand-mark { transition: none !important; }
 }
