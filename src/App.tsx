@@ -280,6 +280,7 @@ export default function App() {
 
   const openAdminModal = () => setIsAdminModalOpen(true);
   const isPrivilegedAdmin = currentUser?.role === 'superadmin' || currentUser?.role === 'admin' || currentUser?.username === 'admin';
+  const scrollToFeatures = () => { if (currentPath !== '/') { handleNavigate('/'); setTimeout(() => document.getElementById('app-features')?.scrollIntoView({ behavior: 'smooth' }), 150); } else document.getElementById('app-features')?.scrollIntoView({ behavior: 'smooth' }); };
 
   const payRouteActive = isPayPath(currentPath);
   if (payRouteActive && !isPublicPayPath(currentPath) && authPending) {
@@ -296,7 +297,7 @@ export default function App() {
     {currentPath !== '/' && <Suspense fallback={null}><ParticleCanvas /></Suspense>}
     <Header solanaStatus={solanaStatus} refreshStatus={refreshSolanaStatus} currentPath={currentPath} onNavigate={handleNavigate} openAdminModal={openAdminModal} currentUser={currentUser} onLogout={handleLogout} />
     <main className="flex-1 relative z-10"><Suspense fallback={<SuspenseFallback />}>
-      {currentPath === '/' && <HomeExperience articles={articles} setArticles={setArticles} onGoToBlog={() => handleNavigate('/blog')} onNavigate={handleNavigate} />}
+      {currentPath === '/' && <HomeExperience articles={articles} setArticles={setArticles} onGoToBlog={() => handleNavigate('/blog')} onNavigate={handleNavigate} onExploreFeatures={scrollToFeatures} />}
       {currentPath === '/solmint-pay' && <SolmintPayLanding onNavigate={handleNavigate} />}
       {currentPath === '/solana-price' && <><SolanaPriceSeoEnhancer><SolanaPricePage onNavigate={handleNavigate} /></SolanaPriceSeoEnhancer><SolanaMarketInsights /></>}
       {currentPath === '/solana-wallet' && <SolanaWalletPage onNavigate={handleNavigate} />}

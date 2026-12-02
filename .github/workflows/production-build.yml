@@ -49,7 +49,7 @@ jobs:
 
       - name: Verify homepage SEO contract
         run: |
-          node -e "const fs=require('fs'); const s=fs.readFileSync('index.html','utf8'); const h1=(s.match(/<h1\\b/gi)||[]).length; if(h1!==1) throw new Error('Expected exactly one H1 in initial HTML, found '+h1); if(!s.includes('سولمینت</h1>')) throw new Error('Homepage brand-level H1 missing'); if(!s.includes('<link rel=\\\"canonical\\\"')) throw new Error('Homepage canonical missing'); if(!s.includes('\\\"@type\\\": \\\"Service\\\"')) throw new Error('Solmint Pay Service structured data missing'); if(s.includes('solmint-hydration-guard')||s.includes('visibility: hidden')) throw new Error('Obsolete hydration guard detected');"
+          node -e "const fs=require('fs'); const s=fs.readFileSync('index.html','utf8'); const h1=(s.match(/<h1\\b/gi)||[]).length; if(h1!==1) throw new Error('Expected exactly one H1 in initial HTML, found '+h1); if(!s.includes('درگاه پرداخت رمزارزی برای کسب‌وکار شما')) throw new Error('Homepage brand-level H1 missing'); if(!s.includes('<link rel=\\\"canonical\\\"')) throw new Error('Homepage canonical missing'); if(!s.includes('\\\"@type\\\": \\\"Service\\\"')) throw new Error('Solmint Pay Service structured data missing'); if(s.includes('solmint-hydration-guard')||s.includes('visibility: hidden')) throw new Error('Obsolete hydration guard detected');"
 
       - name: Verify contextual linker regression tests
         run: bun test tests/contextualHtmlLinking.test.ts

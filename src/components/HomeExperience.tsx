@@ -22,6 +22,7 @@ interface HomeExperienceProps {
   setArticles: React.Dispatch<React.SetStateAction<Article[]>>;
   onGoToBlog: () => void;
   onNavigate: (path: string) => void;
+  onExploreFeatures: () => void;
 }
 
 const capabilities = [
@@ -59,6 +60,12 @@ const audiences = [
   { icon: Blocks, title: 'ارائه‌دهندگان خدمات', detail: 'برای ارسال درخواست پرداخت یا فاکتور در ارتباط با مشتریان' },
   { icon: Code2, title: 'تیم‌های محصول و فنی', detail: 'برای اتصال جریان پرداخت به فرایندهای نرم‌افزاری موجود' },
 ];
+
+const goToPayPage = (event: React.MouseEvent<HTMLAnchorElement>, onNavigate: (path: string) => void) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  onNavigate('/solmint-pay');
+};
 
 const paymentAssets = [
   { symbol: 'SOL', logo: '/assets/crypto/solana-color-v3.svg' },
@@ -101,15 +108,38 @@ export const HomeExperience: React.FC<HomeExperienceProps> = ({
   setArticles,
   onGoToBlog,
   onNavigate,
+  onExploreFeatures,
 }) => (
   <div className="solmint-home-experience" dir="rtl">
-    <section className="solmint-home-hero relative isolate" aria-labelledby="solmint-home-title">
-      <h1 id="solmint-home-title" className="sr-only">سولمینت</h1>
-      <div className="relative mx-auto flex max-w-7xl flex-col items-center gap-1 px-4 pb-2 pt-2 sm:px-6 sm:pb-3 sm:pt-3 lg:px-8">
-        <div className="relative w-full">
+    <section className="solmint-home-hero relative isolate overflow-hidden" aria-labelledby="solmint-home-title">
+      <div className="solmint-home-hero__mesh" aria-hidden="true" />
+      <div className="solmint-home-hero__glow solmint-home-hero__glow--green" aria-hidden="true" />
+      <div className="solmint-home-hero__glow solmint-home-hero__glow--violet" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-5 pt-7 sm:px-6 sm:pb-8 sm:pt-10 lg:grid-cols-[1fr_1.04fr] lg:gap-10 lg:px-8 lg:pb-5 lg:pt-10">
+        <div className="relative z-10 max-w-2xl text-right order-3 lg:order-1">
+          <h1 id="solmint-home-title" className="solmint-home-title mt-2">
+            درگاه پرداخت رمزارزی
+            <span>برای کسب‌وکار شما</span>
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-8 text-slate-300 sm:text-base sm:leading-9">
+            با <strong className="font-extrabold text-white">Solmint Pay</strong> لینک پرداخت یا فاکتور بسازید، برای مشتری ارسال کنید و وضعیت درخواست‌ها را از پنل پذیرندگان پیگیری کنید. برای یکپارچگی نرم‌افزاری، API و وب‌هوک هم در دسترس است.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href="/pay" className="solmint-home-primary-cta">
+              ورود به پنل پذیرندگان <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a href="/solmint-pay" onClick={event => goToPayPage(event, onNavigate)} className="solmint-home-secondary-cta">
+              آشنایی با امکانات <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          <button type="button" onClick={onExploreFeatures} className="mt-4 inline-flex min-h-9 items-center gap-2 text-xs font-bold text-slate-400 transition hover:text-[#14F195] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14F195]">
+            آشنایی با ابزارهای سولمینت <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="relative order-1 lg:order-2">
           <HeroVisual />
         </div>
-        <div className="solmint-home-market-row w-full min-w-0">
+        <div className="solmint-home-market-row order-2 min-w-0 w-full lg:order-3 lg:col-span-2">
           <MarketTicker />
         </div>
       </div>
